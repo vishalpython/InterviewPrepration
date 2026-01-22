@@ -1,0 +1,77 @@
+                         Authentication
+                         TokenAuthentication
+INSTALLED_APPS = [
+    ...
+    'rest_framework.authtoken'
+]
+Note: Make sure to run manage.py migrate after changing your settings. The rest_framework.authtoken app provides Django database migrations.
+You'll also need to create tokens for your users.
+from rest_framework.authtoken.models import Token
+token = Token.objects.create(user=...)
+print(token.key)
+#Authorization: Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4
+If successfully authenticated, TokenAuthentication provides the following credentials.
+request.user will be a Django User instance.
+request.auth will be a rest_framework.authtoken.models.Token instance.
+Unauthenticated responses that are denied permission will result in an HTTP 401 Unauthorized response with an appropriate WWW-Authenticate header. For example:
+The curl command line tool may be useful for testing token authenticated APIs.
+curl -X GET http://127.0.0.1:8000/api/example/ -H 'Authorization: Token 9944b09199c62bcf9418ad846dd0e4bbdfc6ee4b'
+curl is a tool to transfer data from or to a server, using one of the supported protocols (DICT, FILE, FTP, FTPS, GOPHER, HTTP, HTTPS, IMAP, IMAPS, LDAP, LDAPS, MQTT, POP3, POP3S, RTMP, RTMPS, RTSP, SCP, SFTP, SMB, SMBS, SMTP, SMTPS, TELNET and TFTP). The command is designed to work without user interaction.
+
+curl offers a busload of useful tricks like proxy support, user authentication, FTP upload, HTTP post, SSL connections, cookies, file transfer resume, Metalink, and more. As you will see below, the number of features will make your head spin!
+curl is powered by libcurl for all transfer-related features. See libcurl(3) for details.
+Note: If you use TokenAuthentication in production you must ensure that your API is only available over https.
+1) simple way to obtain auth token without using ObtainAuthToken?
+                               Models.py
+from django.conf import settings
+from django.db.models.signals import post_save
+from django.dispatch import receiver
+from rest_framework.authtoken.models import Token
+
+@receiver(post_save, sender=settings.AUTH_USER_MODEL)
+def create_auth_token(sender, instance=None, created=False, **kwargs):
+    if created:
+        Token.objects.create(user=instance)
+
+If you've already created some users, you can generate tokens for all existing users like this:
+                   Views.py
+
+from django.contrib.auth.models import User
+from rest_framework.authtoken.models import Token
+
+for user in User.objects.all():
+    Token.objects.get_or_create(user=user)
+                urls.py
+from rest_framework.authtoken import views
+urlpatterns += [
+    path('api-token-auth/', views.obtain_auth_token)
+]
+
+REST framework includes a number of built in Renderer classes, that allow you to return responses with various media types. There is also support for defining your own custom renderers, which gives you the flexibility to design your own media types.
+
+Q)how long is token valid? Django REST Framework?
+SHORTLY: this token is valid infinitely long.
+Q)Token Authentication for RESTful API: should the token be periodically changed?
+The default TokenAuthentication class does not support this, however you can extend it to achieve this functionality.
+import pytz
+from rest_framework.authentication import TokenAuthentication, get_authorization_header
+from rest_framework.exceptions import AuthenticationFailed
+
+class ExpiringTokenAuthentication(TokenAuthentication):
+    def authenticate_credentials(self, key):
+        try:
+            token = self.model.objects.get(key=key)
+        except self.model.DoesNotExist:
+            raise AuthenticationFailed('Invalid token')
+
+        if not token.user.is_active:
+            raise AuthenticationFailed('User inactive or deleted')
+
+        # This is required for the time comparison
+        utc_now = datetime.utcnow()
+        utc_now = utc_now.replace(tzinfo=pytz.utc)
+
+        if token.created < utc_now - timedelta(hours=24):
+            raise AuthenticationFailed('Token has expired')
+
+        return token.user, token

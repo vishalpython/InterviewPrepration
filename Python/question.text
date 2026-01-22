@@ -1,0 +1,210 @@
+1.Why Tuple Is Faster Than List In Python ?
+Ans: 
+In python we have two types of objects. 1. Mutable, 2. Immutable. In python lists **comes under mutable objects and **tuples comes under immutable objects.
+•Tuples are stored in a single block of memory. Tuples are immutable so, It doesn't require extra space to store new objects.
+• the fixed one with all the Python object information and a variable sized block for the data.
+•It is the reason creating a tuple is faster than List.
+•It also explains the slight difference in indexing speed is faster than lists, because in tuples for indexing it follows fewer pointers.
+•In CPython, tuples are stored in a single block of memory, so creating a new tuple involves at worst a single call to allocate memory. Lists are allocated in two blocks: the fixed one with all the Python object information and a variable sized block for the data. That's part of the reason why creating a tuple is faster, but it probably also explains the slight difference in indexing speed as there is one fewer pointer to follow.
+•Tuples do not need to be copied
+• a = (10, 20, 30)
+•>>> b = tuple(a)
+•>>> a is b
+•True
+•>>> a = [10, 20, 30]
+•>>> b = list(a)
+•>>> a is b
+•False
+Advantages using tuples::
+•Tuples is that they use less memory where lists use more memory
+•We can use tuples in a dictionary as a key but it's not possible with lists
+•We can access element with an index in both tuples and lists
+Disadvantages of tuples::
+•We cannot add an element to tuple but we can add element to list.
+•We can't sort a tuple but in a list we can sort by calling "list.sort()" method.
+•We can't remove an element in tuple but in list we can remove element
+•We can't replace an element in tuple but you can in a list
+Python: List vs Tuple vs Dictionary vs Set?
+•Lists - for ordered sequence of objects
+•Tuple - can be considered as immutable list
+•Python Set - unique list
+•Python Dictionary / dict - pair of key and values
+The choice depends on several criteria like:
+•Item access
+•Operations
+•Performance
+•Looping techniques
+•Uniqueness
+•Mutability
+List:
+Use a list if you have an ordered collection of items or sequence of objects. A list contain elements which are indexed from 0 and can be accessed by this index. Elements can be added, removed and updated. The whole list can be sorted and sliced. Mutable data structure. 
+Set:
+Elements doesn't have order and duplicates. Big advantage of set is performance - they are extremely fast and has bonus operations like: intersection and union. Set is not hashable
+hashable::
+In Python, any immutable object (such as an integer, boolean, string, tuple) is hashable, meaning its value does not change during its lifetime. This allows Python to create a unique hash value to identify it, which can be used by dictionaries to track unique keys and sets to track unique values.
+This is why Python requires us to use immutable datatypes for the keys in a dictionary.
+Hashing is the process of using an algorithm to map data of any size to a fixed length. This is called a hash value. Hashing is used to create high performance, direct access data structures where large amount of data is to be stored and accessed quickly. Hash values are computed with hash functions.
+Tuple::
+Elements can't be added, removed or replaced after declaration. Tuple is hashable while lists are not
+Dictionary
+Use a dictionary when you have pairs of unique keys that map to values and there is a need for efficient look up by key. For dictionaries - there is index of keys - which should be unique. Each key has matching value. There's no ordering for Dictionaries and it's not natural to get first or last element( it might be possible in some situations). You can add, remove or modify values of dictionaries
+
+
+What  is an Array?
+This module defines an object type which can efficiently represent
+an array of basic values: characters, integers, floating point
+numbers.  Arrays are sequence types and behave very much like lists,
+except that the type of objects stored in them is constrained.
+
+An array is a data structure that contains a group of elements. Typically these elements are all of the same data type, such as an integer or string. Arrays are commonly used in computer programs to organize data so that a related set of values can be easily sorted or searched.
+Array is a container which can hold a fix number of items and these items should be of the same type. Most of the data structures make use of arrays to implement their algorithms. Following are the important terms to understand the concept of Array.
+•Element− Each item stored in an array is called an element.
+•Index − Each location of an element in an array has a numerical index, which is used to identify the element
+
+Basic Operations
+Following are the basic operations supported by an array.
+•Traverse − print all the array elements one by one.
+•Insertion − Adds an element at the given index.
+•Deletion − Deletes an element at the given index.
+•Search − Searches an element using the given index or by the value.
+•Update − Updates an element at the given index.
+
+Array is created in Python by importing array module to the python program. Then the array is declared as shown eblow.
+from array import *
+arrayName = array(typecode, [Initializers])
+Typecode	Value
+•b	Represents signed integer of size 1 byte/td>
+•B	Represents unsigned integer of size 1 byte
+•c	Represents character of size 1 byte
+•i	Represents signed integer of size 2 bytes
+•I	Represents unsigned integer of size 2 bytes
+•f	Represents floating point of size 4 bytes
+•d	Represents floating point of size 8 bytes
+
+from array import *
+array1 = array('i', [10,20,30,40,50])
+print(array1[0])
+for x in array1:
+ print(x)
+ 
+Accessing Array Element:
+We can access each element of an array using the index of the element. The below code shows how
+
+from array import *
+array1 = array('i', [10,20,30,40,50])
+print (array1[0])
+print (array1[2])
+
+Insertion Operation
+Insert operation is to insert one or more data elements into an array. Based on the requirement, a new element can be added at the beginning, end, or any given index of array.
+
+Here, we add a data element at the middle of the array using the python in-built insert() method.
+
+from array import *
+array1 = array('i', [10,20,30,40,50])
+array1.insert(1,60)
+for x in array1:
+ print(x)
+
+Deletion Operation
+Deletion refers to removing an existing element from the array and re-organizing all elements of an array.
+Here, we remove a data element at the middle of the array using the python in-built remove() method.
+
+
+from array import *
+array1 = array('i', [10,20,30,40,50])
+array1.remove(40)
+for x in array1:
+ print(x)
+
+
+Search Operation
+You can perform a search for an array element based on its value or its index.
+Here, we search a data element using the python in-built index() method.
+
+
+from array import *
+array1 = array('i', [10,20,30,40,50])
+print (array1.index(40))
+
+
+Update Operation:
+Update operation refers to updating an existing element from the array at a given index.
+Here, we simply reassign a new value to the desired index we want to update.
+
+from array import *
+array1 = array('i', [10,20,30,40,50])
+array1[2] = 80
+for x in array1:
+ print(x)
+
+What Is a Stack?
+A stack is a data structure that stores items in an Last-In/First-Out manner. This is frequently referred to as LIFO. This is in contrast to a queue, which stores items in a First-In/First-Out (FIFO) manner.
+It’s probably easiest to understand a stack if you think of a use case you’re likely familiar with: the Undo feature in your editor.
+Let’s imagine you’re editing a Python file so we can look at some of the operations you perform. First, you add a new function. This adds a new item to the undo stack
+
+You’ll look at the following Python stack implementations:
+•list
+•collections.deque
+•queue.LifoQueu
+
+from collections import deque
+ myStack = deque()
+
+
+class Stacks:
+
+    def __init__(self):
+        """
+        Initialize your data structure here
+        """
+        self.list = []
+
+    def push(self, val):
+        """
+        Push an item on the top of the stack
+
+        Time complexity of the operation must
+        be O(1)
+        """
+        self.list.append(val)
+
+    def pop(self):
+        """
+        Remove an item from the top of the stack
+
+        Time complexity of the operation must
+        be O(1)
+        """
+        self.list.pop()
+
+    def top(self):
+        """
+        Return an item from the top of the stack
+
+        Time complexity of the operation must
+        be O(1)
+        """
+        print(self.list)
+        return self.list[len(self.list) - 1]
+
+    def get_min(self):
+        """
+        Get the smallest item from the stack
+
+        Time complexity of the operation must
+        be O(1)
+        """
+        return min(self.list)
+
+
+stack = Stacks()
+
+stack.push(2)
+stack.push(3)
+stack.top()
+
+
+
+
+

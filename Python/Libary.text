@@ -1,0 +1,17 @@
+          Top 10 Python Libraries You Must Know In 2020
+a. Matplotlib
+Matplotlib helps with data analyzing, and is a numerical plotting library. We talked about it in Python for Data Science.
+b. Pandas
+Like we’ve said before, Pandas is a must for data-science. It provides fast, expressive, and flexible data structures to easily (and intuitively) work with structured (tabular, multidimensional, potentially heterogeneous) and time-series data.
+c. Requests
+Requests is a Python Library that lets you send HTTP/1.1 requests, add headers, form data, multipart files, and parameters with simple Python dictionaries. It also lets you access the response data in the same way.
+d. NumPy
+It has advanced math functions and a rudimentary scientific computing package.
+f. BeautifulSoup
+It may be a bit slow, BeautifulSoup has an excellent XML- and HTML- parsing library for beginners.
+e.SQLAlchemy
+SQLAlchemy is a library with well-known enterprise-level patterns. It was designed for efficient and high-performing database-access.
+h. SciPy
+Next up is SciPy, one of the libraries we have been talking so much about. It has a number of user-friendly and efficient numerical routines. These include routines for optimization and numerical integration.
+l. Pillow
+Pillow is a friendly fork of PIL (Python Imaging Library), but is more user-friendly. If you work with images, Pillow is your best friend.

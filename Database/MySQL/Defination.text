@@ -1,0 +1,650 @@
+Database
+Q)What is database?
+---database is collection of data
+--accessing and manuplating data
+----database is a collection of table
+Q)What is database Table?
+--tables holds the data
+--a collection of related data held in structure fortmat with in database
+---database made with lots of table
+Q)DataType?
+Numeric type ---> int decimal float double bit
+String Type ----> char varchar(1 to 255 char) text
+Date Type ---->time datetime timestamp
+Q)SQL VS MYSQL?
+--SQL is a language we use to talk to our database 
+--MYSQL is database managment system 
+used SQL:
+*MYsql 
+*SQLite
+*POSTgreSql
+*Oracle
+*Many other
+
+Q)Data type in SQL?
+CHAR And VARCHAR
+CHAR has a fixed length.
+VARCHAR has variable lenght.
+Decimal and INT
+Decimal(5,2).-->CREATE TABLE items(price DECIMAL(5,2));
+INT.-->CREATE TABLE items(price  INT);
+FLOAT and DOUBLE
+Store larg numbers using less speces.
+in float the issue after 7 digit.--->CREATE TABLE thingies (price FLOAT);
+in double issue after 14 digit
+TIME and DATE
+CREATE TABLE people (name VARCHAR(100), birthdate DATE, birthtime TIME, birthdt DATETIME); 
+INSERT INTO people (name, birthdate, birthtime, birthdt)
+VALUES('Padma', '1983-11-11', '10:07:35', '1983-11-11 10:07:35');
+DATE
+CURDATE()
+'YYYY-MM-DD' Format
+TIME
+CURTIME()
+	'HH:MM:SS' Format
+DATETIME
+NOW()
+	'YYYY-MM-DD HH:MM:SS' Format
+Formatting Dates and Time:
+DATE_FORMAT(date,format)
+ select date_format(birthtd, '%W %M %Y') from pepole ;
+DAYNAME()
+DAY()
+DAYFWEEEK()
+DAYOFYEAR()
+MONTH()
+MONTHNAME()
+HOUR()
+MINUTE()
+DATE MATH:
+DATEDIFF()-->return betweent date.
+SELECT name, birthdate, DATEDIFF(NOW(), birthdate) FROM people;
+DATE_ADD(date,intervale 1 second)--->add the sec,minut etc in given data
+SELECT birthdt, DATE_ADD(birthdt, INTERVAL 1 MONTH) FROM people;
+SELECT birthdt, DATE_ADD(birthdt, INTERVAL 10 SECOND) FROM people;
+SELECT birthdt, DATE_ADD(birthdt, INTERVAL 3 QUARTER) FROM people;
+SELECT birthdt, birthdt + INTERVAL 1 MONTH FROM people;
+SELECT birthdt, birthdt - INTERVAL 5 MONTH FROM people;
+TIMPSTAMPS: is a data type
+CREATE TABLE comments (
+    content VARCHAR(100),
+    created_at TIMESTAMP DEFAULT NOW()
+);
+
+CREATE TABLE comments2 (
+    content VARCHAR(100),
+    changed_at TIMESTAMP DEFAULT NOW() ON UPDATE NOW()
+);
+What's the difference between DATETIME and TIMESTAMP?
+------
+They both store datetime information, but there's a difference in the range, 
+TIMESTAMP has a smaller range. TIMESTAMP also takes up less space. 
+TIMESTAMP is used for things like meta-data about when something is created
+or updated.
+SQL Database basics?
+*select
+--->select statment is used to select data from Database
+*Select Distinct
+ --->select distinct statments is used to return only distince value
+SELECT DISTINCT author_lname FROM books;
+SELECT DISTINCT CONCAT(author_fname,' ', author_lname) FROM books;
+SELECT DISTINCT author_fname, author_lname FROM books;
+*Where
+--->where clause is used to filter record
+*LIMIT
+SELECT title, released_year FROM books 
+ORDER BY released_year DESC LIMIT 14;
+SELECT title, released_year FROM books 
+ORDER BY released_year DESC LIMIT 0,3;
+SELECT title, released_year FROM books 
+ORDER BY released_year DESC LIMIT 1,3;
+ 
+*And, Or, Not
+--->where clause can be combined with AND, OR,NOT
+*Order By(accending by default ASC)
+-->the order by keyword is used to sort the result in accending or decending order
+SELECT title FROM books ORDER BY title;
+SELECT author_lname FROM books ORDER BY author_lname DESC;
+SELECT title, pages FROM books ORDER BY released_year;
+SELECT title, author_fname, author_lname 
+FROM books ORDER BY 2;
+SELECT author_fname, author_lname FROM books 
+ORDER BY author_lname, author_fname;
+*Insert Into
+--->the insert into statment is used to insert new record
+*Nulls Values
+--->a field with NULL value is a field with no value
+*Update
+--->the update statements is used to modify the existing record
+*Delete
+--->the delete statmentd is used to delete existing record
+*Select Top
+--->the select top clause is used to spcify the number of record to returns
+*Min,Max,Count,Avg,Sum(Aggregate function):
+   MIN() function returns the smallest value of the selected columns
+   MAX() function will retturns the largest value in selected colums
+SELECT MIN(released_year) 
+FROM books;
+SELECT MIN(released_year) FROM books;
+SELECT MIN(pages) FROM books;
+SELECT MAX(pages) 
+FROM books;
+SELECT MAX(released_year) 
+FROM books;
+  Count() function will return the number of rows that match criterion
+SELECT COUNT(*) FROM books;
+SELECT COUNT(author_fname) FROM books;
+SELECT COUNT(DISTINCT author_fname) FROM books;
+SELECT COUNT(DISTINCT author_lname) FROM books;
+SELECT COUNT(DISTINCT author_lname, author_fname) FROM books;
+  AVG() function return avrage value of  numeric columns
+SELECT AVG(released_year) 
+FROM books;
+SELECT released_year, AVG(stock_quantity) 
+FROM books 
+GROUP BY released_year;
+SELECT author_fname, author_lname, AVG(pages) FROM books
+GROUP BY author_lname, author_fname;
+ SUM() function return the totel sum of numeric value
+SELECT SUM(released_year) FROM books; 
+SELECT author_fname,author_lname,Sum(pages) FROM books
+GROUP By author_lname,author_fname;
+*Like 
+Like oprators in used in Wher clause to search a specified patterns in a columns
+SELECT title, author_fname FROM books WHERE author_fname LIKE '%da%'; 
+SELECT title, author_fname FROM books WHERE author_fname LIKE 'da%';
+SELECT title FROM books WHERE  title LIKE 'the';
+*Wildcards
+--->A wild character is used to subsute one or more char in string
+SELECT title, stock_quantity FROM books;
+SELECT title, stock_quantity FROM books WHERE stock_quantity LIKE '____';
+SELECT title, stock_quantity FROM books WHERE stock_quantity LIKE '__';
+(235)234-0987 LIKE '(___)___-____'
+SELECT title FROM books;
+SELECT title FROM books WHERE title LIKE '%\%%'
+SELECT title FROM books WHERE title LIKE '%\_%'
+*In,Between,Alies,
+-->the in operator allow you to bspecify multiple value in where clause
+-->the Between operators selecte the value with the given range
+thye value can be number text date
+--->the SQL alieses are use to give vertul table or columns in table a tempory name
+*Joins,Inner join 
+-->Joins clause is used to combines row from two or more table based on related columns between them
+*Union
+          ---->the union operator to combine the result-set of two or more Select statment
+*Groups by:
+		--->group by statment groups the row that have same value into summary row like find the number of custmor in each entry
+SELECT title, author_lname FROM books
+GROUP BY author_lname;
+SELECT author_lname, COUNT(*) 
+FROM books GROUP BY author_lname;
+SELECT title, author_fname, author_lname FROM books;
+SELECT title, author_fname, author_lname FROM books GROUP BY author_lname;
+SELECT author_fname, author_lname, COUNT(*) FROM books GROUP BY author_lname;
+*Having , exist:
+                       ----> Having clause is aadded to SQL beacuse WHERE could not be used with  aggregata function
+----->exit oprator is used to test existing of any record in a subquery
+*Any,All:
+--->ANY,ALL oprator is used with where or having clause .
+--->Any operator is return true if any of subquery values meet the condition
+*Select Into:
+--->select into statment copies data from one table into new table
+*Insert Into Selects:
+---->the insert into select copies data from one table insert into another table
+*Null Function:
+--->IFNULL(), ISNULL(), COALESCE(), NVL()
+*Operators:
+*SQL Arithmetic OperatorsSQL Arithmetic Operators
+*SQL Bitwise Operators
+*SQL Comparison Operators
+*SQL Compound Operators
+*SQL Logical Operators
+Not equel !=
+Not Like 
+ SELECT title FROM books WHERE title LIKE 'W%';
+SELECT title FROM books WHERE title NOT LIKE 'W%';
+Greater than > >= < <=
+SELECT title, released_year FROM books WHERE released_year > 2000 ORDER BY released_year;
+AND(&&)
+ SELECT * 
+FROM books
+WHERE author_lname='Eggers' 
+    AND released_year > 2010 
+    AND title LIKE '%novel%';
+OR(||)
+SELECT title, 
+       author_lname, 
+       released_year, 
+       stock_quantity 
+FROM   books 
+WHERE  author_lname = 'Eggers' 
+              || released_year > 2010 
+OR     stock_quantity > 100;
+BETWEEN and NOT BETWWEN:
+ SELECT title, released_year FROM books 
+WHERE released_year BETWEEN 2004 AND 2015;
+SELECT title, released_year FROM books 
+WHERE released_year NOT BETWEEN 2004 AND 2015;
+SELECT CAST('2017-05-02' AS DATETIME); #CAST is used for coverting one data type to another
+IN and NOT IN and MODULO(%):
+SELECT title, released_year FROM books
+WHERE released_year NOT IN 
+(2000,2002,2004,2006,2008,2010,2012,2014,2016);
+ 
+SELECT title, released_year FROM books
+WHERE released_year >= 2000
+AND released_year NOT IN 
+(2000,2002,2004,2006,2008,2010,2012,2014,2016);
+ 
+SELECT title, released_year FROM books
+WHERE released_year >= 2000 AND
+released_year % 2 != 0;
+ 
+SELECT title, released_year FROM books
+WHERE released_year >= 2000 AND
+released_year % 2 != 0 ORDER BY released_year;
+
+1)List available databases:
+              show databases; 
+2)The general command for creating a database:
+            CREATE DATABASE database_name; 
+A specific example:
+         CREATE DATABASE soap_store;
+3)To drop a database:
+           DROP DATABASE database_name; 
+For Example:
+DROP DATABASE hello_world_db; 
+Remember to be careful with this command! Once you drop a database, it's gone! 
+
+4)USE <database name>; use the database that currently using
+-- example:
+USE dog_walking_app;
+SELECT database(); #show us which database we are using
+5)How to Create table in database?
+CREATE TABLE tablename
+  (
+    column_name data_type,
+    column_name data_type
+  );
+CREATE TABLE cats
+  (
+    name VARCHAR(100),
+    age INT
+  );
+6)How Do We Know It Worked?
+SHOW TABLES;
+SHOW COLUMNS FROM tablename;
+DESC tablename;
+Then view the warning:
+SHOW WARNINGS; 
+
+7)Dropping Tables?
+DROP TABLE <tablename>;
+ 
+A specific example:
+DROP TABLE cats; 
+Be careful with this command!
+
+8)Inserting data into  Tables?
+The "formula":
+          INSERT INTO table_name(column_name) VALUES (data);
+For example:
+            INSERT INTO cats(name, age) VALUES ('Jetson', 7);
+    MULTIPLEINSERT:
+INSERT INTO table_name 
+            (column_name, column_name) 
+VALUES      (value, value), 
+            (value, value), 
+            (value, value);
+
+9)Create table data  with NOT NULL and Setting Default Values?
+--->create table person2(name varchar(20) not null, age int not null);
+---->create table person3(name varchar(20) not null default 'don', age int not null default 22);
+10)What is Prymary Key Constraint?
+-->primary key constraint uniquely identifies each record in table
+-->Primary Key conatin must be UNIQE value
+-->A table can have only one primary key 
+create table unique_person(person_id int not null auto_increment, name varchar(100), age int, primary key (person_id));
+11)What is SQL Constraint?
+SQL constrains are used to specify rules for data in table
+Constarins can be columns level or table level
+following constraint are commonly used in SQL:
+*NOT NULL
+*UNIQUE
+*PRIMARY KEY
+*FOREIGN KEY
+*CHECK
+*DEFAULT
+* INDEX
+Another way of defining a primary key:
+CREATE TABLE employees (
+    id INT AUTO_INCREMENT NOT NULL PRIMARY KEY,
+    first_name VARCHAR(255) NOT NULL,
+    last_name VARCHAR(255) NOT NULL,
+    middle_name VARCHAR(255),
+    age INT NOT NULL,
+    current_status VARCHAR(255) NOT NULL DEFAULT 'employed'
+);
+
+12)Example that we worked CURD operations?
+CREATE:
+             CREATE cats table:
+ create table cats(cat_id int not null auto_increment,name varchar(100),breed varchar(100),age int,primary key(cat_id));
+INSERT data into cats table:
+insert into cats(name,breed,age)
+     values('Ringo','Tabby',4),('Candy','Maine coon',10),
+     ('Dumbledore','Main coon',11),
+     ('Egg','Persian',4),
+     ('Misty','Tabby',13),
+     ('George Michael','Ragdoll',9),
+     ('Jackson','Sphynx',7);
+READ:
+SELECT * FROM cats; 
+SELECT name FROM cats; 
+SELECT age FROM cats; 
+SELECT cat_id FROM cats; 
+SELECT name, age FROM cats;
+used where clause to filter data:
+ Introduction to WHERE
+Select by age:
+SELECT * FROM cats WHERE age=4; 
+Select by name:
+SELECT * FROM cats WHERE name='Egg'; 
+Notice how it deals with case:
+SELECT * FROM cats WHERE name='egG';
+SQL Aliases:
+SQL aliases are used to give a table, or a column in a table, a temporary name.
+Aliases are often used to make column names more readable.
+An alias only exists for the duration of the query.
+-->SELECT cat_id AS id, name FROM cats;
+-->SELECT name AS 'cat name', breed AS 'kitty breed' FROM cats;
+UPDATE:
+            Use :SET WHERE
+Change tabby cats to shorthair:
+UPDATE cats SET breed='Shorthair' WHERE breed='Tabby'; 
+
+Another update:
+UPDATE cats SET age=14 WHERE name='Misty'; 
+
+DELETE:
+ Use : WHERE
+DELETE FROM cats WHERE name='Egg';
+SELECT * FROM cats;
+SELECT * FROM cats WHERE name='egg';
+ DELETE FROM cats WHERE name='egg';
+SELECT * FROM cats;
+DELETE FROM cats;  #will delete all entry in table not table
+Q)What is string functions?
+CONCAT(str1,str2,...) and CONCAT_WS(sep,str1,str2,...)
+Returns the string that results from concatenating the arguments.
+Example:
+select author_fname as first, author_lname as last,concat(author_fname,author_lname) as full from books;
+SELECT CONCAT(author_fname, ' ', author_lname) FROM books;
+SELECT CONCAT_WS(' - ', title, author_fname, author_lname) FROM books;
+
+SUBSTRING(str1,start,end) or SUBSTRING(str1,end):
+here strart from 1:
+SELECT SUBSTRING('Hello World', 1, 4); #Hell
+SELECT SUBSTRING('Hello World', 7);#World
+SELECT SUBSTRING('Hello World', -3);#rld
+SELECT SUBSTRING(title, 1, 10) AS 'short title' FROM books;
+SELECT CONCAT(SUBSTRING(title, 1, 10),'...') FROM books;
+REPLACE(str1,from,to) :
+SELECT REPLACE('Hello World', 'Hell', '%$#@'); 
+SELECT REPLACE('Hello World', 'l', '7');#He77 Wor7d
+SELECT REPLACE('Hello World', 'o', '0');
+SELECT REPLACE('HellO World', 'o', '*');
+SELECT SUBSTRING(REPLACE(title, 'e', '3'), 1, 10) AS 'weird string'
+FROM books;
+REVERSE(str1) :
+SELECT REVERSE('Hello World');
+SELECT REVERSE(author_fname) FROM books;
+SELECT CONCAT('woof', REVERSE('woof'));
+SELECT CONCAT(author_fname, REVERSE(author_fname)) FROM books;
+CHAR_LENGTH(str1);
+SELECT CHAR_LENGTH('Hello World');
+SELECT author_lname, CHAR_LENGTH(author_lname) AS 'length' FROM books;
+SELECT CONCAT(author_lname, ' is ', CHAR_LENGTH(author_lname), ' characters long') FROM books;
+Resource: sql-format.com
+UPPER AND LOWER(str1);
+SELECT UPPER('Hello World');
+SELECT LOWER('Hello World');
+SELECT UPPER(title) FROM books;
+SELECT CONCAT('MY FAVORITE BOOK IS ', UPPER(title)) FROM books;
+SELECT CONCAT('MY FAVORITE BOOK IS ', LOWER(title)) FROM books;
+Q)What is SQL - Sub Queries?
+it will take more time as two seprate query is run called subquery
+SELECT * FROM books  WHERE pages = (SELECT Min(pages) FROM books); 
+it will take less time as only one query is run
+SELECT * FROM books  ORDER BY pages ASC LIMIT 1;
+*A Subquery or Inner query or a Nested query is a query within another SQL query and embedded within the WHERE clause.
+*A subquery is used to return data that will be used in the main query as a condition to further restrict the data to be retrieved.
+*Subqueries can be used with the SELECT, INSERT, UPDATE, and DELETE statements along with the operators like =, <, >, >=, <=, IN, BETWEEN, etc.
+
+SELECT author_fname, 
+       author_lname, 
+       Min(released_year) 
+FROM   books 
+GROUP  BY author_lname, 
+          author_fname;
+ 
+SELECT
+  author_fname,
+  author_lname,
+  Max(pages)
+FROM books
+GROUP BY author_lname,
+         author_fname;
+ 
+SELECT
+  CONCAT(author_fname, ' ', author_lname) AS author,
+  MAX(pages) AS 'longest book'
+FROM books
+GROUP BY author_lname,
+         author_fname;
+
+
+Q)What is case statment in SQL?
+it is a conditional statment as IF and ELSE
+SELECT title, stock_quantity,
+    CASE 
+        WHEN stock_quantity BETWEEN 0 AND 50 THEN '*'
+        WHEN stock_quantity BETWEEN 51 AND 100 THEN '**'
+        ELSE '***'
+    END AS STOCK
+FROM books;
+ 
+SELECT title,
+    CASE 
+        WHEN stock_quantity BETWEEN 0 AND 50 THEN '*'
+        WHEN stock_quantity BETWEEN 51 AND 100 THEN '**'
+        ELSE '***'
+    END AS STOCK
+FROM books;
+ 
+SELECT title, stock_quantity,
+    CASE 
+        WHEN stock_quantity BETWEEN 0 AND 50 THEN '*'
+        WHEN stock_quantity BETWEEN 51 AND 100 THEN '**'
+        WHEN stock_quantity BETWEEN 101 AND 150 THEN '***'
+        ELSE '****'
+    END AS STOCK
+FROM books;
+ 
+SELECT title, stock_quantity,
+    CASE 
+        WHEN stock_quantity <= 50 THEN '*'
+        WHEN stock_quantity <= 100 THEN '**'
+        ELSE '***'
+    END AS STOCK
+FROM books; 
+
+
+
+Q)Relationship in Database?
+*One to one  
+*One to Many --->one book many review
+*Many to Many --->one book have many author and one author have many book
+
+One to Many
+Customers and Orders
+one customer have many order but each of those order is associated with exactly one user.
+SQL FOREIGN KEY Constraint
+A FOREIGN KEY is a key used to link two tables together.
+A FOREIGN KEY is a field (or collection of fields) in one table that refers to the PRIMARY KEY in another table.
+The table containing the foreign key is called the child table, and the table containing the candidate key is called the referenced or parent table.
+Creating the customers and orders tables
+CREATE TABLE customers(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(100),
+    last_name VARCHAR(100),
+    email VARCHAR(100)
+);
+CREATE TABLE orders(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_date DATE,
+    amount DECIMAL(8,2),
+    customer_id INT,
+    FOREIGN KEY(customer_id) REFERENCES customers(id)
+);
+Errors
+* a foreign key constraint fails
+This INSERT fails because of our fk constraint.  No user with id: 98
+INSERT INTO orders (order_date, amount, customer_id)
+VALUES ('2016/06/06', 33.67, 98);
+
+
+Q)What is SQL JOIN?
+A JOIN clause is used to combine rows from two or more tables, based on a related column between them.
+IMPLICIT INNER JOIN
+select * from customers,orders where customers.id = orders.customer_id;		SQL INNER JOIN Keyword:
+The INNER JOIN keyword selects records that have matching values in both tables.
+SELECT column_name(s)
+FROM table1
+INNER JOIN table2
+ON table1.column_name = table2.column_name;
+ELECT * FROM customers
+JOIN orders
+    ON customers.id = orders.customer_id;
+    
+SELECT first_name, last_name, order_date, amount 
+FROM customers
+JOIN orders
+    ON customers.id = orders.customer_id;
+    
+SELECT *
+FROM orders
+JOIN customers
+    ON customers.id = orders.customer_id;
+
+SQL LEFT JOIN Keyword
+The LEFT JOIN keyword returns all records from the left table (table1), and the matched records from the right table (table2). The result is NULL from the right side, if there is no match.
+SELECT column_name(s)
+FROM table1
+LEFT JOIN table2
+ON table1.column_name = table2.column_name;
+
+
+SELECT * FROM customers
+LEFT JOIN orders
+    ON customers.id = orders.customer_id;
+SELECT first_name, last_name, order_date, amount
+FROM customers
+LEFT JOIN orders
+    ON customers.id = orders.customer_id; 
+SELECT 
+    first_name, 
+    last_name,
+    IFNULL(SUM(amount), 0) AS total_spent
+FROM customers
+LEFT JOIN orders
+    ON customers.id = orders.customer_id
+GROUP BY customers.id
+ORDER BY total_spent;
+
+SQL RIGHT JOIN Keyword
+The RIGHT JOIN keyword returns all records from the right table (table2), and the matched records from the left table (table1). The result is NULL from the left side, when there is no match.
+SELECT 
+    IFNULL(first_name,'MISSING') AS first, 
+    IFNULL(last_name,'USER') as last, 
+    order_date, 
+    amount, 
+    SUM(amount)
+FROM customers
+RIGHT JOIN orders
+    ON customers.id = orders.customer_id
+GROUP BY first_name, last_name;
+
+-- WORKING WITH ON DELETE CASCADE
+
+CREATE TABLE customers(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(100),
+    last_name VARCHAR(100),
+    email VARCHAR(100)
+);
+ 
+CREATE TABLE orders(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    order_date DATE,
+    amount DECIMAL(8,2),
+    customer_id INT,
+    FOREIGN KEY(customer_id) 
+        REFERENCES customers(id)
+        ON DELETE CASCADE
+);
+Many to Many 
+Reviewers Series and Review Tables
+one series have many review and one review has associate with may series
+-- CREATING THE REVIEWERS TABLE
+CREATE TABLE reviewers (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    first_name VARCHAR(100),
+    last_name VARCHAR(100)
+);
+-- CREATING THE SERIES TABLE
+CREATE TABLE series(
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    title VARCHAR(100),
+    released_year YEAR(4),
+    genre VARCHAR(100)
+);
+-- CREATING THE REVIEWS TABLE
+CREATE TABLE reviews (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    rating DECIMAL(2,1),
+    series_id INT,
+    reviewer_id INT,
+    FOREIGN KEY(series_id) REFERENCES series(id),
+    FOREIGN KEY(reviewer_id) REFERENCES reviewers(id)
+);
+
+
+
+SELECT first_name, 
+       last_name, 
+       Count(rating)                    AS COUNT, 
+       Ifnull(Min(rating), 0)           AS MIN, 
+       Ifnull(Max(rating), 0)           AS MAX, 
+       Round(Ifnull(Avg(rating), 0), 2) AS AVG, 
+       CASE 
+         WHEN Count(rating) >= 10 THEN 'POWER USER' 
+         WHEN Count(rating) > 0 THEN 'ACTIVE' 
+         ELSE 'INACTIVE' 
+       end                              AS STATUS 
+FROM   reviewers 
+       LEFT JOIN reviews 
+              ON reviewers.id = reviews.reviewer_id 
+GROUP  BY reviewers.id; 
+
+Joining Three Tables toghter
+SELECT 
+    title,
+    rating,
+    CONCAT(first_name,' ', last_name) AS reviewer
+FROM reviewers
+INNER JOIN reviews 
+    ON reviewers.id = reviews.reviewer_id
+INNER JOIN series
+    ON series.id = reviews.series_id
+ORDER BY title;

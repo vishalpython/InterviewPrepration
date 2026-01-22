@@ -1,0 +1,534 @@
+1]sort the list in python?
+	def insertionSort(arr):
+	    for i in range(1,len(arr)):
+			key = arr[i]
+			j=i-1
+			while j>=0 and key<arr[j]:
+		    	arr[j+1]=arr[j]
+		    j-=1
+		arr[j+1]=key   
+	    return arr    
+	print(insertionSort([12,11,13,5,6]))  # [11,12,13,5,6]  
+	
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+2]find the factorials?
+	def factorial(n):
+	    if n==0:
+			result=1
+	    else:
+			result = n*factorial(n-1)
+    	return result
+    	print(factorial(5))   
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+        
+3]serch the number from given list off arr ex [1,3,4,5],4?
+
+	def search_element(arr,ele):
+	    left = 0
+	    right = len(arr)-1
+	    while left<=right:
+		mid = (left+right)//2
+		if ele>arr[mid]:
+		    left+=mid
+		elif ele<arr[mid]:
+		    right-=mid
+		else:
+		    return mid
+	    
+	    
+	print(search_element([1,3,4,5],1))  
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	  
+4]find second largest?
+	def second_large(arr):
+	    max_value= sec_large = float('-inf') 
+	    for i in arr:
+		if i>max_value:
+		   sec_large = max_value
+		   max_value = i
+		  
+		elif i>sec_large and i!=max_value:
+		    sec_large = i
+	    return  sec_large       
+	    
+	    
+	print(second_large([1,8,3,5,10,4])) 
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+5]remove duplicate from list?
+	def remove_duplicate(arr):#[1,1,2,2,3,3,4]
+                          #[1,2,2,2,3,3,4]
+                          #[1,2,3,3,3,3,4]
+                          #[1,2,3,4,3,3,4]
+	    i=0
+	    for j in range(1,len(arr)):
+		if arr[i]!=arr[j]:
+		    i+=1
+		    arr[i]=arr[j]
+	    return arr[0:i+1:1]        
+ 
+	print(remove_duplicate([1,1,1,2,6,3,4,5,5,5,6,6,]))
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+7]write the function called sum zero which accept the sorted arr and return the?
+
+	def sum_zero(arr):
+	  left = 0
+	  right = len(arr) - 1
+	  l = []
+	  while left<right:
+	    sum = arr[left]+arr[right]
+	    if sum == 0:
+		l.append((arr[left],arr[right]))
+		left+=1
+		right-=1
+	    elif sum>0:
+		right-=1
+	    else:
+		left+=1
+	  return l      
+		      
+	   
+	    
+	print(sum_zero([-4,-2,-1,0,1,2,3,4]))    
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+10]balanaced strings?
+	def balanced_string(string):
+	    blanced = ['{}','()','[]']
+	    while any(br in string for br in blanced):
+		for br in blanced:
+		    string = string.replace(br,'')
+	    return not string       
+	   
+	    
+	print(balanced_string('[({[)]})]'))   
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q)fibonacci serise?
+
+	def fibonacci():
+	 a,b = 0,1
+	 while True:
+	     yield a
+	     a,b=b,a+b
+	     
+		      
+	   
+	n=int(input("enter the  number"))   
+	fib = fibonacci()
+	for _ in range(n):
+	    print(next(fib))
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 12]reverse string '@abc#$sws' --> '@sws#cba'
+	 def reverse_string(arr):
+	  left = 0
+	  right = len(arr) - 1
+	  while left<right:
+	    if arr[left].isalpha():
+		if arr[right].isalpha():
+		    arr[left],arr[right] = arr[right],arr[left]
+		    left+=1
+		    right-=1
+		else:
+		    right-=1
+	    else:
+		left+=1
+	  return ''.join(arr)      
+              
+   
+    
+print(reverse_string(list('@abc#$sws'))) 
+
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- 
+ 13]sort dict?
+ 
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 14]merge two list [1,3,4,6,7] [2,5,8]?
+ 	l1 = [1,3,4,6,7,8,8,8,9] 
+	l2 = [2,5,8,13]
+
+	left = 0
+	right = 0
+	l = []
+	while right <= len(l2)-1 and left<=len(l1)-1:
+	    if l1[left]<l2[right]:
+		l.append(l1[left])
+		left+=1
+	    else:
+		l.append(l2[right])
+		right+=1
+		
+        
+print(l+l2[right::])
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------  
+ Q)"bbbaaaaaaachhhhhhgjjjj"  find the non ocurring second
+ 
+ 	string = 'bbbaaaaaaachhhhhhgjjjj'
+ 	d= {key:string.count(key) for key in string}
+	print([key for key in d if d[key]==1][1])
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+
+ Q) [[3,4,5],[1,2,3],[0,1,2]] sort according second ele
+ 	my_list = [[3, 4, 5], [1, 2, 3], [0, 1, 2]]
+	a = sorted(my_list,key = lambda x:x[0])
+	print(a)
+        
+        
+        second solu:
+        	my_list = [[3, 4, 5], [1, 2, 3], [0, 1, 2]]
+
+		def insertionsort(arr):
+		    for i in range(1,len(arr)):
+			key = arr[i]
+			j=i-1
+			while j>=0 and key[1]<arr[j][1]:
+			    arr[j+1]=arr[j]
+			    j-=1
+			    
+			arr[j+1]=key
+		    return arr
+		print(insertionsort(my_list)) 
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Q) [1,2,3,[4,5,6],7,8,9]  --> [1,2,3,4,5,6,7,8,9]
+ 	nested_list = [1,2,3,[4,5,6],7,8,9]
+	flat_list =[item for sub_list in nested_list for item in (sub_list if isinstance(sub_list,list) else [sub_list]) ]
+ 
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+ Q)l1 = [1,2,3,4,5,6,1,2,3] want  repitative/  Q)string = "abderfgtr" reptative /6]count unique value?
+ 	
+
+	def non_repetative(arr):#[1,1,2,2,3,3,4]
+                          #[1,2,2,2,3,3,4]
+                          #[1,2,3,3,3,3,4]
+                          #[1,2,3,4,3,3,4]
+	    d = {key:arr.count(key) for key in arr if arr.count(key)==1}
+	    return d
+    
+ 
+	print(non_repetative([1,1,1,2,6,3,4,5,5,5,6,6,]))
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q)fetch the integer l = [[(1,2,3,"abcdef")],["125",54165,"sdhgv"],8,9,6,7]
+	def get_integers(lst):
+	    integers = []
+	    for item in lst:
+		if isinstance(item, int):
+		    integers.append(item)
+		elif isinstance(item, list) or isinstance(item, tuple):
+		    integers.extend(get_integers(item))
+	    return integers
+
+	l = [[(1, 2, 3, "abcdef")], ["125", 54165, "sdhgv"], 8, 9, 6, 7]
+
+	integers = get_integers(l)
+	print(integers)
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Q)lambda with list?
+		original_list = [10, 20, 30, 50, 44,55]
+		filter_list = [(lambda x:x**2)(x) for x in original_list]
+		print(filter_list)
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Q)# find the longest common prefix string amongst an array of strings 
+# Input: strs = ["flower","flow","flight"]
+# Output: "fl"
+
+# Input: strs = ["dog","racecar","car"]
+# Output: ""
+
+# Input: strs = ["flower","flow","flight"]
+# Output: "fl"
+
+# Input: strs = ["dog","racecar","car"]
+# Output: "
+
+	def function(arr):
+	    min_len = min(len(s) for s in arr)
+	    print(min_len)
+	    prifix = ''
+	    for i in range(4):
+		char = arr[0][i]
+		if all(s[i]==char for s in arr):
+		    prifix+=char
+		else:
+		    break
+	    return  prifix   
+	    
+    
+	print(function( ["dog","racecar","car"]))  
+	
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+transactions_3 = [
+    ["customer_3", "event_70", "4000"],
+    ["customer_3", "event_71", "6900"],
+    ["customer_1", "event_40", "1600"],
+    ["customer_6", "event_74", "6900"],
+    ["customer_8", "event_75", "7400"],
+    ["customer_1", "event_43", "6400"],
+    ["customer_3", "event_52", "6300"],
+    ["customer_6", "event_25", "3500"],
+    ["customer_1", "event_62", "2500"]
+]
+report_sales(transactions_3) => customer_1: (3, 10500), customer_3: (3, 17200), customer_6: (2, 10400), customer_8: (1, 7400)
+
+def function(tra):
+    frequency = {}
+  
+    for t in tra:
+    
+        if t[0] in frequency:
+            
+           frequency[t[0]]= (frequency[t[0]][0]+1,frequency[t[0]][0]+int(t[2]))
+        else:
+            
+            frequency[tra[0]]=(1,int(tra[2]))       
+    print(frequency) 
+function(transactions_3)
+#{'customer_3':(nb-event,total_spend)}     
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q)map function for two list 
+		l1 = [10,20,30]
+		l2=[1,2,3]
+		o = map(lambda x,y:x*y,l1,l2)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# Write a coding snippet to convert the parent list into two different list, one having the numbers that occurs only once in the list  and other list to have numbers that appears more than once
+# Example: Input -> parent = [1,4,5,4,6,8,1,2,9,3,4]
+
+# Output ->    child1 = [2,3,5,6,8,9]
+# 		child2 = [1,4]
+
+		parent = [1,4,5,4,6,8,1,2,9,3,4]
+		child1 = []
+		child2 = []
+
+		d = {key:parent.count(key) for key in parent}
+		for key in d:
+		    if d[key]>1:
+			child2.append(key)
+		    else:
+			child1.append(key)
+		print(child1,child2) 
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------		
+Q)str1 = "aa"
+     str2 = "ab"
+     return false
+     str1 = "learn creative problem solving by doing questions!"
+     str2 = "i love leetcode!"/ 9]anagram?
+     
+11}Given an integer array, divide the array into 2 subsets A and B while respecting the following conditions:
+ 
+ The function is expected to return an INTEGER_ARRAY.
+ The function accepts INTEGER_ARRAY arr as parameter.
+ The intersection of A and B is null.
+ The union A and B is equal to the original array.
+ The number of elements in subset A is minimal.
+ The sum of A's elements is greater than the sum of B's elements.  
+ 
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- 
+ Ques1:
+Python script to get the sum of all the digits of a multi-digit number. Repeat until the final sum is a single digit number.
+
+	# 12345
+
+	def singledigit(arr):
+	    left = 0
+	    right = 1
+	    sum_num = 0
+	    while left < right and right < len(arr):
+		sum_num = sum_num + int(arr[left]) + int(arr[right])
+		left += 2
+		right += 2
+	    sum_num =  sum_num + int(arr[len(arr) - 1]) if left == len(arr)-1 else sum_num
+	    if len(str(sum_num)) > 1:
+
+		singledigit(list(str(sum_num)))
+
+	    if len(str(sum_num)) == 1:
+		print(sum_num)
+
+
+	digit = 123456789
+	output = singledigit(list(str(digit)))
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+sum the ele in list:
+[1, 4, [3, 2, [6, 10], 7, 9, [8, 5]]]
+	l = [1, 4, [3, 2, [6, 10], 7, 9, [8, 5]]]
+	sum_num = 0 
+	def function(arr):
+	    global sum_num
+	    left = 0
+	    lis = []
+	    for i in arr:
+		if isinstance(i,int):
+		    sum_num+=i
+		if isinstance(i,list):
+		    function(i)
+		    
+	function(l)
+	print(sum_num)
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+merge list
+l1 = [1, 2, 3, 10]
+l2 = [4, 9, 10, 11]	
+
+
+---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Ques2:
+Make a function which accepts at least 1 non-keyword numeric argument, and 1 boolean type keyword argument "prime_check" with False being the default value.
+Function must return always return 2 values
+1. the sum of all the non-keyword arguments passed,
+2. If "prime_check" value is True, then return boolean value True/False if the number is prime/non-prime respectively.
+3. If "prime_check" value is False, then return None
+
+	def function(*value,prime_check=False):
+	    sum_num = sum(value)
+	    prime_number = None
+	    if prime_check:
+		if sum_num > 1:
+		    for i in range(2,int(sum_num/2)+1):
+		        if (sum_num%i) == 0:
+		            prime_number = False
+		            break
+		    else:
+		        prime_number = True
+		else:
+		    prime_number = False
+	    return sum_num,prime_number
+	    
+	out = function(1,2,prime_check=False)  
+	print(*out)
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Q)How to make multiple calls in one go?
+	app.task(
+
+
+    time_limit=settings.BULK_PUSH_NOTIFICATIONS_TIME_LIMIT,
+
+
+    soft_time_limit=settings.BULK_PUSH_NOTIFICATIONS_TIME_LIMIT - 10,
+
+
+)
+
+def op_call():
+
+
+    import requests
+
+
+    res = requests.get("https://odm.officertrak.com/api/v2/job/my?email=stephanie.law@tucsonaz.gov")
+
+
+    print(res)
+
+
+
+for i in range(100):
+
+
+    op_call.delay()   
+
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ 
+class Expense:
+    def __init__(self,sender,amount,beneficiary):
+        self.sender = sender
+        self.amount = amount
+        self.beneficiary = beneficiary
+
+class Group:
+    def __init__(self,members):
+        self.members = set(members)
+        self.expenses=[]
+        
+    def add_expenses(self,sender,amount,beneficiary):
+        expense = Expense(sender,amount,beneficiary)
+        self.expenses.append(expense)
+        
+        
+    def calculate_debt(self):
+        debts = {}
+        for member in self.members:
+            debts[member] = {'amount':0,'spender':'','member':''}
+            
+
+        for expense in self.expenses:
+            amount_per_member = expense.amount / len(expense.beneficiary)
+            for member in expense.beneficiary:
+                if member != expense.sender:
+                    debts[member]['amount']+=amount_per_member
+                    debts[member]['member'] = member
+                    debts[member]['spender'] = expense.sender
+                    
+            
+                    
+        for member,data in debts.items():
+            amount = data.get('amount',0)
+            sender = data.get('spender')
+            if amount>0:
+                 print(f"{member} owes {amount} rs to {sender}")
+        
+
+        
+        
+def main():
+    print('Welcome to Group Expense Calculator')
+    group_member = input("Enter the members of the group separated by commas: ").split(',')
+    group = Group(group_member)
+    while True:
+        print("\n1. Add the expense\n2.Calculate debts\n3.Exit")
+        option = input("Enter option: ")
+        if option == "1":
+            spender = input("Enter spender's name: ").lower()
+            amount = float(input("Please input the total spent amount: "))
+            beneficiaries = input("Enter the members involved separated by commas: ").split(',')
+            
+            group.add_expenses(spender,amount,beneficiaries)
+            print("Expense added successfully!")
+        if option =='2':
+            debts = group.calculate_debt()
+            # print("\nDebts:",debts)
+            # for member ,debt in debts.items():
+            #     print(f"{member} owes {debt}")
+        if  option=='3':
+            print("Exiting. Goodbye!")
+            break
+
+        else:
+            print("Invalid option. Please choose a valid option.")
+            
+if __name__ == "__main__":
+    main()
+
+            
+            
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+        
+            
+# g = Group('a','b','c')
+# print(g.members)
+# g.add_expenses('a',200,'b')    
+# g.add_expenses('c',400,'b')
+# g.add_expenses('a',200,'c','a')  
+# g.calculate_debt()
+
+

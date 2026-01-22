@@ -1,0 +1,104 @@
+              Git Commands
+Q)What is a Git repository?
+A Git repository is the .git/ folder inside a project. This repository tracks all changes made to files in your project, building a history over time. Meaning, if you delete the .git/ folder, then you delete your project’s history.
+1) git init
+this  command turn a dirctory into an empty git repository .git/
+2) git add
+          git add <file-name> or git add . 
+add file to staging area for Git (  Before a file is available to commit to a reepository file need to be added into git index(staging area))
+3) git commit 
+git commit -m "any message"
+push the changes made to file into local reporitory(for each reference each commit has unnique id)
+4) git status
+this command returns the current stage of the repository if there is no channges it will return nothing to commit working directory clean 
+5) git config
+above added globally:
+$ git config --global user.name 'Vishal'
+$ git config --global user.email 'vishalgore889@gmail.com'
+on current reporsitory:
+$ git config user.name 'Vishal'
+$ git config user.email 'vishalgore889@gmail.com'
+is how to assign these settings  to importent setting are user have user.name and user.email
+Q)What is a Git Branch?
+Branching in git is used to maintain code, before committing it on the master branch. With the help of it, one can verify a list of branches, able to create new branches, remove unnecessary branches and many more operations to do with this functionality.
+6) git branch
+$ git branch
+list all the branch that prresent in git reporsitory
+
+$ git branch '< branch name >'
+create a new branch with branch name
+
+$ git checkout '<branch name>'
+move to new brach that created and work on it
+7) mearge new branch  to master branch.
+$ git checkout master
+switch to master branch so that for merg new branch to master
+            $ git merge <new branch>
+merged new branch to master branch
+
+       $ git branch -d <new branch>
+it will deleted the new branch
+
+       $ git checkout -b newbranch
+it will crreate a new branch and check out into it
+8) how to added to origin i.e git hub.
+$ git remote add origin <ssh-link>
+
+9) git clone
+Cloning is a process of creating an identical copy of a Git Remote Repository to the local machine.
+$ git clone <ssh-link>
+10) git pull
+pull the  changes that are made someone else in the git hub to my local reporsitory
+$ git pull origin master
+11) git push 
+push all the changees that i made in my projet  into git-hub
+$ git push origin <branch name>
+12) git stash 
+To save changes made when they are not in a state to commit them to repository 
+thest store the work  and will give clean worrking directory(bug maintain)
+work after the git add command
+ $ git stash -u
+nothing to commit worrking dirr clean
+
+       $ git stash list
+show thee modification
+
+       $ git stash show
+                 inspect the file
+       after the fix changes or remove bug we can apply stash  and it will go to commit stage
+             $ git stash apply
+13) git log
+The git log command allows you to see the commits made to a repository so that you can easily see what changes have been made to a project and by whom.
+The git log command is similar to the git status command in that both commands give you more information about your repository.
+However, whereas the git status command is focused on the current working directory, git log allows you to see the history of your repository.
+This helps give context and history for a repository
+$ git log
+$git log --before='data'
+
+14) git revert
+It's help you to roll back to the pervious version of file.
+$ git log --oneline
+$ git revert 33a2a97
+how to go current vesion of file
+$ git revert HEAD
+
+14) git rest
+We all do mistakes while using git, if you want to reset your local branch and basically reset it back to how the remote branch is then calling the following command will do so. This will basically throw away any uncommitted changes you have and reset the branch to the latest pushed commit.
+$ git reset --hard origin/HEAD
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,44 @@
+[
+  {
+    "candidate_id": 1,
+    "candidate_name": "Vishal",
+    "overall_score": 4.5,
+    "feedback": {
+      "Bob": {
+        "interviewer": "Bob",
+        "role": "Developer",
+        "technical_match": true,
+        "comments": "Strong fundamentals.",
+        "score": 4
+      },
+      "Carol": {
+        "interviewer": "Carol",
+        "role": "Manager",
+        "leadership_potential": true,
+        "comments": "Good long-term fit.",
+        "score": 5
+      }
+    }
+  },
+  {
+    "candidate_id": 1,
+    "candidate_name": "Vishal",
+    "overall_score": 4.5,
+    "feedback": {
+      "Bob": {
+        "interviewer": "Bob",
+        "role": "Developer",
+        "technical_match": true,
+        "comments": "Strong fundamentals.",
+        "score": 4
+      },
+      "Carol": {
+        "interviewer": "Carol",
+        "role": "Manager",
+        "leadership_potential": true,
+        "comments": "Good long-term fit.",
+        "score": 5
+      }
+    }
+  }
+]

@@ -1,0 +1,141 @@
+                                        GIT
+
+GIT tool that allow you to keep track of all the changes that you make to your project.
+before using git you need to set up your project 
+inlize the git project by using CMD --git init
+git init which is inistilize the git project in the project folder
+git add . which add the current file in the git project
+git commit -am "Initial commit" the added file should be commited with masseg 
+Pushing the project on gitHub:
+ genrate ssh key by using following commend:
+"ssh-keygen"
+ls ~/.ssh
+ cat ~/.ssh/id_rsa.pub to get SSH KEY from CMD
+add this SSH KEY to GITHUB in SSH section and create repo
+or create a new repository on the command line:
+echo "# profile-rest-API" >> README.md
+git init
+git add README.md
+git commit -m "first commit"
+git branch -M main
+git remote add origin git@github.com:vishalpython/profile-rest-API.git
+git push -u origin main
+or push an existing repository from the command line:
+git remote add origin git@github.com:vishalpython/profile-rest-API.git
+git branch -M main
+git push -u origin main
+How to add all file into git hub:
+git add .
+git commit -am "message"
+push all file to git:
+git push origin
+
+creating python vertual env:
+python -m venv  ~/env  #path to creat vertual env vartual env is set of files wich you work  on and this is a directory where it install all of the dependencies when you install them with the python packge manager
+as we create new vertual env we need to activate them and deactivate them so when your activate them in env all of dependinces that you run on python application wii be pulled  form vertual env insted of base oprating system 
+To acitivate ver env type:
+source ~/env/bin/activate
+To deactivate type:
+deacivate
+Vagrant::
+vagrant init ubuntu/bionic64 
+A `Vagrantfile` has been placed in this directory. You are now
+ready to `vagrant up` your first virtual environment! Please read
+the comments in the Vagrantfile as well as documentation on
+`vagrantup.com` for more information on using Vagrant.
+vagrant up
+vagrant ssh
+cd /vagrant
+python -m venv  ~/env  
+source ~/env/bin/activate
+ pip install -r requirements.txt
+django-admin.py startproject profiles_project .
+python manage.py startapp profiles_api
+
+Enable our APP in Django settings.py:
+INSTALLED_APPS = [
+    'rest_framework',
+    'rest_framework.authtoken',
+    'profiles_api',
+]
+Test and commit our changes:
+python manage.py runserver 0.0.0.0:8000
+
+For mysql in python use:
+sudo apt-get install gcc libpq-dev -y
+sudo apt-get install python-dev  python-pip -y
+sudo apt-get install python3-dev python3-pip python3-venv python3-wheel -y
+pip3 install wheel
+
+
+                      profile_rest_API
+1.create new profile:
+handle registration of new user
+validate profile data
+
+2.Listing existing profiles
+search for profile
+search using email or name
+
+3.View specific profile 
+profile ID
+
+4.Update Profile for logged in user
+change name email and password
+
+5.Delete profile
+
+API URLS:
+/api/profile/ --->list all profile when HTTP GET method call
+                     ---->create new profile when HTTP POST method call
+
+/api/profile/<profile-id>/ --->view specific profile details by using HTTP GET
+                                          ---->update object using HTTP PUT/PATCH
+                                           ----->remove it completely using HTTP DELETE
+
+                              Permissions.py
+provide for making your own custom permission classes
+ex.Allow user to edit there own profile
+add has_permission function to the class which get call every time a request is made to the api that we assign permission to thiis function
+this function return true or false to determine wheter the aunthicate user has a permission the trying to do 
+from rest_framework import permissions
+
+
+class UpdateOwnProfile(permissions.BasePermission):
+    """Allow user to edit there own profile"""
+
+    def has_permission(self, request, view, obj):
+        """Check user trying to update own profile"""
+        if request.method in permissions.SAFE_METHODS:
+            return True
+
+       return obj.id == request.user.id        
+
+
+                         TokenAuthentication
+a tokenauthentication is going to be type of authentication we use for user to authenticted themself with our API it work by genrating random token string when the user logs in and then every request we make to there API we  need to atunticate we add this token string to request and thats effectivly password to check every request made is authenticated correctly  
+it work by genrating token which is like random string when you login and then evey request you make to the api that you wish to authnticate you include this token in the header 
+add an endpoint to the api  thats allow you to genrate an authentication token this is login api
+from rest_framework.authentication import TokenAuthentication
+
+                         
+                                     ObtainAuthToken
+this is a view that comes with django fream_work that we can use to genrate an authtoken 
+
+class UserProfileViewSets(viewsets.ModelViewSet):
+    """Handle creating and updating profile"""
+    serializer_class = serializers.UserProfileSerializer
+    queryset = models.User.object.all()
+    authentication_classes = (TokenAuthentication,)
+    permission_classes = (permissions.UpdateOwnProfile,)
+    filter_backends = (filters.SearchFilter,)
+    search_fields = ('full_name','email')
+
+
+class UserLoginApiView(ObtainAuthToken):
+    """Handle creating user authentication tokens"""
+    renderer_classes = api_settings.DEFAULT_RENDERER_CLASSES
+
+from rest_framework.authtoken.views import ObtainAuthToken
+"token": "f46c3901b7017434add59a9fbabd8efb034e3a37"
+we get this token when we login with username and password now the way that authentication work is every single request thats made to the api has a HTTP header what we do we add the token to autorization header for the request thqt we use to authenticate so when you make a request HTTP get,put,patch we gone provide header we are going to add a key called  authrozition and we are going to  pass this token with the request and then django rest framework recive  that request it can check wheter this token exist it the database and retrive appropate user for this token so we are we are going to use  mod header crom extansion to set  our header 

@@ -1,0 +1,43 @@
+GEN AI:18/11/2025 https://docs.langchain.com/oss/python/langchain/agents
+1]How you optmize llm call in ai?
+2]What is Agent and how agent will work automatically?
+3]What is injection prompt and how to metigate this
+4]What is azure data factory and compontent on this
+5]How to scale the GEN AI application
+6]On basic of which parameter you deside the chunking 
+7]Where you use agent and how you used in your project
+8]How you keep llm update with real time result
+
+9]Write a Python script to process a large CSV file (100 million rows) and perform the following operations: from csv import opencsv
+a)+ Filter out rows with missing values  
+b)+ Convert a column to datetime format
+c)+ Group by a column and calculate the sum of another column
+d)+ Write the result to a new CSV fil
+10]What is abstract base call
+11]Sort the list what is bubble sort
+12]How to classficy the document in the project based on llm
+13]Pagination in django
+14]Which is good raw sql or orm
+15]What is serialixation in django
+16]How you write pytest
+17]What is the rate limminting in python
+18]How you use casche in redis
+19]How you deployed any code using ci cd pipe line
+20]How you insure code coverage
+21]How you get all migrations list in django
+22]# 1Q.Write a Python function that estimates tokens using whitespace + punctuation splitting.
+23]# 2Q.Write a decorator @retry(times=3, delay=1) that retries a function when it raises an exception.#Each retry should double the delay (1 → 2 → 4 …).
+24]# 3Q.Flatten a Nested Dictionary Convert: {"a":1, "b":{"c":2, "d":{"e":3}}} into: {"a":1, "b.c":2, "b.d.e":3}
+25]# 4Q.Mask the username of any email address like "harsha@test.com" → "h***a@test.com".
+26]What is multitasking and mutiprocessing
+27]About project,challenges
+28]Write a quick Python snippet to read a CSV from Azure Cloud Storage and load it into Bigquery.
+29]Write a python code which accepts array as an input and find nth largest nos without using sorting function
+30]How you insure that llm response is coorct
+31]What is the document intalient service 
+32]Explain me about project
+33]What is encoading and decoading 
+34]l = [1,[2,[3,[4,5]]]] --> [1,2,3,4,5]
+35]"my name is vishal" ---> "ym eman si lahsiv"
+36]
+     

@@ -1,0 +1,583 @@
+Built-in Data Types
+In programming, data type is an important concept.
+can store data of different types, and different types can do different things.
+Python has the following data types built-in by default, in these categories:
+    Text Type:	Str
+    Numeric Types:	int, float, complex
+    Sequence Types:	list, tuple, range
+    Mapping Type:	Dict
+    Set Types:	set, frozenset
+    Boolean Type:	Bool
+    Binary Types:	bytes, bytearray, memoryview
+
+
+Numeric Data Type:
+    a=12
+    b=3
+    Print(a/b)  4.0
+    Print(a//b) 4 int division ,round down
+    Print(a%b) 0 mudlo:reminder after integer division
+
+
+
+Slicing string:
+    [start:stop:step]=[start of string : end of string : +1] #defult
+
+    If step==-1:
+        [end is start: begin is end:-1]
+    Example:
+        String=”abcdefg”
+        Print([ : : ])#abcdefg
+        Note: for negative index start value must be greater than stop value and step is nothing but just increment and decrement its not minus from start or end
+        string="abcdefghijklmnopqrst"
+        print(string[-4:-7:-1])#qpo
+        print(string[4::-1])#edcba
+        print(string[:-8:-1])#tsrqponm
+
+
+String:
+    S1=”abc”
+    S2=”def”
+    Print(s1+s2)#abcdef
+    Print(s1*2)abcabc
+    Print(s1*s2)# can't multiply sequence by non-int of type 'str'
+    Formatting string:
+    age=24
+    *this is basis way of doing formatting:
+    print("my age is"+ str(24)+"year") #my age is 24 year
+
+    *this is format fun to used:
+    print("my age is {0} year".format(age)) #my age is 24 year
+
+    print("jan:{0},fab:{2},march:{1}".format(31,30,28))# jan:31,fab:28,march:30
+        Note:in above code {} means index of recpecment I formet
+Formatting string in python 3:
+
+    name = "Eric"
+    age = 74
+    f"Hello, {name}. You are {age}." #'Hello, Eric. You are 74.'
+
+    Formatting string in python 2:
+    Name=”Vishal”
+    Age=24
+    Print(“my name is %s and age is %a” %(Name, Age))
+
+
+stringMethod:
+    join:
+    The join() method takes all items in an iterable and joins them into one string
+    output=",".join("flower")
+    print(output) #f,l,o,w,e,r,
+    num="9,223;372:036; 845,454"
+sep=""
+for char in num:
+    if not char.isnumeric():
+        sep=sep+char
+print(sep)
+
+values="".join(char if char not in sep else " " for char in num)
+    print(values)
+
+Range:
+for x in range(1,10): 
+ print("the value of x now{}".format(x))#1...19
+NOTE:in range start from 1 to 9 not include 10 like slice
+
+for x in range(0,10,2):
+  print(x) #0,2,6,8  by using stap
+
+
+Continue:
+    The continue statement rejects all the remaining statements in the current iteration of the loop and moves 
+    the control back to the top of the loop. The continue statement can be used in both while and for loops.
+    shopping_list=["milk","butter","chocklet","spam","ice"]
+    for x in shopping_list:
+        if x == "spam":
+            continue
+        else:
+            print(x)
+# milk,butter,cho,ice
+break statement. The break statement is used to exit a for or a while loop
+
+break is used when you want to exit from the loop, while return is used to go back to the step where it was called
+ or to stop further execution. break is used to exit (escape) the for -loop, while -loop, switch -statement that you 
+ are currently executing.
+
+
+
+Python provides to main way to loop round a block  of code ; for loop and while loop  
+
+for loop  can be used to itrate through iterable .
+
+sometime we need to keep looping ass long as condition true and stop when it become false for that while loop is used.
+
+while<condition>:
+    excute the block of code
+
+one  of importent feature of while loop is that they can be used when you cant determine in advance how many times 
+you need to loop
+
+
+
+Sequences::
+    Sequences allow you to store multiple values in an organized and efficient fashion. 
+    There are several sequence types: 
+        strings, Unicode strings, lists, tuples, bytearrays, and range objects. 
+
+    Dictionaries and sets are containers for non-sequential data.
+
+    From the official Python Docs −
+
+    Strings are immutable sequences of Unicode code points.
+
+    Lists are mutable sequences, typically used to store collections of homogeneous items.
+
+    Tuples are immutable sequences, typically used to store collections of heterogeneous data (such as the 2-tuples produced by the enumerate() built-in).
+
+    Bytearray objects are mutable, they support the mutable sequence operations in addition to the common bytes and bytearray operations
+
+    The range type represents an immutable sequence of numbers and is commonly used for looping a specific number of times in for loops.
+
+
+Immutable object in python(object cant be change):
+    int 
+    float 
+    bool
+    str
+    tuple
+    forzenset
+    bytes
+
+Mutable object(can be changed):
+    list
+    dict
+    set
+    Bytearrey
+
+
+Chain assegment are allowed in python:
+    list=["a","b","c","d"]
+    a=b=c=d=e=f=list
+    print(a)
+    print(d)
+    #["a","b","c","d"]
+
+Hash Map/ Hash Table
+ hash map or table is the internal data structure and python dict is implementation of hast tablse    
+ Storing and reteriving the data in o(1) time
+
+
+
+Method Vs Function
+    a method is same as function but method is bound to object
+    thats mean we need obj in order to call method
+
+    example of function:
+    min,max,len..ect
+    when you call a function you just type its name and provide any  aregument in ( )
+    exp:
+    len(even) gave us the number itms in the list
+
+    when we call method we tell which obj its called
+    list.append("cookies")
+
+
+Python has a set of built-in methods that you can use on lists/arrays.
+
+Method	Description
+    append()	Adds an element at the end of the list
+    clear()	Removes all the elements from the list
+    copy()	Returns a copy of the list
+    count()	Returns the number of elements with the specified value
+    extend()	Add the elements of a list (or any iterable), to the end of the current list
+    index()	Returns the index of the first element with the specified value
+    insert(pos,value)	Adds an element at the specified position
+    pop(index)	Removes the element at the specified position
+    remove(value)	Removes the first item with the specified value
+    reverse()	Reverses the order of the list
+    sort()	Sorts the list
+
+enumarete:
+    return the pair of value as index and each object in list
+
+sort vs sorted:
+    sorted(iterable, *, key=None, reverse=False)
+    Return a new sorted list from the items in iterable.
+    for example,( key=str.lower). The default value is None
+    get diffrent list back
+Sort
+    The sort() method sorts the list ascending by default.
+
+    You can also make a function to decide the sorting criteria(s).
+    list.sort(reverse=True|False, key=myFunc)
+    get same list back
+
+Deep Copy and Shallow Copy::
+    deep-copy:
+    l3=[[10,20],[20,30],[50,60]]
+    l4=copy.deepcopy(l3)
+
+l4[0][1] = 50
+print(l3)
+print(l4)
+
+
+Output:
+    [[10, 20], [20, 30], [50, 60]]
+    [[10, 50], [20, 30], [50, 60]]
+    It means that any changes made to a copy of object do not reflect in the original object. 
+    In python, this is implemented using “deepcopy()” function.
+
+copy:
+
+    l1=[[10,20],[20,30],[50,60]]
+
+    l2=copy.copy(l1)
+    l2[1][0] = 7
+
+    print(l1)
+    print(l2)
+
+ouput:
+    [[10, 20], [7, 30], [50, 60]]
+    [[10, 20], [7, 30], [50, 60]]
+
+It means that any changes made to a copy of object do reflect in the original object.
+ In python, this is implemented using “copy()” function.
+Asigment to List:
+list=[1,2,3,4]
+list[0:3]=[5]
+print(list) #[5,4]
+
+delete items from list:
+    list=[11,22,33,44]
+
+    del list[0:2]
+    print(list) #[ 33,44]
+
+    print( ) function:
+    print(*object,sep=' ',end='\n',file=sys.stdout,flush=False)
+
+                                  TUPLE
+A tuple is a collection which is ordered and unchangeable. In Python tuples are written with round brackets.
+Access Tuple Items:
+    You can access tuple items by referring to the index number, inside square brackets
+    t1=("vishal","gore")
+    print(t1[0]) # "vishal"
+ tuple are immutable:
+    that is main difference between tuple and list . Tuple are  immutable.
+    Beacuse the dont have overhead of the method to change them tuple use  less memory than list thats main
+    reason might you want to use  tuple.
+    if program dealing with millions of things you can save memory by using tuple.
+    if your code attempts to chang one of the field in tuples your code will fail.
+    you can convert tuple into list and list into tuple.
+Unpacking tuple ::
+In packing, we put values into a new tuple while in unpacking we extract those values into a single variable.
+    a = ("MNNIT Allahabad", 5000, "Engineering")   
+    # this lines UNPACKS values 
+    # of variable a 
+    college, student, type_ofcollege = a   
+    # print college name 
+    print(college) #MNNIT Allahabad
+    
+    # print no of student 
+    print(student) #5000
+    
+    # print type of college 
+    print(type_ofcollege) #Engineering
+
+NOTE : In unpacking of tuple number of variables on left hand side should be equal to number of values in given tuple a.
+                                    
+
+                                              FUNCTION
+
+example:
+function is self contained block of code that either perform some action  or return a result.
+Doing both in the same  function can result in code that defulct to maintain.   	
+       def <function-name> (parametrs):
+parameters:
+    parameters is like placeholders for the real values that you will pass to function
+    they are just variable but they are given value when you call the function.
+Arguments:
+    arguments are the values that will be used by formal parameters when we call function.
+    Each parameters must be given value by providing an argument in function call 
+    providing value as arguments is called passing the arguments
+example1:
+def multiply(x, y : int) -> int: #x,y is parameters
+    result = x * y 
+    return result   #result return to the function call
+
+
+answer = multiply(10, 11) # 10,11 is the arguments given to the parameters
+print(answer)
+
+example2:
+ def is_palindrome(string : str) -> str:
+    return string[::-1] == string
+
+
+word = input("Please enter the word to check is plindrom or not: ")
+
+if is_palindrome(word):
+    print("'{}' is palindrome".format(word))
+else:
+    print("'{}' is not palindrome".format(word))
+
+print('nurses run'[::-1])
+
+example3:
+Function Annotitonas
+def palisrome_sentance(sentances : str) -> str:
+    string=""
+    for char in sentances:
+          if char.isalnum():
+             string+=char
+     return is_palindrome(string) #is another function which        call by this
+    
+    return new_sentances[::-1] == new_sentances
+
+
+sentance = input("Enter the sentances you want to check: ")
+if palisrome_sentance(sentance.casefold()):
+    print("'{}' is palindrome".format(sentance))
+else:
+    print("'{}' is not palindrome".format(sentance))
+
+
+
+Note:one function can call another function in python
+Function argument in Python:
+    a function by passing the following types of formal arguments:
+    •Positional argument(Required argument):
+         Positional arguments are the arguments passed to a function in a correct position order. The number of arguments in the function call and function definition should be matched.
+    • Default argument:
+        Default argument takes the default value of the argument provided in the function definition if a 
+        function call has no argument at that place.
+    •Keyword argument(Named argument): 
+        Using the keyword argument, the argument passed in a function call will match with the function defined 
+        on the basis of the name of the parameter.
+    •Variable-length argument:
+        Sometimes, we need to process a function with more arguments than we have specified in the function definition.
+         These types of arguments are called variable length argument. These are represented as *args  and **kargs.
+    *args
+    def compare(*cmp):
+        # to get the type of cmp
+        print(type(cmp))
+        print(cmp)
+        for arg in cmp:
+            print(arg)
+    # function call 1
+    compare( 10,20,'str')   # tuple
+    # function call 2
+    compare(10,5.5)
+
+    **kargs
+    Function definition
+    def rec(**dat):
+        # to get the type of dat
+        print(type(dat))
+        print(dat)
+    # Function call
+    rec(Name='Apoorva',city='Noida',phoneno=9199471263)  #dictionary
+
+
+    def student_info(name,age,cource="python",*skills,**details):
+        print(name,age)  # Position argument
+        print(cource)    # Default Argument
+        print(skills)    # Veriable arg (Non keywords)
+        print(details)   # Non veriable arg(keywords)
+
+    student_info("vishal",30,"Django","SQL","Flask","AI",city="nagpur",country="IND") 
+    
+function Annotations::
+it  make it clear that what kinds of value your function can accept and what they return we will
+ annoting most of the functions that we creat in the remainder of this course 
+
+
+def fizz_buzz(n : int) -> str:
+    """
+       Play Fizz buzz
+
+       :param number: The number to check.
+       :return: 'fizz' if the number is divisible by 3.
+           'buzz' if it's divisible by 5.
+           'fizz buzz' if it's divisible by both 3 and 5.
+           The number, as a string, otherwise.
+       """
+    if  n % 3 == 0 and n % 5 != 0:
+        return  "fizz"
+
+    if n % 5 == 0 and n % 3 != 0 :
+        return "buzz"
+
+    if n % 15 == 0:
+       return "fizz buzz"
+    else:
+        return str(n)
+
+
+for i in range(1,101):
+  print(i,fizz_buzz(i))
+*arge: should be empty also
+def fun(*args): # *args unpack tuple
+    print(args) # args pack  tuple
+    print(*args)
+    for x in args:
+        print(x)
+fun(1,2,3,4,5,6)# unpack tuple
+
+# (1,2,3,4,5,6)
+1
+2
+3
+4
+5
+6
+
+Rule of Arguments:
+def function(p1,p2,*args,d=10,k,**kwargs):
+
+    print("positional-args:..{},{}".format(p1,p2))
+    print("var-postional:...{}".format(args))
+    print("defult-args:...{}".format(d))
+    print("keyword:....{}".format(k))
+    print("var-keyword:....{}".format(kwargs))
+
+function(10,20,10,20,30,z=10,a=10,b=11,c=13)
+output:
+positional-args:..10,20
+var-postional:...(10, 20, 30)
+defult-args:...10
+keyword:....10
+var-keyword:....{'b': 11, 'c': 13}
+example:
+def sum_numbers(*args : float) -> float:
+    """
+    calculte the sum of all numbers passed as arguments
+    :param args: 'int'
+    :return: its return sum of 'args'
+    """
+    sum_num=0
+    for x in args:
+        sum_num+=x
+    return sum_num
+
+print(sum_numbers(1,2,3))
+
+
+or
+def sum_numbers(*args : float) -> float:
+    """
+    calculte the sum of all numbers passed as arguments
+    :param args: 'int'
+    :return: its return sum of 'args'
+    """
+    return sum(args)
+print(sum_numbers(1,2,3))
+
+
+Python map() function:
+
+    map() function returns a map object(which is an iterator) of the results after applying the given function to each 
+    item of a given iterable (list, tuple etc.)
+    Syntax :
+    map(fun, iter)
+    fun : It is a function to which map passes each element of given iterable.
+    iter : It is a iterable which is to be mapped.
+    NOTE : You can pass one or more iterable to the map() function.
+    NOTE : The returned value from map() (map object) then can be passed to functions like list() (to create a list), set() (to create a set) 
+    exp1)
+        def fun(a,b):
+        return a*b
+        x=map(fun,[1,2,3],[4,5,6])
+        print(list(x))
+        [4,20,56]
+
+    exp2)
+        numbers = (1, 2, 3, 4) 
+        result = map(lambda x: x + x, numbers) 
+        print(list(result))
+        [2,4,6,8]
+
+    exxp3)
+    # Add two lists using map and lambda 
+    
+        numbers1 = [1, 2, 3] 
+        numbers2 = [4, 5, 6] 
+        
+        result = map(lambda x, y: x + y, numbers1, numbers2) 
+        print(list(result))
+
+
+filter() in python:
+
+The filter() method filters the given sequence with the help of a function that tests each element in the sequence to be true or not
+NOTE : You can pass only one  iterable to the filter() function
+
+Syntax :
+filter(fun, iter)
+
+
+
+Dictionary
+    What is the definition of a dictionary in Python?
+    Dictionaries are Python’s implementation of a data structure that is more generally known as an associative array. A dictionary consists of a collection of key-value pairs. Each key-value pair maps the key to its associated value.
+    Method of dict:
+    d={
+        'Colorado': 'Rockies', 'Boston': 'Red Sox', 'Minnesota': 'Twins',
+    'Milwaukee': 'Brewers', 'Seattle': 'Seahawks', 'Kansas City': 'Royals'
+    }
+
+
+    print(d)
+
+    #assesing method
+
+    print(d["Colorado"]) #Returns the value of the specified key if not ther rise key error
+    print(d.get('Colorado')) #Returns the value of the specified key if not there return None
+    print(d.items()) #Returns a list containing a tuple for each key value pair
+    print(d.keys())  #Returns a list containing the dictionary's keys
+    print(d.pop("Colorado")) #Removes the element with the specified key
+    del d["Boston"]      # deleting value associte with key
+    d["Milwaukee"] = "ok" #assign value to give key
+    d["Kansas City"] = "Nagpur"
+    print(d)
+    Python Object-Oriented Programming (OOP):
+    Object-oriented programming has some advantages over other design patterns. Development is faster and cheaper, with better software maintainability. This, in turn, leads to higher-quality software, which is also extensible with new methods and attributes
+
+class Kettle(object):
+    def __init__(self,make,price): #cunstructer
+        self.make=make  #instance variable
+        self.price=price
+        self.on=False
+
+
+hemltone=Kettle("Kenwood",5000) #instanc of class
+bajaj=Kettle("Bajaj",4000)
+
+print("{0.make}={0.price}, {1.make}={1.price}".format(hemltone,bajaj))
+"""
+class:template for creating a objects. All objjects created using same class will have same behavior
+Object:an instance of class
+Instantiat: creat instance of class
+Attribute:a viriable bound to instance of class
+""" 
+
+
+
+Static Method:
+A static method does not receive an implicit first argument.
+Syntax:
+class C(object):
+    @staticmethod
+    def fun(arg1, arg2, ...):
+        ...
+returns: a static method for function fun.
+•A static method is also a method which is bound to the class and not the object of the class.
+•A static method can’t access or modify class state.
+•It is present in a class because it makes sense for the method to be present in class.
+
+      
+
+
+

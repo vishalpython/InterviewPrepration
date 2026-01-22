@@ -1,0 +1,81 @@
+Microsevices:
+	Microsevices are architectural and organizations approch to softwere development 
+	Integration Pattern:
+	  Mainly communcations b/w services
+		1]API Gateway Pattern
+		provide single enty point for certain group of microservises 
+		Api gate way is responsible of request routing api compositions and protacol transletions 
+		its acts as reverse proxy routing request from client to sever
+		a]Api Gate way feature:
+			a]Authentications and autherzations
+			b]serivse discovery and intregrations
+			c]response chacing
+			d]SSL terminations
+			e]Retry policies,circute breaker,and qulity-of services
+			f]rate limmiting and throtling
+			
+		2]Aggregrator Pattern
+			as sevices in small in size and its implmented a single task multiple distrubated and decentlized need to be itentify and agregated 
+			Through agregated pattenr we design sevices such a way that user make sigle call to agregrater services then agregrator mai call each microservices
+			and collect chunck of data from each microcesvices return response
+		3]Proxy Pattern
+		4]Gateway Routing Pattern
+		Client is need to know and commincute only single end point if any change in services and api hapeend then client need not be updated and it can continue make request to gateway
+		5]Chained microcervices Pattern
+			hepl you to provide consulated output between verious microsevise call 
+		6]Branch Pattern
+		 Branch patten is extended verison of agregated patten and chained patten 
+		 In this pattern client can comminucted with any servise and one servise can comminucate to onother servise in concurent
+		7]Client side UI Design pattern
+	
+	Database Pattern:
+		1]Database per services pattern
+		2]Shared Database Services Pattern
+		3]CQRS Pattern
+			That can help maximize perpormance scalbity and security read data from readable db and write a data to writable db 
+		4]Event Sourcing Pattern
+		5]Saga Pattern	
+domain, IP address, Subnet understanding
+
+creational design pattern:
+	Q)Single Tone design pattern?
+	Singleton Method is a type of Creational Design pattern and is one of the simplest design patterns00 available to us. It is a way to provide one and only one object of a particular type. It involves only one class to create methods and specify the objects. 
+		class SingleTone(type):
+		    _instances = {}
+		    def __call__(cls,*args,**kwargs):
+			
+			if cls not in cls._instances:
+			    print(1)
+			    cls._instances[cls] = super(SingleTone,cls).__call__(*args,**kwargs)
+			print(2)    
+			return cls._instances[cls]
+		class Logger(metaclass=SingleTone):
+		    def log(self,msg):
+			print(msg)
+			
+			
+			
+		l = Logger()
+		l.log('abc')
+		l.log('ss')
+l.log('ss')
+
+
+
+Structurle design pattern:
+	Q)Adaptor design pattern?
+		 Adapter method is always used when we are in need to make certain classes compatible to communicate.
+	Q)decorator design pattern?
+		Decorator Method is a Structural Design Pattern which allows you to dynamically attach new behaviors to objects without changing their implementation by placing these objects inside the wrapper objects that contains the behaviors. 
+	Q)chained of responsiblity?
+	Q)composite design pattern?
+		One of the main advantages of using the Composite Method is that first, it allows you to compose the objects into the Tree Structure and then work with these structures as an individual object or an entity.
+	Q)proxy pattern
+	The Proxy method is Structural design pattern that allows you to provide the replacement for an another object. Here, we use different classes to represent the functionalities of another class. The most important part is that here we create an object having original object functionality to provide to the outer world.
+	Q)interprater pattern
+		
+Behaviroral design pattern:
+	Q)command pattern
+	Q)stargity 
+	Q)template
+	Q)sate

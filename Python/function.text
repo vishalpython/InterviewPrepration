@@ -1,0 +1,267 @@
+Generator in python are special routine that can be used to control the iteration behaviour of a loop. 
+A generator is similar to a function returning an array. A generator has parameter, which we can called and it generates a sequence of numbers. But unlike functions, which return a whole array, a generator yields one value at a time which requires less memory.
+Any python function with a keyword “yield” may be called as generator.
+ A normal python function starts execution from first line and continues until we got a return statement or an 
+ exception or end of the function however, any of the local variables created during the function scope are 
+ destroyed and not accessible further. While in case of generator when it encounters a yield keyword the state 
+ of the function is frozen and all the variables are stored in memory until the generator is called again.
+Generally generators in Python:
+    Defined with the def keyword
+    Use the yield keyword
+    May contain several yield keywords.
+    Returns an iterator.
+    Genrator using iterator:
+    import sys
+    def my_range(n: int):
+        start = 0
+        while start < n:
+            yield n
+            start+=1
+    big_range = my_range(5)
+
+
+    print("big range is {} bytes".format(sys.getsizeof(big_range)))
+
+big_list = []
+for val in big_range:
+    big_list.append(val)
+
+
+print("big list is {} bytes".format(sys.getsizeof(big_list)))
+print(big_range)
+print(big_list)
+
+Q)whats my_range( ) function doing and what the yeild here?
+    when we write  a normal function the function finish after returing value result
+    the function actually returns the yeilded value 
+    look at function call  you might be thinking it only gets called onces but in facts its call each time iterated over in the loop 
+
+    Generator using next
+    def generator_thr_iter():
+    yield 'xyz'
+    yield 246
+    yield 40.50
+    >>> g = generator_thr_iter()
+    >>> g.__next__()
+    'xyz'
+    >>> g.__next__()
+    246
+    >>> g.__next__()
+    40.5
+    >>> g.__next__()
+    Traceback (most recent call last):
+    File "<pyshell#39>", line 1, in <module>
+    g.__next__()
+    StopIteration
+
+
+def fibbon():
+    current,previous = 0,1
+    while True:
+        current,previous = current+previous,current
+        #print(previous)
+        yield current
+fib = fibbon()
+
+print(next(fib))
+print(next(fib))
+print(next(fib))
+print(next(fib))
+print(next(fib))
+print(next(fib))
+print(next(fib))
+print(next(fib))
+
+
+def num_generator(n):
+num =1
+while True:
+   yield num
+   if num == n:
+      return
+   else:
+      num += 1
+for i in num_generator(200000000000):
+   print (i*i)
+So when generator executes a return statement or encounters exception or reached end of the generator the “StopIteration” exception is raised and the for loop iteration stops at the moment. So above we are able to print square of number upto 200000000000 without ever creating a big list of numbers which would be have occupied large system memory.
+
+
+Comprehensions in Python
+    Comprehensions in Python provide us with a short and concise way to construct new sequences (such as lists, set, dictionary etc.) using sequences which have been already defined. Python supports the following 4 types of comprehensions:
+    List Comprehensions
+    Dictionary Comprehensions
+    Generator Comprehensions
+
+    List Comprehensions:
+    numbers = [1,2,3,4,5]
+    number = int(input("please enter the number i  will tell you its squre: "))
+    squres = [number**2 for number in numbers]
+
+    index_pos = numbers.index(number)
+    print(squres[index_pos])
+    Note:Value of any existing variable with same name isn't modified
+    else:
+    fizz_buzz = ["fizz_buzz" if x % 15 == 0 else "fizz" if x % 5 == 0 else "buzz" if x % 3 == 0 else str(x) for x in range(1,31)]
+    for x in fizz_buzz:
+        print(x)
+    This is not Nested list comp this is for loop inside for loop:
+    burgers = ["chiken", "beef", "egg"]
+    toppins = ["chatani","masala","ghee"]
+
+    meals = [(burger,toppin) for burger in burgers for toppin in toppins]
+    print(meals)
+    Nested list comp:
+    burgers = ["chiken", "beef", "egg"]
+    toppins = ["chatani","masala","ghee"]
+
+
+    nested_meals = [[(burger,toppin) for burger in burgers] for toppin in toppins]
+    print(nested_meals)
+    first toppins for loop will excute and then burgers
+
+
+Timeit in Python with Examples?
+Python provides many ways to measure the time of execution for a piece of python code. One way is to use the python inbuilt time module and save the time before and after the execution of the program?
+timeit module is used to compare different code snippet not to work out exactly how long your code took  to execute.
+so running different snippet on the same computer will give you good indication of which one is fastest. 
+Python timeit:
+When some program is running, many processes also run in the background to make that code executable. The time module doesn’t count background processes execution time, however if you need precise time performance measurements timeit is the module to go for it.
+The timeit module runs the code approximately 1 million times (default value) and take into account the minimum amount of time it took to run that piece of code.
+We can use timeit module in many ways. One of the simplest ways is to use directly on the python CLI.
+--->python -m timeit  "'-'.join(str(n) for n in range(200))"
+1000 loops, best of 3: 290 usec per loop
+Next we introduce timeit with another simple example but first we must import timeit module with “import timeit” statement. This is required incase we are not using command-line syntax like above.
+#Import timeit module
+import timeit
+
+# The instructions being timed.
+print('x' * 5)
+print('x' + 'x' + 'x' + 'x' + 'x')
+
+# Call timeit on the statements and print the time returned.
+# ... Specify optional number of iterations.
+print(timeit.timeit("y = 'x' * 3", number=10000000))
+print(timeit.timeit("xy = 'x' + 'x' + 'x' + 'x' + 'x'", number = 10000000))
+We performed our above program multiple times(3 times) and see there is reduction is execution time. One instead of doing it manually, let’s do the repetition through program:
+#Import timeit module
+import timeit
+# Call timeit on the statements and print the time returned.
+# ... Specify optional number of iterations.
+print(timeit.repeat("y = 'x' * 3", number=10000000, repeat = 5))
+print()
+print(timeit.repeat("xy= 'x' + 'x' + 'x' + 'x' + 'x'", number = 10000000, repeat = 5))
+Using Methods, setup in Timeit module:
+We can use the custom methods in timeit by specifying a setup argument. In this argument, we specify an import statement that indicates the methods we invoke.
+#Import timeit module
+import timeit
+
+def func1():
+   return 1
+
+def func2():
+   return sum([-1, 0, 1, 1])
+
+# Test methods.
+print(func1())
+print(func2())
+
+# Pass setup argument to call methods.
+print(timeit.repeat("func1()", setup="from __main__ import func1"))
+print(timeit.repeat("func2()", setup="from __main__ import func2"))
+As func1() is doing less work, executed much faster.
+
+
+import timeit
+nested2="""\
+def fact(n):
+    result = 1
+    if n > 1:
+        for f in range(2,n+1):
+            result*=f
+    return result
+
+fa = fact(5)
+print(fa)
+"""
+
+nested ="""\
+def factorial(n):
+    if n <= 1:
+        return 1
+    else:
+        return n*factorial(n-1)
+
+fa = factorial(5)
+print(fa)
+"""
+
+result_1=timeit.timeit(nested2,globals=globals(),number=1000)
+result_2=timeit.timeit(nested,globals=globals(),number=1000)
+print(result_1)
+print(result_2)
+Python map() Function:
+map(function, iterables)
+Required. A sequence, collection or an iterator object. You can send as many iterables as you like, just make sure the function has one parameter for each iterable.
+The map() function executes a specified function for each item in an iterable. The item is sent to the function as a parameter.
+map_fun = map(str.upper,text.split())
+print(list(map_fun))
+
+Python filter() Function:
+filter(function, iterable)
+The filter() function returns an iterator were the items are filtered through a function to test if the item is accepted or not.
+
+
+Python’s reduce(): 
+is a function that implements a mathematical technique called folding or reduction. reduce() is useful when you need to apply a function to an iterable and reduce it to a single cumulative value. Python’s reduce() is popular among developers with a functional programming background, but Python has more to offer.
+import functools
+
+
+def cal_values(x,y: int):
+    return x+y
+
+numbers = [2,3,5,8,13]
+reduce_value = functools.reduce(cal_values,numbers)
+print(reduce_value)
+
+
+Any All in Python:
+Any and All are two built ins provided in python used for successive And/Or.
+Any
+Returns true if any of the items is True. It returns False if empty or all are false. Any can be thought of as a sequence of OR operations on the provided iterables.
+It short circuit the execution i.e. stop the execution as soon as the result is known.
+# Since all are false, false is returned 
+print (any([False, False, False, False])) 
+
+# Here the method will short-circuit at the 
+# second item (True) and will return True. 
+print (any([False, True, False, False])) 
+
+# Here the method will short-circuit at the 
+# first (True) and will return True. 
+print (any([True, False, False, False])) 
+
+All
+Returns true if all of the items are True (or if the iterable is empty). All can be thought of as a sequence of AND operations on the provided iterables. It also short circuit the execution i.e. stop the execution as soon as the result is known.
+Syntax : all(list of iterables)
+# Here all the iterables are True so all 
+# will return True and the same will be printed 
+print (all([True, True, True, True])) 
+
+# Here the method will short-circuit at the 
+# first item (False) and will return False. 
+print (all([False, True, True, False])) 
+
+# This statement will return False, as no 
+# True is found in the iterables 
+print (all([False, False, False])) 
+
+Python Lambda:
+lambda arguments : expression
+A lambda function is a small anonymous function.
+A lambda function can take any number of arguments, but can only have one expression
+x = lambda a : a + 10
+print(x(5))
+d = {1:30,4:40,3:50,2:10}
+print(dict(sorted(d.items(), key=lambda x:x[1])))
+
+

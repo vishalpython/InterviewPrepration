@@ -1,0 +1,3 @@
+This pattern involves creating a window which can either be an arrary or number from one postion to onother
+Depanding on certain condition the window either increase or close (and new windown created)
+Very usfule for keeeping track of subset or data in array string 

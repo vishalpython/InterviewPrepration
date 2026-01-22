@@ -1,0 +1,1153 @@
+
+
+DRF -----> Django REST Framework
+====     	==================
+What are the Pre-requisites to learn DRF ?
+	1) Python
+	2) Django
+
+Django REST Framework :
+=====  =====  =========
+DRF is a 3rd aprty f/w. Not developed by django people.
+
+DRF is builting on top of Django framework only.
+
+So it is an extension of Django only. It provides some extra Concepts or modules or classes or functions.
+
+By using of these modules or classes it provides ready-made code insted of developers.
+
+So that DRF is getting  more popularity in now a days.
+
+DRF provides so many modules  to develop the RESTful API's very easily.
+
+REST is a language independent , so we use it in Java , .Net , Python and so on.....
+
+
+
+Q ) Why we should learn REST API ? What is the Importance of REST API ?
+       =======   ======       ========         ======     =======          =========
+       Rest API provides so many advntages automatically. It reduces the lot of burden on Developer or Programer. 
+       
+       It decreasing the more lines of code by using ready-made modules or classes.
+       
+       Thats why people are learning now a days REST API more and more.
+
+
+Advantages 0f RESTAPI :--
+=========  ==========
+----->>> Browsable API.
+
+----->>> No need of Templates.
+
+----->>> writting  less lines of code.
+
+----->>> Built-in modules ,classes are available.
+
+----->>> In-built Serializers support.
+
+----->>> Built-In Security (Token Authentication).
+
+----->>> Extensive Documentation.
+
+------>>> Without DB opening , we can confom the data state.
+
+
+
+Some main common words or concepts that are using in DRF .
+======       ========   =====    =======     ========    ======
+1 ) API 
+2) Web API  /  Web Services
+3) REST
+4) REST API  / RESTful Web Services
+
+
+1) API : 
+=====
+API ---------->>  Application Programming Interface
+
+If we want to access the functionality of one application from another application or from the End user then we need one Interface , That interface is called as API.
+
+If it is Software application , then we use API for communication purpose.
+
+If it is normal end user , then we use GUI for communication purpose.
+
+So by using API   TWO different kind of applications will communicate to each other for exchanging the Data between them.
+
+
+2) Web API  /  Web Services :
+=========     =========== ==
+
+The API which is developed to access the web applications , such type of API is called as Web API.
+
+Web API's are also called as Web Services.
+Web Service is a service which is provided over the web by some web applications.
+
+Web API concept is applicable for web applications.
+so by using the Web API , we can access services of web applications.
+
+For Example:
+
+REST :
+=====
+REST stands for Representational State Transfer .
+
+REST is an architectural style for building the Web API's.  So REST defines several guidlines to develop the web api's very easily with less timely.
+
+REST API :
+=======
+The API's which are developed by using the REST principles or guidlines are called as REST API's.
+REST API's are using the HTTP protocols.
+
+REST API's are also called as RESTful api's or RESTful web services.
+
+
+
+How many types of Web Services are there ?
+----------------    ----------------    --------------   ----------------
+Two types are there
+	1) SOAP based Web Services
+	2) RESTful Web Services
+
+SOAP : 
+====
+SOAP -------->>> Simple Object Access protocal	
+
+1 ) SOAP is always used XML based data
+2) Biggest problem of XML is Heavy Weight
+  
+ syntax:   <root>
+ 	       <child1>Data</child1>
+	       <child2>More Data</child2>
+          </root>
+
+
+3) Heavy Band width needed
+
+    For example , if any data is transfered from provider application to consumer application , then     Heavy Band   width data is required.
+
+
+4) Parsing the XML data is take more time. so it is not efficience.
+    
+   Note :  Parsing means reading the data from XML object types to Another object types.
+
+5) Low performance
+
+6) Implementing the SOAP bassed Web API's are more complexing 
+
+7) Development time  and  Cost of the Project  is increasing 
+
+so because of these common problems , the people are not using the SOAP based Web Services.
+
+
+Addvantages :
+=========
+1) SOAP supports multiple types of protocols. for example ,  HTTP , SMTP,  FTP etc
+
+2) WSDL uses
+      If we want to send the data from one apllication to another application , we need one special language called as WSDL .
+      
+     WSDL ------->Web Service Description Language .  Due to this WSDL , data has more secured  when  transfering   between two applications over the net works. 
+
+3) No limit on size of the data.
+
+
+
+RESTful Web Services :
+=======    ==========
+REST ------> Representational State Transfer , where each URL is Representation of an object.
+
+By using HTTP verbs/protocols , we can perform operations related to that object. 
+for example , GET  ,  POST  , PUT ,  DELETE
+
+Advantages :
+=========
+1) RESTful Web Services  are using  "JSON" type based data.
+
+2) JSON is a  "Light weight" component .
+
+3) So when transfering of json data over networks is required  "less Band width".
+
+4) No WSDL language required means we can expose directly our json data over networks by using URLs.
+
+5) High performance 
+
+6) Easy development 
+
+7) Human understandable message format like plain Text (looks like Python Dictionry)
+
+Drawbacks :
+=======
+1 ) Less secured to data  
+
+2) It supports only HTTP protocal , no SMTP  ,  no FTP
+
+3 ) Limited amount of data is transfering.
+
+
+
+
+
+Q) Purpose of the HTTP methods ?
+      ============    ===== ======
+
+GET         --------->> To get one /more resources.
+POST        --------->> To create a new resource
+PUT         --------->> To update a perticular resource 
+DELETE      -------->>  To delete a  perticular resource.
+PATCH       --------->> To partially updates the perticular resource. 
+                        (means , one or two fileds.)
+
+ 
+Q) As a programming developer how do you communicate with Database ?
+             by using HTTP  methods
+
+Q) As a database developer how do you communicate with Database ?
+	by using sql CURD  commands
+
+
+
+Web Service Provider :
+=====  ====  =======
+The application which is providing web services is called Web Service Provider.
+
+Web Service Consumer :
+=====  ====  ========
+The application which is consuming web services is called Web Service Consumer.
+
+
+for example ,
+       BookMyShow Application      <<=================>> PaymentGateWay Application
+                  consumer					Provider
+
+
+why because here BookMyShow app uses the services of PaymentGateWay  app for doing their activitis.
+
+
+
+       
+Relation between Database CRUD operations and HTTP methods
+=========      ===========     =====   =======       ============
+C      -------->  Create                 --------> POST
+R      -------->   Retrieve / Read       --------> GET
+U      -------->  Update                 ------- > PUT 
+D      -------->  Delete                 --------> DELETE
+
+
+
+
+
+
+
+
+
+
+Programming steps :-
+==========     =====
+Step1 :   Project Name     :  First_Name
+Step2 :   Application Name :  First_App
+
+step4 : Add the Application name inside INSTALLED_APPS  section
+  
+                INSTALLED_APPS = [
+                     -----   -------,
+ 	             -----    ------,
+	             'First_App',  # add this one
+                ]
+
+
+
+Step5 :  Configure the Database Details under the Database Section
+	 DATABASES = {
+             'default': {
+                   'ENGINE': 'django.db.backends.mysql',
+                   'NAME': 'first_db',
+                   'USER' : 'root',
+                   'PASSWORD' : 'root',
+             }
+        }
+
+
+Step6 :   Open views.py file , Create a Function based view 
+  
+           1)  create the definition by using  "def"
+           2) Cretae the one python Dictionary obj for static data.
+
+           3)  Convert this python Dictionary data into String Response
+               by using format()
+
+           4) Provide This string response data to HttpResponse() method
+
+           5) I need to import HttpResponse() as ,
+		  from django.http import HttpResponse
+           6) Create one response variable like  resp    =====>> like string 
+
+           7) return resp variable into HttpResponse() ----->> 
+
+
+
+Step7 : Open urls.py file , create this urls.
+             1) import your views here
+             2) create one url for your views calling purpose ---->> 
+                     url(r'^empdata/', views.emp_data_view)
+
+step8 :  Runserver
+step9 : send request as  ----->>      http://127.0.0.1:8000/empdata/
+         9.1  :   convert this output as Html format
+         9.2  :  devide this data as line by line 
+
+
+Note :   when ever we are sending the request from the browser as HttpRequest object , Server   application will send back HttpResponse object in the form of HTML response format.
+          
+ Allways browser displays HTML format data only by default.
+        
+ If you want to display another type data then we use the MIME type attribute.
+
+         Browser can esily understand Html Response.So that End User can easily read the data.
+       
+         But It has a drawback   If my Django application will communicate by some Java application.
+
+
+  For example , 
+
+	Java appln   ----------------------------------------------->> Django appln
+    	                          (not human)
+	Android appln  ----------------------------------------- >> Django appln
+
+
+----> Here my java appln will send the HttpRequest , then my Django appln will send the Html response  to back (java appln) , then my java appln will not understand this Html response directly.
+
+
+----->> same way my Android appln also will not understand the html response
+
+----->> That's why in our REST API  we develope the code as   our response should be any software         applications can   abele to understand easily irrespective of languages or platforms.-----> 
+
+---->> For that which concept is required  is : JSON
+
+
+
+
+=================       ======================      =====================
+
+Now Create one more FBV , for sending JSON response only but not html response.
+
+1 : define one view using FBV
+2: create one python Dict data
+3:  Converting the python Dict data into Json data by using dumps() of "json" module
+4:  assigning the data into one variable --->> resp
+5: return that variable by using HttpResponse() along with "content_type" attribute .
+
+
+Note :Here ,we need to discuss about dumps() & loads().Both are from "json" built-in module of Python. 
+=====
+  figure       :  Dict data   -------- to----->JSON data   ------>>> use  dumps()
+	          JSON data ------- ---to ----> Dict data  ------->>>> use loads()           
+
+dumps() : To convert python dictionary object data into json data ,we required to =======     use       dumps() function 
+
+
+loads()  :To convert Json data into python dictionary object data ,then we use loads() of json module
+=======
+
+Here , python dict and Json both are different languages, so they will not understand the data directly.
+
+so compulsary  conversions are required . For that we go for dumps() & loads()
+
+Here both value formats are key-value only , but not understanding to each other.
+
+
+example :
+
+NOTE :  
+=====
+default content_type is 'html/text' , thats why we are explicitly defining this "content_type" as 'application/json'.
+
+Then that view returns ------->>> Json response
+
+Html response is only Human understandable format. But Json response is both Human and Machine understandable format also. Here Machine means Another Software application.
+
+
+
+=====================
+
+one more way is there to send "json --- response" directly by using JsonResponse()
+ 
+Steps :  
+-----
+1)  import the JsonResponse() from django.http module
+2) define one FBV
+3) Create one Python Dict data.
+4) send that python Dict data directly into JsonResponse()
+5) Finally this method converts this Python Dict data in the form of JSON data And returns on browser also.
+
+
+	from django.http import JsonResponse
+	def empdata_view_json(request):
+		emp_data = {
+			'eno':
+			'ename' :
+			'esal':
+			'eaddr':
+		}
+		return JsonResponse(emp_data)
+
+note : Most of the people may use Python json way techniique only. why because json is python built_in        module.So no defendencies problems will come.
+
+
+
+
+
+
+============ >>>>>
+From where you are sending the request till now ---->> browser only
+
+Q) Is it possible to send http request from command promt  ?????????
+   yes , by using command line http clients.
+
+example -------->  curl  ,  httpie
+
+cmd >  pip install httpie
+
+cmd >  http  htpp://127.0.0.1:8000/empdata/  
+
+
+
+
+
+Note :  If Server stops , then the command will not work. it returns Exceptions like,
+=====   http : error : ConnectionError : HttpConnectionPool(host = 127.0.0.1 , port = 8000)
+
+
+----------------------------          ------------------------------       -------------------------------
+
+
+
+Q) How to TWO different kind of applications will Communicte to each other ????
+
+ figuure :       
+    Partner appln ------->> http req------>>>>Django appln
+    Partner appln  <<<------json resp-------Django appln
+             |
+             |
+        Java or Python applns
+
+Here My partner application will send the http request to my Django application,. Then My partner application will get back response as Json format.
+
+so, here My partner application is Python application , and provider is Django application. So both are different applications. So they don't understand the json data directly.
+
+here json data return by Django  and using  by the Python.
+
+
+
+Q) What is the way for communication ? How we can do that ?
+
+
+----->> For that you need to take one Scripts file for python code.
+----->> We can take the Script  file at Any locations you want. 
+
+for example ---->> Project level or  at some other drive locations.
+
+
+----->> create one file as "test.py" under project level.
+
+Steps  to sending request from Partner to Provider :
+======       ===========          ===============
+1) from Partner application i will send http requuest.
+2) json data i will get back into python.
+3) Now I will convert this json data into Dict data type by using  ---->>> json()
+4) Now  I can use that Dict data in my  Python.
+             
+
+Note :-->> For sending the http request from Python application , we need one  special module called as  "requests".
+	so we need to install it by using pip command
+
+	cmd > pip install requests
+
+
+
+so now , we will send http requests from python application. 
+Inside Script file i.e, test.py , we need these steps.
+
+
+
+Steps to Partner Code :
+=====    =============
+1) import requests module
+	import requests
+
+2) if you want to send the get requests , then we do first as
+     2.1 ) create one BASE_URL  
+	BASE_URL  = 'http://127.0.0.1:8000/'
+		 
+     2.2) cretate one ENDPOINT url
+	ENDPOINT  = 'empdata/'
+
+3) Merging the both URLS like  
+            FINAL_URL =  BASE_URL  + ENDPOINT
+          
+4) Now I have to send this  url to request module methods like get,post...
+	 requests.get(  FINAL_URL  )
+
+5) Now I will get some response back  and  assigns this rsponse in to one veriable .
+	resp = requests.get(  FINAL_URL  )
+
+
+Q) What response I will get in resp variable ?
+  
+6) variable "resp" contains Json data only.
+
+7) By using  .json() , we will converting this json data into python dict type.
+          ex :   resp.json()    ------>>> no need of loads() here.It works in django.
+
+
+
+8) print this one, then you will get output.
+
+
+Q) Now with us how many application are there ? 
+        two ,  1 ) python  2)  django
+
+
+Execution process:
+=======    ======
+now for executing the python application ---->> go to command prompt ----->> goto your script file location.
+that is  test.py file location.
+
+cmd- with python file location >  python partner.py ---->>enter
+
+you will get out put as 
+
+{  'eno' : 100 , 'ename' : 'Ramu' , 'esal' : 1000 , 'eaddr' : 'Hyd' }
+
+
+
+Q) Who provided this response ?
+	Django will provided this response to the python application.
+
+
+----->> After calling the json() with resp variable then the type is Dictionary.
+------>> otherwise it has http response only
+
+
+
+
+
+#############      ****************     #################
+
+Class Based View:-
+=============
+We have TWO types of ways for developing the Views.
+	1) By using Function Based Views 
+	2) By using Class Based Views
+
+
+Till now we are developing the Function Based Views (FBV) only.
+
+Now we are going to discuss about only Class Based Views (CBV).
+
+Every CBV is the Child class of "View" class.
+
+This View class present in django.views.generic module.
+
+If you want to create CBV then compulsary your class is Child class of View class.
+
+       class ClassName(View):
+               pass
+
+
+def ViewName(request):
+     pass
+
+
+
+FBV 
+
+url('home/', views.ViewName)
+
+url('home/', views.ClassName.as_view())
+
+
+
+
+
+
+Differences between FBV & CBV :-
+==========     ===   **********
+If you are using FBV , if you want to send the GET request then one functionality you have to do.
+if you want to send the POST request then another functionality you have to do. 
+
+
+for example ,  
+
+if request.method == "GET" :
+	< do this GET activity >
+ 
+elif request.method == POST:
+	< do this POST activity >
+
+
+
+Here  we have to check which request is comming from partner application or from the browser like GET or POST.
+
+
+
+This type of headach is there in FBV . But in CBV there is no such type of problems.
+
+
+The CBVs are very cute and easy to developing the code. CBV are providing the "Code-Reusability".
+
+for example,
+    if we developing the views by using CBV then we  "re-use"  these views into another class also  by importing the Class's
+
+
+In CBV , if request is GET then get() is executed. If request is POST then post() is executed.
+so here the curresponding method only will be excuted directly.
+
+example;
+
+class ClassName(View):
+	def get(self , request):
+		<.... do this activity ... >
+
+	def post(self , request):
+		<.... do this activity ... >
+
+
+In CBV , we no need to check which type of method is coming from partner.
+
+
+urls type
+=========
+CBV url's are calling the views as  views.viewName.as_view(). 
+
+but FBV url's are calling the views as views.viewName only.
+
+
+So most of the people preper the CBV only in real time.In REST API , compulsary we use CBV only.
+
+
+Example program:
+
+from djano.http import JsonResponse
+from django.views.generic import View
+
+class JsonView(View):
+	def get(self , request ):
+		emp_data = {
+			'eno' : 100, 
+			'ename' : 'Smith' ,
+			'esal' : 20000,
+			'eaddr' : 'Hyd',
+		}
+		return JsonResponse(emp_data)
+
+
+
+Q) What are the arguments we have to take for get() ?
+    ==========  =========  =================  =====
+
+We take "self" for instance methods as first argument.second argument we take "request" 
+and if you want to take any number of arguments or keyword arguments you will take.
+
+Now from python application , if you send get request then get request will excuted. Then this get()
+will provide JSON response to python.
+
+Here "self" always pointing to current object. 
+in "request" --->> If python client send any data then that data is available in that "request" object.
+
+*args ---> If any arguments of data are sending then that are available in *args in the form of "tuple".
+**kwargs ---> If any keyword arguments of data are sending then that are available in **kwargs in the form of "dictionary".
+
+For this function , we have to define url pattern also. in CBV , url defined as viewName.as_view()
+	
+	resp = requests.get( BASE_URL + ENDPOINT ) ---->> GET the resource
+	resp = requests.post( BASE_URL + ENDPOINT )---->> POST the data
+
+so we are sending the data from python client to Django application.
+
+
+
+csrf_token:
+========
+by default if we are sending request from partner application, only get method is executed.
+
+for post request {% csrf_token %} is compulsary required. verification shuld be needed.
+
+so here we will get exception like  Forbidden (csrf_token cookie is not set)
+
+
+so , if we want to tell allow my request with out {% csrf_token %} is possible or not.
+
+Yes it is possible , For that so many ways are available.out of those one easiest way is
+ commenting the csrftoken middleware under settings.py file. 
+                --------
+
+
+
+
+Python app -----req with csrf_token------------> django app
+
+Python app ----- req with out csrf_token is not possible -------> django app 
+
+this is done by middleware. it restricts the post requests when transferring the data.
+
+Middleware : 
+=========
+If we are sending the post request , some one will stop the action  if request dont have the "csrf_token". 
+so who is doing this activity in middle is called as "Middleware".
+
+Middleware is a part of framework , to do Django s request/response processing. It s a light, low-level  plugin  system for globally altering Django s input or output.
+
+Each middleware component is responsible for doing some specific function. 
+
+For example, Django includes a middleware component, "AuthenticationMiddleware", that associates users with requests using sessions.
+
+
+
+all middlewares are defined inside settings.py file under "middleware" section.
+      That is ,  
+
+MIDDLEWARE = [
+       ------,
+       ------,
+       "django.middleware.csrf.CsrfViewMiddleware" ,  # put comment this line.
+        -----
+ ]
+
+Note :  Never do this one as commenting in Production side.
+
+
+
+
+http://127.0.0.1:8000/apijson/
+      (1)                              (2)
+one is coming by default when we run server. it is a combination of 
+(http protocol + Ip address of your server  + port number of your server)
+
+========   ================   =================   =========
+
+
+
+
+
+
+
+Serialization
+==========
+Converting the object from one form into another form is called Serialization.
+
+The process of converting the QuerySets or Database instances into python native datatypes (Dict)
+and then converted into Json data type is called as "Serialization".
+
+
+
+
+Q) How many ways we will perform serialization ?
+===============  ============    =============
+
+Three ways are available ,
+     1) By using python in-built module  "json" .
+              json.dumps(data)
+
+     2) By using django's serialize() function.
+              from django.core.serializers import serialize --->> method.
+ 
+     3) By using rest_framework serializers  module
+               from   rest_framework   import   serializers 
+
+
+Here iam not going to tell rest_framework serializers concept right now. After installing DRF then we will discuss about it cleraly.
+
+We will discuss now by using Django "serializers" module only. Means manually we are handling the conversion of code .
+
+
+Q) What is concept of djangos Serialization ?
+
+----> "serializers" is a djangos in-built module.
+
+---> serializers module contain one method that is called serialize().
+
+----> By using serialize() , we can convert queryset obj into json very easy.
+
+
+for this what we have to write logic as ,
+               json_data = serializers.serialize('json' , qs)
+
+
+here , serialize() present in django.core.serializers import serialize
+
+here we are not write a big code for converting "queryset records"  into  "json" type. 
+This single line will do every thing. 
+
+Thats why serializers concept got more popularity in django.
+
+
+
+OUTPUT:
+=======
+After writing this code , if we executed from partner application , then we will get output as,
+[
+   {
+       'model'  :  'Serialize_App.Emp',   'pk'  :  1 , 'fields'  :   {'eno' : 100 , 'ename' : Srinivas, 'esal': 30000 , 'eaddr' : 'Hyd'}  
+   }
+]
+
+
+      Here ,  list  --------->> contains dictionary objects,
+
+              model---->> it describes about appName and modelsName related to that app.
+
+              pk  ----->>>> It tells which one is our Primary key of model.
+
+              fields ------>> It is a dictionary ,which contains our original data.
+
+Steps: -
+======
+
+
+So , here lot of meta data came as output. So i want only required employee fileds data.  I don't want to display this meta data information. Is it possible or not....????
+ ------ > yes  possible , For this i need to do some thing .
+
+
+Steps :
+-------
+After getting the  " json_data"  by using  "serialize()"  then convert this  json_data into Dictionary type by using "loads()" of json module.
+
+           python_data = json.loads( json_data )
+                             ----->> It contains List of Dictionary objects.
+
+Next we will write "for - loop" for getting exact dictionary data.
+
+	for  obj   in   python_data : 
+	            emp_data = obj["fields"]	
+
+here , obj ---->> contains meta data like (models , pk , fields )
+
+            obj['fields'] ---->> will get required data of emp . No meta date comes here.
+
+            emp_data ------>> here each employee data is comming each time. 
+   
+ so we need to add these data to one  empty  list  like   final_list = []   
+
+
+
+Assigns each emp_data into this empty list by using append() of list.
+	final_list . append( emp_data )
+
+Finally our list contains all required data of employees only. no meta data here.This is like Python Dictionary data. 
+
+Now convert this python Dictionary data into JSON  data type . 
+	json_data = json.dumps( final_list )
+
+send this  "json_data"  variable to HttpResponse()
+
+By this way, only required emp data we will send or display to end user or partner application.. 
+
+for Example :-
+
+class EmployeeListView(View) : 
+       def get(self , request ):
+                qs = Employee.objects . all()
+
+                json_data =  serialize( 'json' , qs  )   
+                
+                p_data = json.loads( json_data )
+                
+                final_list  = []
+
+                for obj  in  p_data :
+                        emp_data = obj["fields"]
+                        final_list .append( emp_data )
+               
+                json_data = json.dumps( final_list )
+
+                return HttpResponse( json_data , content_type = 'application/json')
+
+Now check again my code  from partner application or browser then see output, it comes like required data or meta data. lets see ok.
+
+cmd > python test.py   ---> enter
+
+output :   200
+	[ 
+           { 'eno' : 100 , 'ename' : 'Smith' , 'esal' : 10000 , 'eaddr' : 'Hyd' },
+	   { 'eno' : 200 , 'ename' : 'David', 'esal' : 20000 , 'eaddr' : Chennai},
+	   { 'eno' : 300 , 'ename' : Virat, 'esal' : 30000 , 'eaddr' : Mumbai}, 
+        ]
+	
+ Yes , we are getting only required data of employee's. Here we are not getting Meta data of employee. So it is looking good.. means understanding very easy.
+
+Note : If you want only perticular fileds of employee then you should use "fileds" attribute with required names
+
+for example ,  json_data = serialize( 'json' , qs , fields = ['eno' , 'ename', ....] )
+
+
+
+
+Drawback :
+========
+Here we are writing the code for  handling the fields , metadata  information only for getting all records data purpose only. We are not handling the code for "ID" based records.
+
+So for this "ID" based records , we need to write all the above code again . So it is like writing duplicate code multiple times. So No  CODE -- RE--USABILITY concept here.
+
+
+Q) How do you over come  this problem ?
+   ================   ==============
+To over come this problem , we need to write this common code in one Separate class we called as "Mixins" class.
+
+Mixin is a class in Django which acts as parent class to provide functionality to the child class.But not to do in the Parent class.
+
+Mixin class is a direct child class of objects class.
+
+using Mixin class we will get code reusability
+
+Later we importing this Mixins class where ever we want and reducing the duplicate codes writting again and again.
+
+For that , create one "mixins" class under Application Name. write this code again.
+
+Later importing this mixin class wherever we want.
+
+
+For example , Program
+=========        =====
+class EmployeeDetailView(SerializeMixin,View):
+    def get(self,request,id):
+        try:
+            emp = Employee.objects.get(id=id)
+
+        except Employee.DoesNotExist:
+            json_data = json.dumps({'msg' : 'Requested resource not available'})
+            return HttpResponse(json_data,content_type='application/json')
+
+        else:
+            json_meta_data = serialize('json',[emp])
+
+            json_data = self.user_defined_serialize(json_meta_data)
+
+            return HttpResponse(json_data,content_type='application/json')
+
+
+
+
+
+
+Creating the data into DB :-
+=====  =========  =======
+1 )  Sending the data from partner application to Django application , 
+     then that data is stored in "request" object.
+
+2 ) We need to get the provided data from "request" object by using the "body" attribute.
+
+3 ) store that data in to one variable like  data = request.body
+
+4 ) check the provided data is really Json data or Not.
+
+5 ) If not  Json type data then return  Exception msg.
+
+6 ) If yes then  convert this json data into python dict types by using loads()
+
+7 ) Create one "Form" class related to "Model" class fields.
+
+8 ) Send this Dict type data into Form class and create a Form class object.
+
+9)  Check form object is valid or not by using    "is_valid()"
+
+10 ) If  form object valid  then  by using  save()  we can save data. 
+
+11 ) If form object is not valid then return Exception message.
+
+
+
+Updating the data into DB :-
+=====  =========  =======
+1)  Sending the data from partner application to Django application  , then that data is stored in "request" object.
+
+2 ) We need to get the provided data from "request" object by using the "body" attribute.
+
+3 ) store that data in to one variable like  data = request.body
+
+4 ) check the provided data is really Json data or Not.
+
+5 ) If not  Json type data then return  Exception msg.
+
+6 ) If yes then  convert it into python dict types using loads() and store in one variable like "provided_data"
+
+Note :  
+=====
+7 )  Get the existing data from database  by using  given  ID number  (model query ).
+8 )  If not avialable then returns the one Exception msg .
+9 )  If record available then store into one variable.
+
+ 10 ) convert db data into dict type data and store into one variavble like "original_data"
+
+
+11) using update() , merge both data. and store in one variable like  "original_data"
+
+
+
+
+12) Create one "Form" class related to "Model" class fields.
+
+13 ) Send this "original_data" Dict type data into Form class and create a Form class      object  with  instance=emp .
+
+14)  Check form object is valid or not by using    "is_valid()"
+
+15 ) If  form object valid  then  using  save()  we can save. 
+
+16 ) If form object is not valid then return Exception message.
+
+
+
+
+
+
+
+=================     ===================      ===============  
+***** NOTE  *****
+       Getting data from database directly with out opening the mysql command prompt.
+       =========              ===============          =========             =============
+                         cmd >  python manage.py dumpdata
+
+here it returns the all the meta data of employee with in a list of objects parallelly.
+
+                          cmd >  python manage.py dumpdata  --indent  4 
+
+here it returns meta data of the employee( not only --->>models , pk , fields). But displays record by record in a list format. 
+
+ to over come that one ,we have to do like
+
+                        cmd >   python manage.py dumpdata  Serialize_App.Employee
+
+here it returns the only required meta data of employee in list format sequentially . not other things. 
+
+	cmd > python manage.py dumpdata  Serialize_App.Employee  --indent  4 
+
+it returns the total employee objects in the form  of list of dictionaries . It contains only employee meta data.   
+it displays the record by record. 
+
+==============     ==============      ===============     =================     ===============
+
+
+How to use dumpdata Option: 
+=========  ========  ======
+We can dump our database data either to the console or to the file by using dumpdata option. This option provides support for json and xml formats. The default format is json. We can write this data to files also. 
+
+
+Getting data from database directly with out opening the mysql command prompt.
+=======      ===============          =========             =============
+
+          
+1) py manage.py dumpdata testapp.Employee 
+           Print data to the console in json format without identation
+
+
+ 2) py manage.py dumpdata testapp.Employee --indent 4               
+           Print data to the console in json format with identation 
+
+
+3) py manage.py dumpdata testapp.Employee >emp.json --indent 4               
+             Write data to emp.json file instead of displaying to the console 
+
+
+4) py manage.py dumpdata testapp.Employee --format json >emp.json --indent 4 
+               We are specifying format as json explicitly 
+
+
+5) py manage.py dumpdata testapp.Employee --format xml  --indent 4
+               Print data to the console in xml format with identation
+
+
+ 6) py manage.py dumpdata testapp.Employee --format xml > emp.xml --indent 4
+              Write data to emp.xml file instead of displaying to the console 
+
+
+
+
+
+
+
+
+Installation of DRF :
+==========  ===
+
+cmd > pip install django==2.0.5
+
+cmd >  pip install djangorestframework==3.8
+
+
+Add  "rest_framework" app inside INSTALLED_APPS section. 
+===========
+
+INSTALLED_APPS = [
+        ......,
+        ...... ,
+        'appName',
+
+        'rest_framework',  # add this To every project
+	
+]
+
+
+  DRF --->>   Serializers 
+        ===========
+Serializers are used to convert the querysets and model instances into native Python datatypes(Dict)
+and then it can be easily rendered into JSON data type. this process is called serialization.
+
+
+Serializers also provide deserialization which allows JSON data into complex or native datatypes(dict)
+and  then it can be converted into querysets and models instances.
+	
+
+API accepts a user input for example submitting a new data  which is translated from HTML into JSON then converted into our Django model.
+
+
+The serializers in REST framework work very similarly to Django's  "Form" and "ModelForm" classes.
+
+
+
+We provide a "Serializer" class which gives you a powerful, generic way to control the output of your responses, as well as a "ModelSerializer" class which provides a useful shortcut for creating
+ serializers that deal with model instances and querysets.
+
+
+A traditional Django app needs a dedicated url, view, and template to translate information  from the  database onto a webpage. 
+
+In DRF we need a url, view, and a serializer. But not Template
+
+The url controls access to the API endpoints,
+
+views control the logic of the data being sent, and
+
+the serializer performs the magic of converting our information into a format suitable for  transmission over the internet, like JSON.
+
+A normal webpage requires HTML, CSS, and JavaScript (usually). But our API is only sending data in the
+ JSON format, so No HTML and No CSS, Just we need only data.
+
+
+
+====================          =========================           ==================
+
+
+Note:  Virtual Concepts   ----->>> Loading required defendencies into a File
+=====  ========  =======           =======  =======  ==========  =======
+
+
+After installing all required softwares, it is highly recommended to save installed software information inside a file, so that, it is helpful for production environment to know version requirements.  
+
+cmd >  pip freeze > requirements.txt  
+
+requirements.txt: argon2-cffi==18.3.0 attrs==18.1.0 bcrypt==3.1.4 certifi==2018.11.29 .....  
+
+cmd > pip install -r requirements.txt
+
+
+
+
+
+
+
+Why is [] faster than list()?   
+======  ======= ========
+
+I recently compared the processing speeds of [] and list() and was surprised to discover that [] runs more than three times faster than list(). 
+
+I ran the same test with {} and dict() and the results were practically identical: 
+[] and {} both took around 0.128sec / million cycles, while list() and dict() took roughly 0.428sec / million cycles each.
+

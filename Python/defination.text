@@ -1,0 +1,244 @@
+Q)What is list?
+List is a collections which is order and changable.Allow duplicate member which is Mutable
+Q)What is list shallow copy and deep copy?
+deep copy means that any chang made to the copy of object do not reflact the original object deepcopy()
+shallow copy means that any change made to the copy of object do reflact the original object 'copy()'
+
+Q)What is Tuple?
+Tuple is a collection which is order and unchangable.Allow duplicate member
+which is immutable
+Q)What is Set?
+Set is a collection which is unorder and unindex and changable.Dose not allow duplicate which is mutable
+Q)What is Dict?
+A dict is collection which is unorder changable and indexd.which have key and value pair mutable where key is immutable
+Q)What is While loop?
+with the while loop we can excute  a set of statment as long ass condition is true
+Q)What is Break statment?
+with the  break stament we can stop the loop even if the condition true
+Q)What is Continue statment?
+With the continue statment we can stop the current iteration and continue with  next
+Q)What is Function?
+A function is a block of code which only run when function is called.
+Q)What is Aruments?
+Inforamtion can be passed into function as agruments.
+Q)What is Function Recursion?
+wihch means define function can call itself.
+Q)What is Lambda Function ?
+A lambda function is a small anoymous function. A lambda function can take any number of argument but can only have one exprassion
+Sum = lambda a,b:a+b
+Q)What is Map Function ?
+The map function is a excute a specified function for each item in an iterable. The item is sent to the function as a parameter
+def my_func(n):
+   return len(n)
+
+
+output = map(my_func,('abc','df','ghi'))
+
+for i in output:
+   print(i)
+
+Q)What is Filter Function ?
+The filter function return an iterator wher item are filtered through function to test item is accepet are not
+def my_func(n):
+   l = len(n)
+   if l>3:
+       return True
+   else:
+       return False
+
+output = filter(my_func,('abcd','abcde','av'))
+
+for i in output:
+   print(i)
+
+Q)What is An Array?
+An array  is a spical variable which can hold more than one value  at a time 
+Q)What is yield and return?
+yield is  generally  used to convert a regular python function into generator 
+return is generally used for end of execution and return the result to caller statment
+Q)What is iterator?
+An iterator is an object that can iterated upone meaning that transver through all value consist method __iter__(), __next__()
+1.__iter(iterable)__ method that is called for the initialization of an iterator. This returns an iterator object
+2.next ( __next__ in Python 3) The next method returns the next value for the iterable. When we use a for loop to traverse any iterable object, internally it uses the iter()
+ method to get an iterator object which further uses next() method to iterate over. This method raises a StopIteration to signal the end of the iteration.
+
+
+
+Q)What is Generator?
+    Generator are used to create iterator but  with a different approch 
+    generator are simple function which return an iterable set of item, in a spacile way
+    when iterator over set  of items start using for statment the generetor is run
+Q)What is Closur?
+    A Closure is a function object that remembers values in enclosing scopes even if they are not present in memory.
+    A closure is a function inside another function that can access variables from the outer (enclosing) function, even after the outer function is done running.
+Q)What is Decorater?
+    Decoter is just a function thats take another function as a agruments add some kind of functnalloty and return another function all of these without altering the source code of original function that you passed in.
+Q)How many types of aggument in function?
+*positional argument (required argument)->def greet(name, msg):
+*defualt argument-->def greet(name, msg="Good morning!"):
+*keyword argument(Named argument)->
+                          greet(msg = "How do you do?",name = "Bruce")
+*variable length argument
+
+Q)Order of argument in function?
+1.position argument
+2.*args
+3.defult args
+4.keyword args
+5.**kwargs
+
+
+Q)What is __init__() function?
+    it is called automactlly when object is created use of the function to assgin value to the object property or other operation that are neccessary to do when object is created.
+    instance construstor we have to decler and initilize instace variable.
+Q)What is self Parameter?
+the self parameter is reference to current instance of the class and is used to access variable that belong to the class
+Q)Type of variable allowed?
+1.Instance varibles(Object level varriable)
+2.static level variable(class level variable)
+3.local variables(Method level variable)
+
+Q)Where we can declear instance variable?
+*inside construter by using self variable.
+*inside instance method by using self variable
+*outside of the class by using object reference variable
+
+Q)Where we can declear Static variable?
+if the value of variable is not varied from object to object such type of variable we have to declear with in the class directly but outside of method 
+we can access variable either by class name or by oject reference
+class Test:
+2) a=10
+3) def __init__(self):
+4) Test.b=20
+5) del Test.a
+6) def m1(self):
+Q)What is local variable?
+sometimes to meet a temporary requirment of programmer we can decler variable inside the method directly such type of variablee are called locacl variables
+class Test:
+2) def m1(self):
+3) a=1000
+4) print(a)
+Q)Type of Method allowed?
+1.Instance Method 
+2.Class Method
+3.Static Meethod
+Q)what is class method?
+inside method implemation if we are using only class variable (static variable) the such type of method we should decler as a class method
+class Animal:
+2) legs=4
+3) @classmethod
+4) def walk(cls,name):
+5) print('{} walks with {} legs...'.format(name,cls.legs))
+Q)what is static method?
+
+Q)What is reference variable?
+The variable which can be used to refer object is called reference variable.
+by using self we can access instance method and instance variable of object.
+Q)What Inheritance?
+Inheritance allow us to define a class that inherits all the method and property from another class 
+Q)What Super() function?
+the super() function  that will make the child class inheriat all the method and proprties from its parent class
+by using super function you do not have use the name of parent element it will auto automatically  inheriat method and properties from its parent
+Q)How many type of inheritance?
+1.Single Inheriatance.
+  when a child class inheriat only single parant class 
+2.Multiple Inheritance.
+when a child class inheriat from more than parent class
+3.Multilevel Inheritance.
+when child class become a parent class for another child class
+4.Hierarchical inheriatnce
+Hierachical  inheritance invloves multiple inheriatance from same base or parant class
+5.Hybrid Inheritance
+Hybrid inheritance involve multiple inheritance taking placce in single program
+Q)What is method overriding?
+    the functionality of  the parent class method is chang by overriding the same method in the child class
+Q)What is setter and getter method?
+    we can set and get the value of instance variables by using getter and setter method
+    using property() to achive getter and setter behivour
+    name = property(fget,fset,fdel)
+Q)Passing member of one class to another class?
+we can access member of one class inside another class
+class Test:
+11) def modify(emp):
+12) emp.esal=emp.esal+10000
+13) emp.display()
+e=Employee(100,'Durga',10000)
+15) Test.modify(e)
+Q)what is overloading?
+we can use same oprator or method for different purpose
+Q)Type of overloading?
+*Oprator overloading
+*Method Overloading
+*Constauctor overloading
+Q)Oprrator overloading?
+we can use same oprtor forr multiple purpose which is nothing but oprator overloading
+for every operator magic method are availabe. to operload any oprator we have to overide that meethod in our class
+class Book:
+    def __init__(self,pages):
+        self.pages = pages
+
+    def __add__(self, other):
+        return self.pages + other.pages
+
+b1 = Book(100)
+b2 = Book(200)
+print(b1+b2)
+Q)Method overloading?
+if two meethod having same name but different type argumeents then those method is class method overloading
+But in python meethod overloading is not possible if we trying to decleear multiple method with same name with different number of argument then python will consider only last method.
+but in python we can handle with variale number of required number of args or default args
+Q)Constructor overloading?
+is not possible in python.
+but in python we can handle with variale number of required number of args or default args
+compostion and aggrigation are specialised form of assocation.
+ where assocation is a relationship between two classes wuthout any rule
+Q)What is compostion?
+it is a process of creating an object of one class inside the another class is called composition
+one class in container and other class is content and if you deleted the container object the all of its are also deleted
+class Salary:
+    def __init__(self,pay):
+        self.pay=pay
+
+    def get_total(self):
+       return (self.pay*12)
+
+class Employee:
+    def __init__(self,pay,bonus):
+        self.pay=pay
+        self.bonus=bonus
+        self.obj_salary=Salary(self.pay)
+
+    def annual_salary(self):
+        return "Total: "  +  str(self.obj_salary.get_total()+self.bonus)
+
+
+obj_emp=Employee(100,10)
+print(obj_emp.annual_salary())
+
+Type of compition:
+   one-to=one
+  one to many
+  many to one
+ many to many
+Q)What is Aggrigation?
+Aggrigation is a weak form of compostion if you delete the container object content object can 
+live with out container object.
+class Salary:
+    def __init__(self,pay):
+        self.pay=pay
+
+    def get_total(self):
+       return (self.pay*12)
+
+class Employee:
+    def __init__(self,pay,bonus):
+        self.pay=pay
+        self.bonus=bonus
+
+    def annual_salary(self):
+        return "Total: "  +  str(self.pay.get_total()+self.bonus)
+
+
+obj_sal=Salary(100)
+obj_emp=Employee(obj_sal,10)
+print (obj_emp.annual_salary())

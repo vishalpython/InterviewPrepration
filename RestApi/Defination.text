@@ -1,0 +1,97 @@
+Q)What is API?
+API  stands for Application programming interface
+an api set of programming code that enable data exchange between one softwere product to another softwere product .
+Q)What is REST?
+REST stands for Representational state transfer.
+making it easier for system to communicate with each  other
+Q)HTTP requests methods?
+GET, POST, PUT, PATCH, DELETE
+Q)HTTP status codes?
+1xx---> informational response
+2xx--> successful
+200-->OK
+201-->CREATED
+202-->ACCEPETED
+203-->NON AUTHONICATION INFO
+204-->NO_CONTENT
+3xx-->redirction
+4xx--->client side error
+400->BAD REQUEST
+401->UNAUTHORIZE
+402->PAYMENT_REQUIRDE
+403->FORBIDDEN
+404->NOT_FOUND
+405->METHOD_NOT_ALLOWED
+5xx-->server side error
+500-->INTERNAL_SERVER_ERROR
+501-->NOT_IMPLEMENTED
+502-->BAD_GETWAY
+503-->SERVIES_ANALIBLE
+504-->GET_WAY_TIMEOUT
+Q)What is web service?
+A web services is an appliction or data source that is accessible vie a standrad web protocol(HTTP or HTTPS).
+Unlike web appliction web services are design to communicate with other program rather than directly users.
+Q)What is JOSN?
+JSON is a light weight  data interchange format
+json is  easy for human to read and write it easy for  machines to parse and genrate
+PYTHON comes with built package called json for encoading and decoading JSON data
+the process of encoading JSON is usually called seralization.
+Q)Serializing JOSN?
+the json libary exxpose the dump() method for writing data to files
+there is also a dumps() method for writng to python strring
+json.dump(data,file) can be used for writing to json file
+json.dumps() can convert python object to json string
+Q)DeSerializing JOSN?
+load() and loads(strr_data) for converting JSON encoaded that into python objet
+Q)What is mixins?
+it is a type of multiple inheriatance which allows classes in python to share method between any class that inherits from that class.
+it is used when we want to implement spefic functionality in differrence class
+Q)What is HTTPie?
+it provide simple http command that allow for sending arbitary HTTP request using a simmple and natural  syntax and display output
+Httpie can be used for testing deebugging and intract with http  server
+Q)What is Serializer?
+seralizers allow complex data such as queryset and model instance to be converted into native python data type that can be easily render into JSON ,XMLor other data type
+seralizer also provide deseralization allow parsed data to bee converted back into complex type after first validating the incoming data
+Q)What is Parser?
+REST frame_work include numbeer of built in parser classes that allow you to accepet requests with verious media type
+exp: parser_classes = [JSONParser]
+it is a class which parses JSON-seralizer data
+Q)What is Authentication?
+authentication is the process of reconizing user idenity  by comparing the credintails provided by user to those on the file in the database of authorize user information.
+Q)What is Authorization?
+authorization is a system security its a process of giving user permission to access specific resourse or funtion.
+Q)What is Permission classes?
+peermission arre used to grant orr deny acceess for different classes of user to bee diffrrent part of api.
+the simplest style of peermission would be allowed  accceess to autheenticated user  and deny acceess to unauthenticated user
+Q)What is renderer  classes?
+that alloww you return a response with verious mediatype
+ Q)What is Auth-Token base authentication?
+allow user to enter username and password in order to obtain token which allow theem to fetch speecific resourse with out using usernamee and password
+ Q)What is Routers?
+is a feature of rest framework that will automatically genrate url
+so when you have viewset you have multiple url associate with that one view set
+Q)How you encrypt response data?
+using SSL 
+django-rest-encrypted-lookup
+                             Encryption is provided by the PyCrypto AES library.
+                             from rest_framework_encrypted_lookup.views import                    EncryptedLookupGenericViewSet
+
+Q)What is Unit Testing?
+Unit testing is done to identify early in devlopment stage of application when bugs are less recurent and less excpecive to fix.
+a unit test is scripted code level test designed in python to varify small unit of functionnallity
+Q)What is Test-Driven Development TDD?
+in TTD method first design python unit test and only then you carry on writing a code that will implement this feature  
+Q)Advantage of  Unit Testing?
+it help to detect the bug early in development cycle
+it help you to write better programmer
+it will have many fewer bug
+it is easy to modify the code in the future
+Q)What is TestCase?
+the individual unit of testing.
+Q)What is setUp() method?
+class method to setup inital state for all method
+ex -> self.client = APIClient()
+Q)What is tearDown() method?
+instance method to perform clean up after each test method completed
+Q)What is testclient?
+will allow us to make request to our application inn our unit test

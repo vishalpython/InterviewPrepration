@@ -1,0 +1,210 @@
+| Feature/Aspect        | **Flask**                                 | **Django**                                   |
+| --------------------- | ----------------------------------------- | -------------------------------------------- |
+| **Type**              | Micro-framework                           | Full-stack framework                         |
+| **Philosophy**        | Simplicity, minimalism, flexibility       | “Batteries-included”, convention over config |
+| **Project Structure** | Very lightweight, user-defined            | Enforced structure (apps, settings, etc.)    |
+| **Built-in Features** | Minimal: routing, templates, WSGI         | ORM, Auth, Admin, Forms, Middleware, etc.    |
+| **ORM**               | Not built-in (can use SQLAlchemy)         | Powerful built-in ORM                        |
+| **Admin Interface**   | None by default                           | Automatic admin interface                    |
+| **Authentication**    | Not built-in (add manually)               | Included out-of-the-box                      |
+| **Learning Curve**    | Easy, gentle start                        | Steeper, more “rules” to follow              |
+| **Flexibility**       | Very flexible (you choose components)     | Somewhat opinionated (best for consistency)  |
+| **Best For**          | Small apps, APIs, microservices, learning | Large web apps, startups, admin panels       |
+| **Scalability**       | Good, but you must assemble pieces        | Excellent, lots of built-in features         |
+| **Community/Docs**    | Large, but smaller than Django            | Very large, tons of docs and packages        |
+| **Performance**       | Slightly lighter (fewer abstractions)     | Slightly heavier (more features loaded)      |
+
+
+1. Project “Starter”
+
+Flask:
+    You decide everything—routes, ORM, structure.
+
+    from flask import Flask
+    app = Flask(__name__)
+
+    @app.route("/")
+    def home():
+        return "Hello Flask"
+Django:
+    Uses django-admin startproject, creates a whole project structure with settings, apps, etc.
+
+    django-admin startproject mysite     
+2. Database Integration
+
+Flask:
+No ORM by default; you can use SQLAlchemy, Peewee, or even plain SQL.
+
+Django:
+Has a powerful built-in ORM and database migration system.
+
+3. Admin and Auth
+
+Flask:
+    No admin or auth—add your own (Flask-Admin, Flask-Login, etc.).
+
+Django:
+    Just run python manage.py createsuperuser and you get a full admin panel.
+
+4. “Batteries-Included”
+
+Flask:
+    Minimal. Only what you add (plugins for REST, forms, etc.).
+
+Django:
+    Has everything: admin, forms, sessions, caching, REST (with DRF), etc.
+
+When to Use Each?
+
+    Use Flask if:
+
+    You want full control and minimalism.
+
+    Building small APIs, microservices, PoCs, or simple websites.
+
+    You want to learn web development basics with less abstraction.
+
+Use Django if:
+
+    You want to build a big, robust web app quickly.
+
+    You need built-in admin, auth, migrations, and don’t want to assemble everything yourself.
+
+    Your project has lots of requirements: permissions, ORM, sessions, forms, etc.
+
+Analogy
+
+    Flask is like LEGO blocks: you start small and build up exactly what you want, piece by piece.
+
+Django is like a fully furnished house: you move in and everything is ready for you.    
+
+
+A simple REST API for “tasks” (CRUD) in Flask vs Django.
+
+
+    1. FLASK: Minimal Task API
+
+    Folder: flask_tasks/
+
+    app.py:
+
+    from flask import Flask, request, jsonify
+
+    app = Flask(__name__)
+    tasks = []
+
+    @app.route('/tasks', methods=['GET'])
+    def get_tasks():
+        return jsonify(tasks)
+
+    @app.route('/tasks', methods=['POST'])
+    def create_task():
+        data = request.json
+        task = {
+            "id": len(tasks) + 1,
+            "title": data['title'],
+            "done": False
+        }
+        tasks.append(task)
+        return jsonify(task), 201
+
+    @app.route('/tasks/<int:task_id>', methods=['PUT'])
+    def update_task(task_id):
+        task = next((t for t in tasks if t["id"] == task_id), None)
+        if not task:
+            return jsonify({"error": "Task not found"}), 404
+        data = request.json
+        task["title"] = data.get("title", task["title"])
+        task["done"] = data.get("done", task["done"])
+        return jsonify(task)
+
+    @app.route('/tasks/<int:task_id>', methods=['DELETE'])
+    def delete_task(task_id):
+        global tasks
+        tasks = [t for t in tasks if t["id"] != task_id]
+        return jsonify({"result": "Task deleted"})
+
+    if __name__ == "__main__":
+        app.run(debug=True)
+
+
+    Run:
+    python app.py
+
+    API Endpoints: /tasks (GET, POST), /tasks/<id> (PUT, DELETE)
+
+
+2. DJANGO: Minimal Task API
+
+    (Using Django’s built-in features and Django REST Framework for clean API code)
+
+    Folder: django_tasks/
+
+a. Install & Start Project
+    pip install django djangorestframework
+    django-admin startproject myproject
+    cd myproject
+    python manage.py startapp tasks
+
+b. Add to settings.py:
+    INSTALLED_APPS = [
+        ...
+        'rest_framework',
+        'tasks',
+    ]
+
+c. tasks/models.py:
+    from django.db import models
+
+    class Task(models.Model):
+        title = models.CharField(max_length=100)
+        done = models.BooleanField(default=False)
+
+d. tasks/serializers.py:
+    from rest_framework import serializers
+    from .models import Task
+
+    class TaskSerializer(serializers.ModelSerializer):
+        class Meta:
+            model = Task
+            fields = ['id', 'title', 'done']
+
+e. tasks/views.py:
+    from rest_framework import generics
+    from .models import Task
+    from .serializers import TaskSerializer
+
+    class TaskListCreate(generics.ListCreateAPIView):
+        queryset = Task.objects.all()
+        serializer_class = TaskSerializer
+
+    class TaskRetrieveUpdateDestroy(generics.RetrieveUpdateDestroyAPIView):
+        queryset = Task.objects.all()
+        serializer_class = TaskSerializer
+
+f. tasks/urls.py:
+    from django.urls import path
+    from .views import TaskListCreate, TaskRetrieveUpdateDestroy
+
+    urlpatterns = [
+        path('tasks/', TaskListCreate.as_view()),
+        path('tasks/<int:pk>/', TaskRetrieveUpdateDestroy.as_view()),
+    ]
+
+g. Add to myproject/urls.py:
+    from django.contrib import admin
+    from django.urls import path, include
+
+    urlpatterns = [
+        path('admin/', admin.site.urls),
+        path('', include('tasks.urls')),
+    ]
+
+h. Migrate & Run:
+    python manage.py makemigrations
+    python manage.py migrate
+    python manage.py runserver
+
+
+    API Endpoints: /tasks/ (GET, POST), /tasks/<id>/ (GET, PUT, DELETE)
+

@@ -1,0 +1,164 @@
+DATABASE
+1.CREATE DATABASE testDB;
+2.DROP DATABASE databasename;
+3.BACKUP DATABASE databasename
+4.BACKUP DATABASE databasename
+TO DISK = 'filepath'
+WITH DIFFERENTIAL;
+Tip:A differential back up reduces the back up time (since only the changes are backed up).
+5.CREATE TABLE table_name (
+    column1 datatype,
+    column2 datatype,
+    column3 datatype,
+   ....
+);
+CREATE TABLE Persons (
+    PersonID int,
+    LastName varchar(255),
+    FirstName varchar(255),
+    Address varchar(255),
+    City varchar(255)
+);
+6.The TRUNCATE TABLE statement is used to delete the data inside a table, but not the table itself.
+Syntax
+TRUNCATE TABLE table_name;
+7.SQL ALTER TABLE Statement
+The ALTER TABLE statement is used to add, delete, or modify columns in an existing table.
+The ALTER TABLE statement is also used to add and drop various constraints on an existing table.
+ALTER TABLE - ADD Column
+To add a column in a table, use the following syntax:
+ALTER TABLE table_name
+ADD column_name datatype;
+
+ALTER TABLE Customers
+ADD Email varchar(255);
+
+ALTER TABLE - DROP COLUMN
+To delete a column in a table, use the following syntax (notice that some database systems don't allow deleting a column):
+ALTER TABLE table_name
+DROP COLUMN column_name;
+ALTER TABLE table_name
+MODIFY COLUMN column_name datatype;
+8].DELETE FROM table_name WHERE condition;
+9].SELECT DISTINCT Country FROM Customers; #avoide duplicate
+sqlite in cmd:
+step1:
+set the sqlite cmd path to env variable and strat using sqlite3 in cmd
+step 2:
+sqlite3) is commond to start sqlite ande set database name by
+----->sqlite3 test.db
+step 3)to create table type 
+---->create table contacts (name text,phone integer,email text)
+step 3)insert data into table
+>insert into contacts (name,phone,email) values ('vishal',9834076339,'vishal@gmail.com') #we cant insert one value alsi
+>insret into contact values ('vishal',9834076339,'vishal@gmail.com')#to insert all values
+step 4) get all data from table
+------>SELECT * FROM contacts
+--->SELECT name,phone,email FROM contacts
+     vishal|9834076339|vishal@gmail.com
+step 5) get only email data from table
+--->SELECT email FROM contacts
+      vishal@gmail.com
+---->select * from contact where name='vishal'
+----.select email,phone from contacts where name='vishal'
+step 6) to back up the database
+.backup testbackup
+to restore bakup
+.restore testbackup
+step 7) to update the field WHERE
+UPDATE contacts SET email='vishalgore889@gmail.com' WHERE name='vishal'
+step 7) to delete  the row WHERE
+DELETE from contacts where phone='8975662374'
+step 7) Basic common of sqlite;
+1]  .table
+contacts
+2]  .schema
+CREATE TABLE contacts (name text,email text,phone integer);
+3] .dump
+PRAGMA foreign_keys=OFF;
+BEGIN TRANSACTION;
+CREATE TABLE contacts (name text,email text,phone integer);
+INSERT INTO contacts VALUES('vishal','vi@gmail.com',5522);
+COMMIT;
+
+4].header on 
+sqlite> select name from albums where _id=367;
+name(header)
+Permanent Vacation
+5]index:
+primary key is now key in table is an index which provide a way to really speed up searches and join on a colum 
+now when colum are indexed they  can be searched much faster than if they are not basically  index colums are sorted so that  they can be search trough much faster
+ordering of rows undefined 
+
+6]ORDER BY:
+--> select * from artists order by name
+order by alphabetical
+--> select * from artists order by name collate nocase #avoide upper and lower case
+6]ORDER BY desc:
+-->select * from albums order by name collate nocase desc
+
+Q)what if we want group of albums together so that all the albums by each artist appear tghether 
+CREATE TABLE songs (_id INTEGER PRIMARY KEY, track INTEGER, title TEXT NOT NULL, album INTEGER);
+CREATE TABLE albums (_id INTEGER PRIMARY KEY, name TEXT NOT NULL, artist INTEGER);
+CREATE TABLE artists (_id INTEGER PRIMARY KEY, name TEXT NOT NULL);
+ans:
+-->select * from albums order by artist,name collate nocase;
+that dose sort first by artist ID and then by album
+7]JOIN :
+A JOIN clause is used to combine rows from two or more tables, based on a related column between them.
+select songs.track,songs.title,albums.name from songs JOIN albums ON songs.album = albums._id
+select songs.track,songs.title,albums.name from songs JOIN albums ON songs.album = albums._id order by albums.name ,songs.tracks
+select albums.name,songs.track,songs.title,artists.name from songs inner join albums on songs.album = albums._id inner join artists on albums.artist = artists._id where albums.name = "Doglittle";
+select albums.name,songs.track,songs.title,artists.name from songs inner join albums on songs.album = albums._id inner join artists on albums.artist = artists._id where albums.name  LIKE "%Doctor%";
+Note:LIKE use for get data where doctor word appers
+track | title | album-name
+Different Types of SQL JOINs
+Here are the different types of the JOINs in SQL:
+(INNER) JOIN: Returns records that have matching values in both tables
+SELECT column_name(s)
+FROM table1
+INNER JOIN table2
+ON table1.column_name = table2.column_name;
+select artists.name,albums.name,songs.track,songs.title from songs inner join albums on songs.album = albums._id inner join artists on albums.artist = artists._id
+LEFT (OUTER) JOIN: Returns all records from the left table, and the matched records from the right table
+RIGHT (OUTER) JOIN: Returns all records from the right table, and the matched records from the left table
+FULL (OUTER) JOIN: Returns all records when there is a match in either left or right table
+The SQL LIKE Operator
+The LIKE operator is used in a WHERE clause to search for a specified pattern in a column.
+There are two wildcards often used in conjunction with the LIKE operator:
+% - The percent sign represents zero, one, or multiple characters
+_ - The underscore represents a single character
+Note: MySql Access uses an asterisk (*) instead of the percent sign (%), and a question mark (?) instead of the underscore (_).	
+SELECT column1, column2, ...
+FROM table_name
+WHERE columnN LIKE pattern;
+select albums.name,songs.track,songs.title,artists.name from songs inner join albums on songs.album = albums._id inner join artists on albums.artist = artists._id where albums.name  LIKE "%Doctor%";
+LIKE Operator	                                                      Description
+WHERE CustomerName LIKE 'a%'	Finds any values that start with "a"
+WHERE CustomerName LIKE '%a'	Finds any values that end with "a"
+WHERE CustomerName LIKE '%or%'	Finds any values that have "or" in any position
+WHERE CustomerName LIKE '_r%'	Finds any values that have "r" in the second position
+WHERE CustomerName LIKE 'a_%'	Finds any values that start with "a" and are at least                        2 characters in length
+WHERE CustomerName LIKE 'a__%'	Finds any values that start with "a" and are at least 3 characters in length
+WHERE ContactName LIKE 'a%o'	Finds any values that start with "a" and ends with "o"
+
+SQL Wildcard Characters:
+A wildcard character is used to substitute one or more characters in a string.
+Wildcard characters are used with the SQL LIKE operator. The LIKE operator is used in a WHERE clause to search for a specified pattern in a column.
+*	Represents zero or more characters	bl* finds bl, black, blue, and blob
+?	Represents a single character	            h?t finds hot, hat, and hit
+[]	Represents any single character within the brackets	h[oa]t finds hot and hat, but not hit
+!	Represents any character not in the brackets	h[!oa]t finds hit, but not hot and hat
+-	Represents a range of characters	c[a-b]t finds cat and cbt
+#	Represents any single numeric character	2#5 finds 205, 215, 225, 235, 245, 255, 265, 275, 285, and 295
+
+SQL CREATE VIEW Statement:
+In SQL, a view is a virtual table based on the result-set of an SQL statement.
+A view contains rows and columns, just like a real table. The fields in a view are fields from one or more real tables in the database.
+You can add SQL functions, WHERE, and JOIN statements to a view and present the data as if the data were coming from one single table.
+CREATE VIEW view_name AS
+SELECT column1, column2, ...
+FROM table_name
+WHERE condition;
+
+-->create view artist_list as select artists.name,albums.name,songs.track,songs.title from songs inner join albums on songs.album = albums._id inner join artists on albums.artist = artists._id

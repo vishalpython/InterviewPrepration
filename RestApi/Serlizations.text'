@@ -1,0 +1,140 @@
+                    Serializers
+Seralizer allow complex dta such as queyset and model  instance to be converted into native python data type that can be then easly renderd into JSON,XML
+Seralizer also provide deseralizeration allowing parsed data to be converted back into complex type after first validating the incomming data
+Serializer
+ModelSerializer
+
+              seralizer object
+from rest_framework import serializers.Seralizer
+example:
+we can use CommentSeralizer() class to seerrailizeer a commment or list of comment using Seralizer class
+seralizer = Commentseralizer(comment)
+seralizer.data
+-->'{'email':'vishalgore889@gmail.com', 'name':'vishal'}'
+At this point we've translate the model instance into python native data type to finilize seralizer process we render the data into JSON
+
+from rest_framework.renderers import JSONRenderer
+json = JSONRenderer.rendrer(seralizer.data)
+-->b'{'email':'vishalgore889@gmail.com', 'name':'vishal'}'
+
+Deserializing objects
+Deserializing is similer First we parsed a stream into python native datatypes..
+import io
+from rest_framework.parsers import JSONParser
+stream = io.BytesIO(json)
+data = JSONParser().parse(stream)
+Then we convert those native data types into dict of validate data
+
+seralizer= CommentSeralizer(data=data)
+seralizer.is_valid()
+#Truee
+seralizer.validate_data
+#{'email':'vishalgore889@gmail.com', 'name':'vishal'}
+    seralizer.save()
+Saving instances
+if we want to return complete object response base on validate data we need to implemeent create(), update() method.
+comment = seralizer.save()
+calling .save() method will either creeate a new instance or udate exicting instance
+Overide .save() method directly:
+In some case the create and update() method names may not be meaningful for example in contact forrm we may not crreating new instance but instance sanding_email
+
+           Validation
+When deseralizing data you will alwys need to call is_valid() beforing attempting to access the validating data or save an  object nstance 
+Field-level valdation:
+you can specfiy custom field level validation by adding validation_<field_name> method to yours seralizer subclass 
+These method take a single argument which is field value that requir validation
+class PostSeralizer(seralizers.Seralizer):
+name = seralizers.CharField()
+def validation_name(self, value):
+if value == 'vishal':
+raise seralizers.ValidationError('error')
+return value
+
+
+Object-level valdation:
+To do any validation that requires access to mulitple field add a method called validate() to your deralizer class 
+These method take a single arguments which is dict of field value 
+
+from rest_framework import seralizers
+class User(seralizers.Seralizer):
+name = seralizers.CharField()
+def validate(self, data):
+if data['name'] == 'vishal'
+     raise seralizers.ValidationError('error')
+return data
+Validators:
+Individual fields on seralizers can include validators by declaring them on the field instance
+def multiple_of_ten(value):
+if value % 10 != 0:
+raise seralizers.ValidationError('Not Multiple')
+class MultipeSeralizeer(seralizers.Seralizer):
+score = IntegerField(validators=[multiple_of_ten])
+
+seralizer classes can also include reusable validators that are aplide to complete field data these validators are include by declaring them on inner Meta class
+class EventSeralizers(seralizers.Seralizer):
+    name = serializers.CharField()
+    room_number = serializers.IntegerField(choices=[101, 102, 103, 201])
+    date = serializers.DateField()
+   class meta:
+#each room only has eevent per day
+validators = [
+UniqueTogetherValidator(
+queryset = Event.objects.all(),
+fields = [ 'room_namber', 'data']
+)
+]
+
+ModelSerializer
+The ModelSerializer class provide the shourcut that  let you automatically create a seralizer class with the field that corrospoinding to model field 
+The model seralizeer class is same as regular seralizer class expect that 
+it will automatically generate a set of fields for you based on model
+it will automatically generratee validator for seralizer  such as unique_together validators
+it include simple deefult implimentaion of create() and update() method
+class AccountSeeralizer(seralizeers.ModelSeralizer):
+class Meta:
+model = Account
+Fields = ['id', 'email', 'name']
+exclude = ['email']
+-
+read_only_fields = ['email']
+extra_kwargs =  {'password': {'write_only':True}}
+by deafult all the model field on the class fields
+Any relationship such as forgienKey on the model mapped to PrimaryKeyRelatedField 
+reverse relationship are not include by defualt .
+class Recipeserializer(serializers.ModelSerializer):
+    ingredient = serializers.PrimaryKeyRelatedField(
+        many=True,
+        queryset=models.Ingredient.objects.all()
+    )
+    tags = serializers.PrimaryKeyRelatedField(
+        many =True,
+        queryset = models.Tag.objects.all()
+    )
+
+    class Meta:
+        model = models.Recipe
+        fields = (
+                  'id', 'title', 'ingredient', 'tags',
+                  'time_minuts', 'price', 'link'
+                  )
+        read_only_fields = ('id',)
+Serializer Relations
+PrimaryKeyRelatedField 
+StringRelatedFild
+HyperLinkedRelatedField
+SlugReletedField
+
+Specifying field explicity:
+you can add extra field to the ModlSerializer or overide the deafult field by declearing fields on the class 
+class AccountSeralizer(seralizer.ModelSeralizer):
+     name =seralizers.CharFields()
+    age = seralizers.IntgerField()
+    class Meta
+         model = User
+         fields = '__all__'
+
+Note that there is spical case where is read_only field is a part of unique toghter constrin at a model level 
+in these case field is requir by the serailizer class in order to validsate the constrain but should be not editable by user 
+the write way to deal with these secify the  field explicatly to the seralizer provide read_only = True and default=''' 
+on the example this is the read oonly relatiuon to the current authenticated user which is unique toghter with another identifier
+user=seralizers.PrimaryKeyRelatedField(read_only=True, default=seralizers.CurrentUserDefault)

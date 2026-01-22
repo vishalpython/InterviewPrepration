@@ -1,0 +1,70 @@
+Relationship's
+Django is Providing 3 types of relationships in Model
+Many-to-many relationships
+Many-to-one relationships
+One-to-one relationships
+
+Many-to-many relationships 
+To define a many-to-many relationship, use ManyToManyField.
+Problem With Database Tables
+Table One
+
+Table Two
+
+
+
+After Many to Many Relation
+                 
+
+
+
+
+In this example, an Article can be published in multiple Publication objects,  and a Publication has multiple Article objects:
+Example
+from django.db import models
+class Publication(models.Model):
+    title = models.CharField(max_length=30)
+class Article(models.Model):
+    headline = models.CharField(max_length=100)
+    publications = models.ManyToManyField(Publication)
+
+Many-to-one relationships
+To define a many-to-one relationship, use ForeignKey:
+In this type of relationship, a row in table A can have many matching rows in table B, but a row in table B can have only one matching row in table A.
+
+In the above example, the Customer table is the “many” and the City table is the “one”. Each customer can only be assigned one city,. One city can be assigned to many customers.
+
+
+
+Example
+from django.db import models
+class Reporter(models.Model):
+    first_name = models.CharField(max_length=30)
+    last_name = models.CharField(max_length=30)
+    email = models.EmailField()
+class Article(models.Model):
+    headline = models.CharField(max_length=100)
+    pub_date = models.DateField()
+    reporter = models.ForeignKey(Reporter, on_delete=models.CASCADE)
+
+One-to-one relationships
+To define a one-to-one relationship, use OneToOneField.
+A row in table A can have only one matching row in table B, and vice versa.
+
+
+
+
+In this example, a Place optionally can be a Restaurant:
+from django.db import models
+class Place(models.Model):
+    name = models.CharField(max_length=50)
+    address = models.CharField(max_length=80)
+class Restaurant(models.Model):
+	place = models.OneToOneField( Place,     on_delete = models.CASCADE,  primary_key=True )
+	serves_hot_dogs = models.BooleanField(default=False)
+    	serves_pizza = models.BooleanField(default=False)
+class Waiter(models.Model):
+    restaurant = models.ForeignKey(Restaurant, on_delete=models.CASCADE)
+    name = models.CharField(max_length=50)
+
+

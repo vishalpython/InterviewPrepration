@@ -1,0 +1,61 @@
+                   File Handling
+
+Type of file:
+1)Text File(abc.txt)
+2)Binary File(Video,audio,zip..ect)
+Open File: (for read ,append,remove,add ect...)
+f = open(filename, mode)
+mode = r,w,a,r+,w+,a+,x
+r= read opration
+w=write opration(if data it will gone all data)
+a=append(new data will append to file )
+r+=read and write(orignal data will not delete)
+w+=write and read(overide the data)
+a+=append and read
+x=to open a  file in exclusive mode for write operation(should be file not available)
+FileExistError
+This mode only file text file
+
+For binary files:
+f = open(filename, mode)
+mode = rb,wb,ab,r+b,w+b,a+b,xb
+
+f.close(): (after open should be close)
+Getting property of file:
+f.name
+f.mode
+f.closed -->if close True
+f.readable()
+f.writable()
+How to write data to file:
+f.write('string\n') #\n sperate line
+f.writelines(list of line)#['vishal\n,ravina\n,asha\n]
+type abc.txt (windows commond for read file)
+How to read the file:
+f.read()-->read total data
+f.read(n)-->to read n char from file
+f.readline()-->read only 1 line
+f.readlines()-->to read all line in the list '\n\tspace' also treated as char
+
+The with statments:
+---------------------------
+...
+
+tell() and seek():
+-------------------
+tell():
+if you know current postion of cursor from begining of file
+f.tell()
+We can use tell() method to return current position of the cursor(file pointer) from
+beginning of the file. [ can you plese telll current cursor position]
+The position(index) of first character in files is zero just like string index.
+seek():
+--------
+to move the cursor postion to specified postion
+We can use seek() method to move cursor(file pointer) to specified location.
+[Can you please seek the cursor to a particular location]
+f.seek(offset, fromwhere)
+offset represents the number of positions
+The allowed values for second attribute(from where) are
+0---->From beginning of file(default value)
+1---->From current position

@@ -1,0 +1,188 @@
+First Class functions in Python:
+In different programming languages, First Class objects are those objects, which can be handled uniformly. First Class objects can be stored as Data Structures, as some parameters of some other functions, as control structures etc. We can say that a function in Python is First Class Function, if it supports all of the properties of a First Class object.
+What are the properties of First Class Functions?
+•It is an instance of an Object type
+•Functions can be stored as variable
+•Pass First Class Function as argument of some other functions
+•Return Functions from other function
+•Store Functions in lists, sets or some other data structures.
+
+Pass First Class Function as argument of some other functions:
+def cube(x):
+    return x*x*x
+
+
+c = map(cube, [1,2,3,4])
+print(list(c))
+
+def square(x):
+    return x*x
+
+
+2)
+
+def square(x):
+    return x*x
+
+
+def my_map(func, args_list):
+    result = []
+    for i in args_list:
+        result.append(func(i))  # we are  calling squre fun here i.e func() == square()
+    return result
+
+
+squares = my_map(square, [1,2,3,4])
+print(squares)
+
+
+
+
+
+Return Functions from other function:
+def create_logger(message):
+    def log():
+         print('Log Message: ' + message)
+    return log    # Return a function
+
+
+my_logger = create_logger('Hello World')
+my_logger()
+
+
+Nested functions in Python:
+A function which is defined inside another function is known as nested function. Nested functions are able to access variables of the enclosing scope.
+In Python, these non-local variables can be accessed only within their scope and not outside their scope. This can be illustrated by following example:
+# Python program to illustrate 
+# nested functions 
+def outerFunction(text): 
+	text = text 
+
+	def innerFunction(): 
+		print(text) 
+
+	innerFunction() 
+
+if __name__ == '__main__': 
+	outerFunction('Hey!') 
+
+closure in python:
+So, the innerFunction is the nested function which is defined inside outerFunction. By seeing above output, we can understand the calling sequence of the functions.
+In case we want to have all the functionalities of innerFunction from outerFunction, for that we may have to do “return innerFunction” in the above program, this is called closure in python.
+
+A Closure is a function object that remembers values in enclosing scopes even if they are not present in memory.
+def outer_fun():
+    msg = 'Hi'
+
+    def inner_fun():
+        print(msg)
+    return inner_fun # instated of excuting the inner fun it just return the inner fun
+
+
+my_fun = outer_fun()
+my_fun() # so now my_fun variable is acutlly function now and it equal to inner_fun() bcz that what we return
+print(my_fun)
+#<function outer_fun.<locals>.inner_fun at 0x000002A309E59AE8>
+•As observed from above code, closures help to invoke function outside their scope.
+•The function innerFunction has its scope only inside the outerFunction. But with the use of closures we can easily extend its scope to invoke a function outside its scope.
+# wee are done with the excution of outer function but the inner function
+#that we return still has accessed to msg varible thats preanting out
+#so that was a clouser is inner function that remamber and has access to
+#variable in the local scope in which it was created even after the outer function
+#has finished excuting
+
+# Python program to illustrate 
+# closures 
+def outerFunction(text): 
+	text = text 
+
+	def innerFunction(): 
+		print(text) 
+
+	return innerFunction # Note we are returning function WITHOUT parenthesis 
+
+if __name__ == '__main__': 
+	myFunction = outerFunction('Hey!') 
+	myFunction() 
+
+def outer_fun():
+    msg = 'Hi'
+
+    def inner_fun():
+        print(msg)
+    return inner_fun()
+
+
+outer_fun()
+
+
+                   Python Decorators:
+decorator is  just a function thats take another function as a arrguments add some kind of funcinlty and return another function all of these without altering the source code of original finction that you passed in 
+from firstclassfn import div
+
+Q1a)
+def smart_div(fun): #smart_div is a decoretor fun that take 'fun' as a agruments i.e div == fun
+
+    def inner(a,b):
+        if b>a:
+            a,b = b,a # here added some functionality
+        return fun(a,b) # return another fun
+    return inner
+
+
+output = smart_div(div) # div is another function here that take as arguments
+
+output(2,4) # output == inner
+Q1b)
+def smart_div(fun):
+    print('1')
+    def new_fun(a,b):
+        print('2')
+        if b>a:
+            print('3')
+            a,b = b,a
+            return fun(a,b)
+        else:
+            print('3')
+            return fun(a, b)
+    return new_fun
+
+
+@smart_div
+def div(a,b):
+    print('4')
+    return a/b
+
+output = div(5,4)
+print(output)
+
+
+Q2)
+def deco(fun):
+    def new_fun(a,b):
+        if type(a) == type(b):
+            return fun(a,b)
+        else:
+            return fun(str(a), str(b))
+
+    return new_fun
+
+
+@deco
+def concat(a,b):
+    return a+b
+
+
+res =concat (10,10)
+print(res)
+
+
+res =concat ('python',10)
+print(res)
+
+ 
+
+
+
+
+

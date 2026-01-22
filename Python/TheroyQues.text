@@ -1,0 +1,547 @@
+Q1)what is python?
+	--High level,interpreted and object oriented scripting language
+	--readable code and large labary
+	--Work on all operating language
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+	
+Q2)Feature in python?
+	--open source language(it can be easily download and install in any operating system)
+	--support both procedure-orianted and object orianted language
+	--interpreted language (easy to debuge)
+	--Dynamically-typed automatic memory management
+	--interface to all mejor database 
+	--poratable language 	
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q3)how tuple work internally?
+	lets we have [1,2,3] and now you want to insert 5 in location number 1 what happen is first it will stab those value to make a space for 5 
+	and here two copy opration imangin you have milions element in array now you have to do milions swap where this will not happen in tupl
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q4)What is init method?
+	init is object constructor the init function is called every time an object get created
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q5)what is decorator?
+	decorator is a function that take another function as agrgument and change tha functionnly and return the inner function
+	def wrpper(skipp):
+	    def decoare(fun):
+		def inner(*args,**kwargs):
+		    print(skipp,args[0],kwargs)
+		    a,b,*rest = args
+		    if isinstance(a,str) or isinstance(b,str):
+		        a,b = str(a),str(b)
+		    return fun(a,b)
+		return inner    
+	    return decoare    
+	@wrpper(skipp=True)
+	def function(a,b,*args,d=20):
+	    print(d,*args)
+	    return a+b
+	    
+	    
+	f =  function(1,'1',10,20,d=30)   
+
+	print(f)
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q6)what is *args,**kwargs?
+	we can pass a variable number of argument to function using special symbol 
+	-*args to pass variable number of agrumant 
+	-**kwargs defination in python is used to pass keyworded variable number of args
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q)deep copy shallow copy?
+	deep copy:
+	       import copy
+		any changes made to a copy of the object do not reflect in the original object
+		l1=[1,2,3,4]
+		l2=copy.deepcopy(l1)
+	shallow copy: 
+		any changes made to a copy of an object do reflect in the original object	
+		import copy
+		l1=[1,2,3]
+		l2=copy.copy(l1)	
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------		
+Q7)is python is multiproceccing?
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q8)what is slicing?
+	-- Slicing in Python is a feature that enables accessing parts of sequences like strings, tuples, and lists.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q9)what is static method?
+what is class method?
+what is difference between class and function view?
+	Create a function. Functions do specific things, classes are specific things.
+
+	Classes often have methods, which are functions that are associated with a particular class, and do things associated with the thing that 	the class is - but if all you want is to do something, a function is all you need.
+
+	Essentially, a class is a way of grouping functions (as methods) and data (as properties) into a logical unit revolving around a certain 		kind of thing. If you don't need that grouping, there's no need to make a class.
+
+	in OOPs we have:
+		type of variable:
+			1]class level variable
+				-class variable can define inside the class and outside the instant method
+				-class varible can be used by all mehod in that class
+				- we can acess cls variable usings class name and object of class also
+			2]instance variable
+				-instance variable owned by the instance of class
+				-for each object instance variable if diff
+				-instance variable define inside the method
+		type of method:
+			1]static method	
+				-there is no need of first parameter
+				-static method dont no about class state while class method can acess and modify class state 
+			2]class method
+				-class method know about there class and if you want to change the class 
+				-class method dont need the self argument
+				-class mehod can be called using object and name of class
+				-so class method can be used whenever we want to do changes in class
+			3]instance method	
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q9)Role and responsibilities of software developer?
+
+    • Development of Web/Application and coding with analytical programming using Python, Django.
+    • Understanding the project requirements and analyzing the Backlog requirements.
+    • Developing the required Logic based on the Backlog Requirement.
+    • Involved in developing/Enhancing the code based on the client requirements.
+    • Coding and Unit testing.
+    • Involved in creating modules and models using Python required for the project.
+    • Involved in accessing data from database as demanded for a task.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------    
+Q10)write a class decorator in python?
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q11)what is name space ?
+	A name space is a collections of currently defined symbolic name along with information about the object that each name refer
+	in python there are foure type of namespace:
+	1]Built-In
+		The built in namespace contains the name of all python built in object this are available all time as python running
+		print(dir(__builtines__))
+		
+	2]Global
+		The global namespace contains any name define at the level of the main programs 
+		python create global namespace when the main program body start and it remains exestince until the terminats 
+	3]Enclosing
+	4]Local
+		The interpreter create namespace whenever function executs that namespace local to function and remains in exicstanc remains 			function teminits
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------		
+		
+Q11)What is LEGB rule?
+	The interoreter search for the name from inside out looking in :
+	Local
+	Enclosing
+	Global
+	Builtine		
+	
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q12)what is iterable iterator and generator?
+	1]Iterator
+		A iterator is an object that can iterated upone meaning that you can transfer though all values
+		__iter__()
+		__next__()
+	2]Itrrable
+		Lists, tuples, dictionaries, and sets are all iterable objects. They are iterable containers which you can get an iterator from.
+		iter()
+	3]Generator-Function
+		generator function is define like a normal function but whenever it genrates the value it dose so with yield keywords
+		Generator function return the generator object genretor object are used either a calling by the next method 
+		
+	
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------		
+Q13)What is multitasking in python?
+	Multitasking refer to ability of an operating system to perform a different task at same time 
+	Two types of multitasking?
+	1]Process Based
+		Multi threads running on the same OS simultaneously
+	2]Thread Based			
+		Single process consisting of separate task 
+	Q)What is thread
+	 A thraed is independent flow of execution a single process can consting of multiple thread each thread in
+	 program can perform perticular task 
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	 
+Q14)How to achive multithrading in python ?
+	Module -->import threading
+	When to used multithreading 
+	Multiple task need to achive and task do not have interdepandacy
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q15)How to create thread in python?
+	1]without creating class
+	2]By extending the class
+	3]with out extending the thread class
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+what is etl?
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+what is file handling?
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Python is compiled or interpreted?
+	Write source code
+	complile code using python compailer 
+	compiler convert into byte code
+	computer dosenot know byte code
+	so PVM covert byte code into machine code using interpreter
+	so python is both compile and iterprate language
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------		
+Q))what is leanr and binaery search?
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q)what is monky patching?
+	Monkey patching is a programing technique where you dynamically modified or extend the behevior of exesting call
+	class A:
+	    def add(self,a,b):
+		return a+b
+		
+        
+	def multiple(self,a,b):
+	    return a*b
+	A.multiple = multiple    
+	obj = A()
+	obj.add(1,3)
+print(obj.multiple(10,11))
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q)can we call attribute using super?
+	No
+	class A:
+	    age = 20 #class level veriable
+	    def __init__(self,name):
+		self.name=name #instance level veriable
+	    def display(self):
+		print(self.age,self.name)
+	    @classmethod
+	    def class_method(cls):
+		print(cls.age)
+	class B(A):
+	    def __init__(self,roll,name):
+		super().__init__(name)
+		self.roll=roll
+		super().name #getting error
+		
+        
+        
+	obj = B(101,'vishal')
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q)request libary?
+	GET:
+		import requests
+		url  = ''
+		response = requests.get(url)
+	POST:
+		import request
+		url=''
+		response = requests.post(url,json=data)
+	        response.json()
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	        		
+Q)what is diff between iterator and genrator	
+		Iterators and generators are both used in Python to work with sequences of data, but they serve different purposes and have distinct characteristics.
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------		
+
+Q)how to call class variable and instance variable?/ Q)what class variable and instance varible?
+	class A:
+	    age = 20 #class level veriable
+	    def __init__(self,name):
+		self.name=name #instance level veriable
+	    def display(self):
+		print(self.age,self.name)
+	    @classmethod
+	    def class_method(cls):
+		print(cls.age)
+        
+	obj = A('vishal')
+	obj.display()
+	obj.class_method()
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q)What is GIL?
+	Global Interpeted Lock:
+		a] a gil is a mechanicsm to apply global lock on interptaer 
+		b] it is used in computer language interpreter to synchronize and mangage execution of thread so that only one thrad can execute at a time
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------		
+Q)is python support multiple inheritance?
+	yes python support multiple inheritance
+	class A:
+		def m1(self):
+			pass
+	class B:
+		def m2(self):
+			pass
+	class C(A,B):
+		pass				
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------		
+Q)what is real time use of genrator?
+Q)what is diff b/w list/tuple/set	
+	list:
+		1]List are just like dyanmic size in python
+		2]list are mutable
+		3]list can be store any type of element
+	tuple:
+		1]tuple are imputable
+	set:
+		1]set are unordered collections of element 
+		2]set are mutable	
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------		
+Q)what is memory management in python?
+	In python memory managed is totally automatic
+	1]Python Memory Manager : allocations of memory
+		two type of memory:
+			a]stack memory:(allocated by compailer .pyc)
+				i]global references
+				ii]functions calls and names
+			b]heap memory(allocated by interpreter or run time) 
+				i]all values/objects
+	2]Python Garbage Collector : de-allocatons
+		1]Python remove objects having no references.
+		2]it using two alogorithim:
+			a]Reference Counting
+				i)reference counting:number of names pointing to objects.
+				 x=10 y=10 z=10
+				ii)python keeps track using fields  'ref-count'
+				 	ref-count=3
+				iii)new refrence created:increment
+				iv)reference removed : decrement
+				v)reference count 0 : call the garbage collecter scripts
+				disadvantage: cascading effect 	
+			b]tracing
+				it come in picture when memory get full 
+				mark and swip principle:
+					mark: mark rechable objects
+					sweep: remove marked objects
+
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------					
+		
+	
+Q)what is dead lock?
+	it is the situation when two process shearing same resources are prevating each other from accessing the resources this condition is know as dead lock
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q)what is unit testing?
+	testing individule unit or compontents of code to insure proper functionning
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q)static type and dynamic type?
+  python is dyanmic type:
+  	dynamic type perform the type checking at runtime this means that the scripts written in dyanamic type can compile at runtime even that scripts contained error
+  in static type it will not allow to compail unless and untile error resolved
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- 
+  Q)type of oops in python?
+  	1]Abstraction
+  		a] A abstract class have decreations but dose not have implimentions
+  		from abc import ABC,abstractmethod
+
+			class Animal(ABC):
+			    
+			    @abstractmethod
+			    def move(self):
+				pass
+			class Human(Animal):
+			    def move(self):
+				print("I can walk and run")
+				
+				
+			h =  Human()
+			h.move()
+		b]Concrete method in Abstract Base Class:
+			method that are definig in abstarct base class with a default implementions this method can be overidden in subclasses 
+			but if subclasses dose not provide its own implementions for the method the default implemetions from the abstarct class is used
+			from abc import ABC,abstractmethod
+
+			class Shape(ABC):
+			    
+			    @abstractmethod
+			    def area(self):
+				pass
+			    
+			    def perimeter(self):
+				print('noy implemented')
+				
+			class Circle(Shape):
+			    def __init__(self,redius):
+				self.redius = redius
+			    
+			    def area(self):
+				return 3.14*self.redius**2
+				
+			c = Circle(5)
+
+			print("Circle Area:", c.area())  # Uses the Circle class implementation
+			print("Circle Perimeter:", c.perimeter())
+				
+        
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------			
+  	2]Encapsulation
+  		This will puts restriction acessing veriable and method dirctly and can prevent acessing veriable and method accidental modifications of data
+  		class A:
+		    def __init__(self,name,age):
+			self._name=name #privet
+			self.__age=age  #protected
+		    def __display(self): #protected method
+			print(self._name,self.__age)
+        
+		a = A('vishal',28)   
+		print(a._name)
+		a._name='asha'
+		print(a._name)
+		print(a._A__age)
+		a._A__age = 35
+		print(a._A__age)
+		a._A__display()
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------		
+  	3]Inheritance
+  		a] Single inheritance
+  			when child class inhertance from single parents class it is called single inheritance
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- 			
+  		b]multiple inheritance
+  			when child class inhertance from multiple parent class
+  			class A:
+			    def __init__(self):
+				self.name='vishal'
+			    def display(self):
+				print("A")
+			class B:
+			    def __init__(self):
+				self.age=28
+				
+			class C(A,B):
+			    def __init__(self):
+				A.__init__(self)
+				B.__init__(self)
+			    
+			    def display(self):
+				print(self.name,self.age)
+				
+			c = C()
+			c.display()	
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+		d]Parivet member of parent class
+
+		class C(object):
+			def __init__(self):
+				self.c = 21
+
+				# d is private instance variable
+				self.__d = 42
+
+
+		class D(C):
+			def __init__(self):
+				self.e = 84
+				C.__init__(self)
+
+		object1 = D()
+
+		# produces an error as d is private instance variable
+		print(object1.c)
+		print(object1.__d) #Error throw
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------		
+			
+  	4]Polymorphims	
+  		1]overloading:
+  			a]oprator overloading
+  				is possible in python
+  				class Book:
+				    def __init__(self,pages):
+					self.pages=pages
+				    def __add__(self,other):
+					return self.pages + other.pages
+				book1 = Book(100)
+				book2 = Book(200)
+				print(book1+book2)
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------				
+  			b]method overloading
+  				if 2 method having same name but diffrent type of arguments then those method are said to be overloaded method
+  				in python not possible but we can achive by:
+  				class A:
+				    def sum(self,a=None,b=None):
+					pass
+				a = A()  
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------				
+  			c]coustuster overloding
+  				not possible in python 
+ ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- 				
+  		2]overriding
+  			What ever members available in the parent class are bydefault available to the child class through
+			inheritance. If the child class not satisfied with parent class implementation then child class is
+			allowed to redefine that method in the child class based on its requirement. This concept is called overriding.
+Overriding concept applicable for both methods and constructors.
+  			a]method overiding
+  				
+  			b]constucter overiding	
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q)what is async call?
+	you may want to perform a task that require lot of waiting you may notice anyoing lag of executions you can solve this AsyncIO
+	this moudule include await and async 
+	1]Synchronous:
+		in this task are performing one at time in orders they are called each task must finish before next can begain
+		subroutine:
+			subroutine can not be paused and resumed they run untile done
+		parallelism:
+			with parallelism different thread can execute at the same time 	
+	2]ASynchronous:
+		different task can start process and finish in overlaping peroid of time 	
+		Coroutine:
+			this special kind of function that can have execution paused and resumed this is possible becuse they maintain their state between pauses
+		concurrency:
+			using counccerncy start and stop time multiple coroutine can overlap
+		import asyncio
+
+		async def foo():
+		    print('foo start')
+		    await asyncio.sleep(2)
+		    print('foo end')
+		async def bar():
+		    print('bar start')
+		    await asyncio.sleep(3)
+		    print('bar end')
+		    
+		async def main():
+		    await asyncio.gather(foo(),bar())
+		    
+		asyncio.run(main())   	 
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------			
+Q)what is multiprocessing and multithreading?
+	Multithreading and Multiprocessing are two aproches in python for achiving parallesim allowing you to excuting multiple tas simultaneously
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q)what is jwt?  
+Q)What is virtual env?
+	python -m venv venv
+	source venv/bin/activate
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q)how to set env veriable in python?
+	import os
+	
+	os.environ['my_veriable'] = 'my value'
+	
+	print(os.environ.get('my_veriable'))
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q)can we create deep copy or shallow copy of tuple?
+	import copy
+	
+	t = (1,2,3)
+	t1 = copy.copy(t)
+	t2 = copy.deepcopy(t1)
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q)what is caching and how its work
+Q)how to handale the applications when its growing?
+	1]Optimize database query
+	2]caching
+	3]load balncing
+	4]scaling horizantol or vertical
+	5]anyschrounous process
+	6]database sharding
+	8]auto sacling
+	9]code optimize
+	10]ci/cd
+	11]microservise
+Q)how to deployed the applications on server?
+Q)what is docker and ci cd?
+Q)why we create dict of key always mutable?
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q)user based exceptions:
+	class CustomExpection(ValueError):
+	    def __init__(self,value):
+		self.value = value
+		super().__init__(f'negative value is not allowed {self.value}')
+
+	def function(value):
+	    if value < 0:
+		raise CustomExpection(value)
+		
+	    
+	try:
+	    function(-5)
+	except CustomExpection as e:
+	    print(e)						 	
+-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	
+			
+		
+

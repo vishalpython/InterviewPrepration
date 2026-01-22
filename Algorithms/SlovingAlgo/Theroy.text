@@ -1,0 +1,705 @@
+Algorithms
+BIG O NOTATION
+RECURSION
+SEARCHING ALGORITHMS
+BUBBLE SORT
+SELECTION SORT
+INSERTION SORT
+MERGE SORT
+QUICK SORT
+RADIX SORT
+SINGLY LINKED LISTS
+DOUBLY LINKED LIST
+STACK & QUEUES
+BINARY SEARCH TREE
+TREE TRAVARSAL
+BINARY HEAPS
+HASH TABLE
+GRAPHS
+BIG O NOTATION
+In computer science, big O notation is used to classify algorithms according to how their run time or space requirements grow as the input size grows.
+We say that an algorithm is O(f(n)) if the number of simple operations the computer has to do is eventually less than a constant times f(n), as n increases
+f(n) could be linear (f(n) = n)
+f(n) could be quadratic (f(n) = n  )
+f(n) could be constant (f(n) = 1)
+f(n) could be something entirely different!
+
+Big O Shorthands
+Analyzing complexity with big O can get complicated
+There are several rules of thumb that can help
+These rules won't ALWAYS work, but are a helpful starting point
+
+Big O Shorthands
+Arithmetic operations are constant
+Variable assignment is constant
+Accessing elements in an array (by index) or object (by key) is constant
+In a loop, the the complexity is the length of the loop times the complexity of whatever happens inside of the loop
+
+Space Complexity
+So far, we've been focusing on time complexity: how can we analyze the runtime of an algorithm as the size of the inputs increases?
+We can also use big O notation to analyze space complexity: how much additional memory do we need to allocate in order to run the code in our algorithm?
+Space Complexity in JS
+Rules of Thumb
+Most primitives (booleans, numbers, undefined, null) are constant space
+Strings require O(n) space (where n is the string length)
+Reference types are generally O( n), where n is the length (for arrays) or the number of keys (for objects)
+
+Recap
+To analyze the performance of an algorithm, we use Big O Notation
+Big O Notation can give us a high level understanding of the time or space complexity of an algorithm
+Big O Notation doesn't care about precision, only about general trends (linear? quadratic? constant?)
+The time or space complexity (as measured by Big O) depends only on the algorithm, not the hardware used to run the algorithm
+Big O Notation is everywhere, so get lots of practice!
+
+OBJECTIVES
+Understand how objects and arrays work, through the lens of Big O
+Explain why adding elements to the beginning of an array is costly
+Compare and contrast the runtime for arrays and objects, as well as built-in methods
+
+Big O of Objects
+Insertion -   O(1)
+Removal -   O(1)
+Searching -   O(N)
+Access -   O(1)
+
+Big O of Object Methods
+Object.keys -   O(N)
+Object.values -   O(N)
+Object.entries -   O(N)
+hasOwnProperty -   O(1)
+
+Big O of Arrays
+Insertion -   It depends.... inserting at begning id O(n) and at end O(1)
+Removal -   It depends....removing at begning id O(n) and at end O(1) bcz index shift puch and pop is very fast
+Searching -   O(N)
+Access -   O(1)
+
+Big O of Array Operations
+push -   O(1)
+pop -   O(1)
+shift -   O(N)
+unshift -   O(N)
+concat -   O(N)
+slice -   O(N)
+splice -   O(N)
+sort -   O(N * log N)
+forEach/map/filter/reduce/etc. -   O(N)
+
+Problem Solving Approach
+WHAT IS AN ALGORITHM?
+A process or set of steps to accomplish a certain task.
+PROBLEM SOLVING
+Understand the Problem
+Explore Concrete Examples
+Break It Down
+Solve/Simplify
+Look Back and Refactor
+
+UNDERSTAND THE PROBLEM
+Can I restate the problem in my own words?
+What are the inputs that go into the problem?
+What are the outputs that should come from the solution to the problem?
+Can the outputs be determined from the inputs? In other words, do I have enough information to solve the problem? (You may not be able to answer this question until you set about solving the problem. That's okay; it's still worth considering the question at this early stage.)
+How should I label the important pieces of data that are a part of the problem?
+
+EXPLORE EXAMPLES
+Start with Simple Examples
+Progress to More Complex Examples
+Explore Examples with Empty Inputs
+Explore Examples with Invalid Inputs
+
+BREAK IT DOWN
+Explicitly write out the steps you need to take.
+This forces you to think about the code you'll write before you write it, and helps you catch any lingering conceptual issues or misunderstandings before you dive in and have to worry about details (e.g. language syntax) as well.
+SIMPLIFY
+Find the core difficulty in what you're trying to do
+Temporarily ignore that difficulty
+Write a simplified solution
+Then incorporate that difficulty back in
+
+REFACTORING QUESTIONS
+Can you check the result?
+Can you derive the result differently?
+Can you understand it at a glance?
+Can you use the result or method for some other problem?
+Can you improve the performance of your solution?
+Can you think of other ways to refactor?
+How have other people solved this problem?
+
+Note: Two seprate loop is better than one nested loop
+
+Problem Solving Patterns
+FREQUENCY COUNTERS PATTERNS
+This patterns uses object or set to collect values /frquency of values
+this can often avoide need of nested loop or O(N) operations with arrays/string
+
+example;
+Write a function called same, which accepts two arrays. The function should return true if every value in the array has it's corresponding value squared in the second array. The frequency of values must be the same
+same([1,2,3], [4,1,9]) // true
+same([1,2,3], [1,9]) // false
+same([1,2,1], [4,4,1]) // false (must be same frequency)
+MULTIPLE POINTERS
+Creating pointers or values that correspond to an index or position and move towards the beginning, end or middle based on a certain condition
+Very efficient for solving problems with minimal space complexity as well
+
+SLIDING WINDOW
+This pattern involves creating a window which can either be an array or number from one position to another
+Depending on a certain condition, the window either increases or closes (and a new window is created)
+Very useful for keeping track of a subset of data in an array/string etc.
+
+Divide and Conquer
+This pattern involves dividing a data set into smaller chunks and then repeating a process with a subset of data.
+This pattern can tremendously decrease time complexity
+
+
+RECURSION
+What is recursion?
+A process (a function in our case) that calls itself
+def count(num):
+    if num<=0:
+        return
+    print(num)
+    num-=1
+    count(num)
+print(count(5)) 
+Two essential parts of a recursive function!
+Base Case
+Different Input
+
+HELPER METHOD RECURSION
+function outer(input){
+    var outerScopedVariable = []
+    function helper(helperInput){
+        // modify the outerScopedVariable
+        helper(helperInput--)
+    }
+    helper(input)
+    return outerScopedVariable;
+}
+
+PURE METHOD RECURSION
+
+def odd_value(arr):
+  result = []
+  if len(arr) == 0:
+      return result
+  if arr[0] % 2 != 0:
+      result.append(arr[0])
+  result = result + odd_value(arr[1:])
+  return result
+print(odd_value([1,3,3,4,5,6,7,8,9]))
+
+
+Searching Algorithms
+How do we search?
+Given an array, the simplest way to search for an value is to look at every element in the array and check if it's the value we want.
+Linear Search
+a linear search or sequential search is a method for finding an element within a list. It sequentially checks each element of the list until a match is found or the whole list has been searched.
+Binary Search
+Binary search is a much faster form of search
+Rather than eliminating one element at a time, you can eliminate half of the remaining elements at a time
+Binary search only works on sorted arrays!
+
+Divide and Conquer
+A divide and conquer algorithm is a strategy of solving a large problem by breaking the problem it into smaller sub-problems, solving the sub-problems
+Binary Search Pseudocode
+This function accepts a sorted array and a value
+Create a left pointer at the start of the array, and a right pointer at the end of the array
+While the left pointer comes before the right pointer:
+Create a pointer in the middle
+If you find the value you want, return the index
+If the value is too small, move the left pointer up
+If the value is too large, move the right pointer down
+If you never find the value, return -1
+
+def binay(l1,num):
+    start = 0
+    end = len(l1)-1
+    middle = (start + end)//2
+    print(start,middle,end )
+    while l1[middle] != num and start<=end:
+        if num < l1[middle]:
+            end = middle - 1
+        else:
+            start = middle+1
+        middle = (start + end)//2
+    print(start,middle,end)
+    if l1[middle] == num:
+        return middle
+    return -1           
+print(binay([1,2,3,4,5,6,7],5))
+
+Sorting Algorithms
+https:www.toptal.com/developers/sorting-algorithms
+What is sorting?
+Sorting is the process of rearranging the items in a collection (e.g. an array) so that the items are in some kind of order.
+
+Why do we need to learn this?
+Sorting is an incredibly common task, so it's good to know how it works
+There are many different ways to sort things, and different techniques have their own advantages and disadvantages
+Sorting sometimes has quirks, so it's good to understand how to navigate them
+BubbleSort
+A sorting algorithm where the largest values bubble up to the top!
+
+Before we sort, we must swap!
+function swap(arr, idx1, idx2) {
+  var temp = arr[idx1];
+  arr[idx1] = arr[idx2];
+  arr[idx2] = temp;
+}
+Many sorting algorithms involve some type of swapping functionality (e.g. swapping to numbers to put them in order)
+
+BubbleSort Pseudocode
+Let's visualize this!
+Start looping from with a variable called i the end of the array towards the beginning
+Start an inner loop with a variable called j from the beginning until i - 1
+If arr[j] is greater than arr[j+1], swap those two values!
+Return the sorted array
+
+def swap(l1):
+    for i in range(len(l1),-1,-1):
+        print(i)
+        no_swap = True
+        for j in range(0,i-1):
+           if l1[j] > l1[j+1]:
+                temp = l1[j]
+                l1[j] = l1[j+1]
+                l1[j+1] = temp
+                no_swap = False
+        if no_swap:
+            break
+        print('one pass complete')    
+    return l1            
+print(swap([1,2,3,8,4,5,6]))
+
+
+
+
+Selection Sort
+Similar to bubble sort, but instead of first placing large values into sorted position, it places small values into sorted position 
+selecting a smallest element and putting it at beaning 
+
+Selection Sort Pseudocode
+Let's visualize this!
+Store the first element as the smallest value you've seen so far.
+Compare this item to the next item in the array until you find a smaller number.
+If a smaller number is found, designate that smaller number to be the new "minimum" and continue until the end of the array.
+If the "minimum" is not the value (index) you initially began with, swap the two values.
+Repeat this with the next element until the array is sorted.
+
+def swap(l1):
+   
+   for i in range(0,len(l1)-1):
+       print(i)
+       minimum = i
+       for j in range(i+1,len(l1)):
+        print(j)   
+        if l1[j] < l1[minimum]:
+           minimum = j
+       if i != minimum:    
+           temp = l1[i]
+           l1[i] = l1[minimum]
+           l1[minimum] = temp
+
+   return l1        
+print(swap([4,2,3,8,4,5,6]))            
+
+            Insertion Sort
+Builds up the sort by gradually creating a larger left half which is always sorted
+we are taking an element one at time and inserting in at correct spot
+
+Insertion Sort Pseudocode
+Let's visualize this!
+Start by picking the second element in the array
+Now compare the second element with the one before it and swap if necessary.
+Continue to the next element and if it is in the incorrect order, iterate through the sorted portion (i.e. the left side) to place the element in the correct place.
+Repeat until the array is sorted
+
+# Python program for implementation of Insertion Sort 
+
+# Function to do insertion sort 
+def insertionSort(arr): 
+
+	# Traverse through 1 to len(arr) 
+	for i in range(1, len(arr)): 
+
+		key = arr[i] #11 
+
+		# Move elements of arr[0..i-1], that are 
+		# greater than key, to one position ahead 
+		# of their current position 
+		j = i-1 #0
+		while j >=0 and key < arr[j] : 
+				arr[j+1] = arr[j] 
+				j -= 1
+		arr[j+1] = key 
+        #return arr
+
+# Driver code to test above 
+arr = [12, 11, 13, 5, 6] 
+insertionSort(arr) 
+print ("Sorted array is:") 
+for i in range(len(arr)): 
+	print ("%d" %arr[i]) 
+
+Big O of Sorting Algorithms
+Algorithm	Time Complexity (Best)	Time Complexity (Average)	Time Complexity (Worst)	Space Complexity
+Bubble Sort	O(n)	O(n 2 )	O(n2  )	O(1)
+Insertion Sort	O(n)	O(n  2)	O(n 2 )	O(1)
+Selection Sort	O(n2  )	O(n 2 )	O(n 2 )	O(1)
+
+Merge Sort
+It's a combination of two things - splliting,merging and sorting!
+Exploits the fact that arrays of 0 or 1 element are always sorted
+Works by decomposing an array into smaller arrays of 0 or 1 elements, then building up a newly sorted arra
+
+Merging Arrays
+In order to implement merge sort, it's useful to first implement a function responsible for merging two sorted arrays
+Given two arrays which are sorted, this helper function should create a new array which is also sorted, and consists of all of the elements in the two input arrays
+This function should run in O(n + m) time and O(n + m) space and should not modify the parameters passed to it.
+
+Merging Arrays Pseudocode
+Create an empty array, take a look at the smallest values in each input array
+While there are still values we haven't looked at...
+If the value in the first array is smaller than the value in the second array, push the value in the first array into our results and move on to the next value in the first array
+If the value in the first array is larger than the value in the second array, push the value in the second array into our results and move on to the next value in the second array
+Once we exhaust one array, push in all remaining values from the other array
+
+def mearge(arr1,arr2):
+    result = []
+    i = 0
+    j = 0
+    while i < len(arr1) and j < len(arr2):
+        if arr1[i] < arr2[j]:
+            result.append(arr1[i])
+            i+=1
+        else:
+            result.append(arr2[j])
+            j+=1
+
+    while i < len(arr1):
+        result.append(arr1[i])
+        i+=1
+    while j < len(arr2):
+        result.append(arr2[j])
+        j+=1
+    return result
+print(mearge([1,10,50],[2,14,99,100]))
+
+mergeSort Pseudocode
+Break up the array into halves until you have arrays that are empty or have one element
+Once you have smaller sorted arrays, merge those arrays with other sorted arrays until you are back at the full length of the array
+Once the array has been merged back together, return the merged (and sorted!) array
+
+def mearge(arr1,arr2):
+    result = []
+    i = 0
+    j = 0
+    while i < len(arr1) and j < len(arr2):
+        if arr1[i] < arr2[j]:
+            result.append(arr1[i])
+            i+=1
+        else:
+            result.append(arr2[j])
+            j+=1
+
+    while i < len(arr1):
+        result.append(arr1[i])
+        i+=1
+    while j < len(arr2):
+        result.append(arr2[j])
+        j+=1
+    return result
+
+def mearge_sort(arr):
+    if len(arr) <= 1:
+        print(arr)
+        return arr
+    mid = len(arr) // 2
+    left = mearge_sort(arr[0:mid])
+    right =mearge_sort(arr[mid:])
+    return mearge(left,right])
+print(mearge_sort([2,1,78,73]))
+    
+
+Quick Sort
+Like merge sort, exploits the fact that arrays of 0 or 1 element are always sorted
+Works by selecting one element (called the "pivot") and finding the index where the pivot should end up in the sorted array
+Once the pivot is positioned appropriately, quick sort can be applied on either side of the pivot
+Pivot Helper
+In order to implement merge sort, it's useful to first implement a function responsible arranging elements in an array on either side of a pivot
+Given an array, this helper function should designate an element as the pivot
+It should then rearrange elements in the array so that all values less than the pivot are moved to the left of the pivot, and all values greater than the pivot are moved to the right of the pivot
+The order of elements on either side of the pivot doesn't matter!
+The helper should do this in place, that is, it should not create a new array
+When complete, the helper should return the index of the pivot
+
+Picking a pivot
+The runtime of quick sort depends in part on how one selects the pivot
+Ideally, the pivot should be chosen so that it's roughly the median value in the data set you're sorting
+For simplicity, we'll always choose the pivot to be the first element (we'll talk about consequences of this later
+
+RADIX SORT
+Radix sort is a special sorting algorithm that works on lists of numbers
+It exploits the fact that information about the size of a number is encoded in the number of digits.  
+More digits means a bigger number!
+
+RADIX SORT HELPERS
+In order to implement radix sort, it's helpful to build a few helper functions first:
+getDigit(num, place) - returns the digit in num at the given place value
+def get(s,num):
+    
+    string = str(s)[-1::-1]
+    if len(string) < num:
+        return None
+    i = string[num]
+    return int(i)
+RADIX SORT HELPERS
+In order to implement radix sort, it's helpful to build a few helper functions first:
+digitCount(num) - returns the number of digits in num
+def count(num):
+    string = str(num)
+    if string[0] == '-':
+        return len(string)-1
+    return len(string)
+
+RADIX SORT HELPERS
+In order to implement radix sort, it's helpful to build a few helper functions first:
+mostDigits(nums) - Given an array of numbers, returns the number of digits in the largest numbers in the list
+def max_digit(num):
+    maxDigit = 0
+    for i in range(0,len(num)):
+        maxDigit = max(maxDigit, count(num[i]))
+    return maxDigit   
+
+print(get(1234,12))
+print(count(-123))
+print(max_digit([1,2,11,545]))
+
+RADIX SORT PSEUDOCODE
+Define a function that accepts list of numbers
+Figure out how many digits the largest number has
+Loop from k = 0 up to this largest number of digits
+For each iteration of the loop:
+Create buckets for each digit (0 to 9)
+place each number in the corresponding bucket based on its kth digit
+Replace our existing array with values in our buckets, starting with 0 and going up to 9
+return list at the end
+
+def get(s,num):
+   return (s //pow(10,num)) % 10
+
+def count(num):
+    string = str(num)
+    if string[0] == '-':
+        return len(string)-1
+    return len(string)
+
+def max_digit(num):
+    maxDigit = 0
+    for i in range(0,len(num)):
+        maxDigit = max(maxDigit, count(num[i]))
+    return maxDigit    
+
+
+def radixSort(nums):
+    max_digit_count = max_digit(nums)
+    print(max_digit_count) #3
+    for i in range(0,max_digit_count):# 0 1 2 
+        digit_bucket = [[],[],[],[],[],[],[],[],[],[]]
+        for j in range(0,len(nums)):
+            digit = get(nums[j],i) #2   0 1 2
+            digit_bucket[digit].append(nums[j])
+    #print(digit_bucket)
+    for x  in digit_bucket:
+        for j in x:
+            print(x)
+print(radixSort([22,10,11,45,44,58,53]))            
+
+Singly Linked Lists
+
+What is a linked list?
+A data structure that contains a head, tail and length property.
+Linked Lists consist of nodes, and each node has a value and a pointer to another node or null
+Comparisons with Arrays
+Lists 
+Do not have indexes!
+Connected via nodes with a next pointer
+Random access is not allowed
+Arrays
+Indexed in order!
+Insertion and deletion can be expensive
+Can quickly be accessed at a specific index
+
+Pushing pseudocode
+Let's visualize this!
+This function should accept a value
+Create a new node using the value passed to the function
+If there is no head property on the list, set the head and tail to be the newly created node
+Otherwise set the next property on the tail to be the new node and set the tail property on the list to be the newly created node
+Increment the length by one
+Return the linked list
+
+Popping pseudocode
+Let's visualize this!
+If there are no nodes in the list, return undefined
+Loop through the list until you reach the tail
+Set the next property of the 2nd to last node to be null
+Set the tail to be the 2nd to last node
+Decrement the length of the list by 1
+Return the value of the node removed
+
+Shifting pseudocode
+Let's visualize this!
+If there are no nodes, return undefined
+Store the current head property in a variable
+Set the head property to be the current head's next property
+Decrement the length by 1
+Return the value of the node removed
+
+Unshifting pseudocode
+Let's visualize this!
+This function should accept a value
+Create a new node using the value passed to the function
+If there is no head property on the list, set the head and tail to be the newly created node
+Otherwise set the newly created node's next property to be the current head property on the list
+Set the head property on the list to be that newly created node
+Increment the length of the list by 1
+Return the linked list
+
+Get pseudocode
+Let's visualize this!
+This function should accept an index
+If the index is less than zero or greater than or equal to the length of the list, return null
+Loop through the list until you reach the index and return the node at that specific index
+
+Insert pseudocode
+Let's visualize this!
+If the index is less than zero or greater than the length, return false
+If the index is the same as the length, push a new node to the end of the list
+If the index is 0, unshift a new node to the start of the list
+Otherwise, using the get method, access the node at the index - 1
+Set the next property on that node to be the new node
+Set the next property on the new node to be the previous next
+Increment the length
+Return true
+
+Remove pseudocode
+Let's visualize this!
+If the index is less than zero or greater than the length, return undefined
+If the index is the same as the length-1, pop
+If the index is 0, shift
+Otherwise, using the get method, access the node at the index - 1
+Set the next property on that node to be the next of the next node
+Decrement the length
+Return the value of the node removed
+
+Big O of Singly Linked Lists
+Insertion -   O(1)
+Removal -   It depends.... O(1) or O(N)
+Searching -   O(N)
+Access -   O(N)
+
+RECAP
+Singly Linked Lists are an excellent alternative to arrays when insertion and deletion at the beginning are frequently required
+Arrays contain a built in index whereas Linked Lists do not
+The idea of a list data structure that consists of nodes is the foundation for other data structures like Stacks and Queues
+
+class Node:
+    def __init__(self,data=None,next=None):
+        self.data= data
+        self.next= next
+
+
+class LinkedList:
+    def __init__(self):
+        self.head = None
+
+    def insert_at_begining(self, data):
+         node = Node(data, self.head)
+         self.head = node
+
+    def print(self):
+         if self.head is None:
+             print('Linked list is empty')
+             return
+         itr = self.head
+         lstr = ''
+         while itr:
+             lstr += str(itr.data) + '-->'
+             itr = itr.next
+
+         print(lstr)
+
+    def insert_at_end(self,data):
+       if self.head is None:
+             self.head = Node(data,None)
+             return
+       itr = self.head
+       while itr.next:
+          itr = itr.next
+
+       itr.next = Node(data,None)
+
+    def insert_values(self, data_list):
+         #self.head = None
+         for data in data_list:
+             self.insert_at_end(data)
+    def get_length(self):
+        count = 0
+        itr = self.head
+        while itr:
+            count+=1
+            itr = itr.next
+
+        return count
+
+    def remove_at(self, index):
+         if index < 0 or index>=self.get_length():
+             raise Exception('invalid index')
+         if index == 0:
+             self.head = self.head.next
+             return
+
+         count = 0
+         itr = self.head
+         while itr:
+          if count == index-1:
+             itr.next = itr.next.next
+             break
+
+          itr = itr.next
+          count+=1
+    def insert_at(self,index,data):
+        if index<0 or index> self.get_length():
+            raise Exception('invalid index')
+
+        if index == 0:
+            self.insert_at_begining(data)
+            return
+
+        count = 0
+        itr = self.head
+        while itr:
+            if count == index-1:
+                node = Node(data, itr.next)
+                itr.next = node
+                break
+
+            itr = itr.next
+            count+=1
+                
+            
+
+
+
+if __name__ == '__main__':
+    l1 = LinkedList()
+    l1.insert_at_begining(5)
+    l1.insert_at_begining(10)
+    l1.insert_at_end(22)
+    l1.insert_values([1,2,3,4])
+    l1.remove_at(5)
+    l1.insert_at(2,'vish')
+    l1.print()
+             

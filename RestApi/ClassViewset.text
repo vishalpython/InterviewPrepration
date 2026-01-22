@@ -1,0 +1,84 @@
+Class Based Views
+APIView
+GenericAPIView
+Mixins
+Viewsets
+APIView
+from rest_framework.views import APIView(APIView)
+get(),post(),put(),patch(),delete()
+using a APIView class is pretty much is same that as using a rregular View class Additionally number of attribute is set on the class that cantrol various acceepct of api policy
+class User(APIView): 
+          ViewSets
+from rest_framework import viewsets
+list(),create(),retrive(),update(),partial_update(),destroy()
+A viewsets is a simply type of class based view that dose not prrovide any method handler such as get() or post() and instade provide action such as list() orr create()
+typically rather than explicity rregistring view in the vieewsets in the url conf you will register the viewsets with the router class that automatically determine urlconf forr  you
+class User(viewsets.ViewSet): 
+Rather than writing your own viewsets you will often want to use existing base classes that provide deafult  sets of behavior 
+example:
+class UserViewSet(viewseets.ModelViewSet):
+"""A viewseet for viewing and editing user instance"""
+seerializeer_class = UserSeralizer
+queryset = User.objects.all()
+Two main adavantage of using Viewseet class over view class
+1)Repated logic can be combined into single class in above example we only need to specify the queryset onec and it will be  used across multipl view
+2)By using outer we no need to write up the url conf ourselves
+Following Attributes are available on the viewsets:
+basename -- the base to use for the URLs names that are ceeated
+action -- the name of the current action (e.g list(),create())
+details --boolian indicating if the currreent action configured for  the list or dtails views
+suffix -- the display sufix for the viewset type 
+name -- display name for the viewst
+descripiton - 
+You may inspct these attibutes to adjust behaviour base on the current action for examole you could restrict the permission to everything excpect list action semilar to this
+def get_permission(self):
+  if self.action == 'list':
+permission_classes = [IsAuthenticated]
+else:
+permission_classes = [IsAdmin]
+return [permission() for permission in permission_classes]
+
+Viewset
+ViewSets
+ModelViewSet
+GenericViewSet
+ReadOnlyModelViewSet
+
+The viewset class inherits from APIView You can usee any of standad attibutes such as permission_classes, authentication_classs in oder to control API Policy
+Th Viewset class dose not provide any implimations of action in ordr to viewset class you will overide the class and define the action implimation explicty
+GenericViewSet:
+GenericviewSet class inherits from GericAPIView and provide default set of get_object(), get_qqueryset() method and other genric view base behaviour but dosenot include any action by default.
+in order to use GenericViewSet class you will overide the class and either mixin the required mixin classes or define action implimations ation explictly
+ModelViewSet:
+The  ModelViewSet class inherits from GenericAPIView and include implimations of various action by mixing in the behaviour of various of mixin classes
+the action provided by ModelViewSet classes are list(), create(), retrive(), partial_update(), destroy()
+Beacuse of ModelViewSet extend GenericAPIView you will normally need to  provide at least queryset and seralizer_class atributes
+As with ModelViewSet you can use any of the standrad attributes or method overides avalible to GenericAPIView
+class AccountViewSet(viewsets.ModelViewSet):
+    """
+    A simple ViewSet for viewing and editing accounts.
+    """
+    queryset = Account.objects.all()
+    serializer_class = AccountSerializer
+    permission_classes = [IsAccountAdminOrReadOnly]
+NOTE That you can use any stranderd attributes or methods override provided by GernicAPIView 
+for example to use VieSet that dynamically determine the queryset it should operat on
+def AccountView(viewsets.ModelViewSet):
+seralizer_class = AccountSerializer
+permission_classes = [IsAccountadminOrReadOnly]
+def get_queryset(self):
+return self.request.user.accounts.all()
+ReadOnlyModelViewSet:
+The ReadOnlyModelViewSet class also GenericAPIView  as its also include implimantions of various class but only provide 'read_only' action list() and retrive()
+
+
+
+MIXIN
+from rest_framework import mixin
+The mixin classes provide  the actions that are used to provide the basic view behaviour.
+Note that mixin class provide the action method rather than defining the handler methods such as get() or post() 
+ListModelMixin
+CreateModelMixin
+RetriveModelMixin
+UpdateModelMixin
+DestroyModelMixin

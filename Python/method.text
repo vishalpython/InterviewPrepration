@@ -1,0 +1,34 @@
+String method:
+s = "flowerfalse" 
+find()-->return first  occurance of index value if not return -1
+index()-->return first occurance of index if not raise expections value error
+rfind()
+rindex()
+partition():
+   s.partition("e")
+   ("flow","e","rfalse") 
+rpartition():
+    s.partition("e")
+   ("flowerfalse","e","")
+split()
+replace()
+count()
+splitline()
+List Method:
+append()
+insert()
+clear()
+pop()
+remove()
+count()
+extend()
+index()
+reverse()
+sort()
+
+Tuple Method:
+count()
+index()
+
+
+

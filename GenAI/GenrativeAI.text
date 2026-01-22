@@ -1,0 +1,1095 @@
+
+Prompt Engineering Guide
+
+Prompt Template
+Template:
+    Brainstorm a list of product names for a {product_description}, in the style of {famous_inventor}.  
+    Return the results as a comma separated list, in this format:  
+    Product description: A shoe that fits any foot size  
+    Product names: [list of 3 product names]  
+Examples  
+{product_examples}
+
+Please rate the product names based on their catchiness, uniqueness, and simplicity. Rate them on a scale from 1–5, with 5 being the highest score. Respond only with a table containing the results.
+
+Five Principles of Prompt Engineering
+Principle	Explanation	Example Use
+    1. Giving Direction	Describe the desired style in detail, or reference a relevant persona or tone.	"In the style of Steve Jobs", "Be concise and professional"
+    2. Specify Format	Define response structure and rules.	Numbered list, JSON, Table, etc.
+    3. Provide Examples	Add sample inputs and correct outputs for clarity and calibration.	Provide 2-3 demo completions
+    4. Evaluate Quality	Rate or check outputs for accuracy, clarity, and fit to task.	Use rating tables, note errors
+    5. Divide Labor	Break complex prompts into smaller chained steps.	Step 1: Brainstorm names, Step 2: Rate names
+
+Example: Product Naming Prompt
+Prompt:
+    Brainstorm a list of product names for a smartphone that charges in 5 minutes, in the style of Nikola Tesla.
+    Return the results as a comma separated list, in this format:
+    Product description: A smartphone that charges in 5 minutes
+    Product names: Lightning Phone, InstantCell, VoltaCharge
+    Please rate the product names based on their catchiness, uniqueness, and simplicity. Respond only with a table containing the results.
+Sample Output Table:
+    Product Name	Catchiness	Uniqueness	Simplicity
+    Lightning Phone	5	4	5
+    InstantCell	4	4	5
+    VoltaCharge	3	5	4
+
+Tokens: Understanding and Handling Token Limits
+What is Tokenization?
+    Tokenization is the process of splitting text into small units ("tokens").
+    Tokens can be words, characters, or parts of words.
+    LLMs (Large Language Models) process text as tokens, not just plain text.
+    Example:
+    Sentence: "ChatGPT is great!"
+    Tokens: ["Chat", "G", "PT", " is", " great", "!"]
+    Token calculator: OpenAI Tokenizer
+
+Token Limits in LLMs
+    Model	Max Input Tokens	Max Output Tokens
+    GPT-3.5-turbo	~16,000	~4,096
+    GPT-4	~128,000	~4,096
+    Claude 3 Opus	~200,000	~4,096
+    GPT-4o	~128,000	~4,096
+(See docs for updates)		
+Approaches to Avoid Hitting Token Limits
+    Use Different Models: Some models support more tokens.
+    Shorten Prompt Context: Remove unnecessary instructions/examples.
+    Chunking: Break text into samaller chunks for sequential processing.
+    Windowed Chunking: Process overlapping segments to preserve context.
+    Summarization: Use summaries instead of raw/full data.
+
+
+AI Hallucinations
+    Definition: When an AI confidently generates information that is false, misleading, or not grounded 
+    in its training data or prompt context.
+    Also Called: Confabulations.
+    Why It Happens:
+    LLMs predict the next token based on training, not "knowledge," and may 
+    fill gaps with plausible-sounding but incorrect info.
+Chat Model vs Reasoning Module
+	Chat Model (LLMs)	Reasoning Module
+    Input/Output	Sequence of messages; conversational	Extra processing time per question/task
+    Latency	Low (fast response, streams word by word)	High (slower, takes extra time to "think")
+    Use Cases	General conversation, easy to medium tasks	Complex reasoning, solving harder problems
+    Examples	GPT-4o, Claude 3 Sonnet	GPT-5 Thinking, Claude 3 Opus (with “think” mode)
+    Advantage	Quick, interactive	Higher accuracy, can outperform chat models on hard tasks
+
+Summary Table: Key Terms
+Concept	Description
+    Prompt Engineering	Designing effective instructions for LLMs to maximize performance and reliability
+    Tokens	Smallest text units (word, part, or character) LLMs process
+    Token Limits	Maximum input/output LLM can handle; requires careful prompt design
+    Hallucinations	AI-generated but factually incorrect or made-up text
+    Chat Models	Fast, conversational LLMs for general chat & Q&A
+    Reasoning Modules	Specialized, slower LLMs focused on deeper problem-solving and step-by-step reasoning
+
+References & Resources
+Prompt Engineering Best Practices (OpenAI)
+Token Calculator
+Claude Model Comparison
+
+GPT with CANVAS
+Costume GPTS
+
+
+
+Role Prompting:
+	Role Prompting is a technique in prompt engineering where you instruct an AI (like GPT) to “play” or “act as” a specific role or persona in order to shape its responses, style, and approach.
+    You tell the AI:
+    1.Who it is (its role)
+    2.Sometimes, how it should behave (tone, expertise, etc.)
+    3.What it’s supposed to do for you
+    Example:
+    “You are an expert legal advisor specializing in contract law. Explain the implications of the following 
+    clause in simple terms.”
+    Multiple Role Promt Csv:
+    https://github.com/f/awesome-chatgptprompts/blob/main/prompts.csv
+
+    Meta prompting is a more advanced prompt engineering technique, often used by prompt engineers, researchers, or when you want an AI to think about, improve, or generate other prompts (including its own behavior, reasoning, or instructions).
+
+Gpt instruction:
+    Delimiters are used in prompts (especially when giving instructions or handling structured data) to clearly separate different parts of your input or to help the AI avoid confusion between instructions, examples, and the main content.
+    They improve clarity, reduce ambiguity, and minimize hallucination or formatting errors
+    Common Delimiters Used
+    Triple backticks: ``` (code, text, examples)
+    XML/HTML tags: <input>...</input>
+    Custom tokens: ####, ---, [[INSTRUCTION]], etc.
+    - Telling GPT to “think step by step” makes its answers more accurate, logical, and transparent, because it breaks complex problems into smaller parts and reduces mistakes.
+
+
+What is prompt injection?
+    Prompt injection is when an attacker (or careless user input) places malicious or conflicting instructions inside the data you give to an AI model so the model ignores its intended behavior and follows those injected instructions instead.
+GPT Parameters:
+    Top k: 
+    At each token generation step, the model looks at the k most probable tokens 
+    (based on predicted probabilities), and samples only from this shortlist. 
+    All tokens outside the top k are discarded for that step
+    Example:
+    If top_k = 5, the next word is randomly selected from only the 5 most likely tokens.
+    If top_k = 50, it can pick from the 50 most likely.
+    If top_k = 1, the model is fully deterministic (always picks the top token — same as greedy search)
+
+    Top P:
+        The top p parameter sets a threshold on cumulative probability: only the smallest set of mostlikely tokens whose combined probability ≥ p are considered for sampling the next token. Everything outside that subset is discarded for that step.
+    Usecase guidance:
+    Lower top p (e.g., 0.30.5) → more focused, predictable output.
+    Higher top p (e.g., 0.91.0) → more freedom, more variety.
+    Temperature:
+        The temperature parameter controls how “random” or “creative” the model’s outputs are
+
+OpenAI API Limitation
+    OpenAI GPT-3/4 API:
+    Only exposes top_p and temperature, not top_k.
+    HuggingFace, Google PaLM, Cohere, etc.:
+    Support both, so you can tune them together.
+
+
+Parameter	What it controls	Effect of lower value	Effect of higher value	Range
+    Temperature	How “creative/random” the output is	More deterministic, fewer surprises	More variation, more creative (but risk)	0.0 to 2.0
+    Top p	How many of the probable next tokens are allowed	Smaller token pool → more conservative	Larger pool → more freedom, more diversity	0.0 to 1.0
+    Max tokens	Maximum number of tokens generated in output	Shorter output	Longer output (if prompt size allows)	
+				
+Parameter	Min	Max	Default	Recommended for business/QA	Recommended for creative
+    temperature	0.0	2.0	1.0	0.2 – 0.4	0.8 – 1.2
+    top_p	0.0	1.0	1.0	0.4 – 0.7	0.9 – 1.0
+    max_tokens	1	model max	16	100 – 300	300 – 1000+
+    Top k					
+---------------------------------------------------------------------------------------
+GPT call:
+    MODEL = "gpt-4.1-mini"
+    client = OpenAI(
+        # Replace with your actual API key or use: api_key=os.environ.get("OPENAI_API_KEY")
+        api_key="YOUR_API_KEY_HERE"
+    )
+    prompt = "Write a one-sentence bedtime story about a unicorn."
+
+    response = client.responses.create(
+        model=MODEL,
+        input=prompt
+    )
+
+    print(f"Prompt: {prompt}")
+    print(f"Response: {response.output_text}")
+
+    # Show how to control generation with parameters
+    print("\nWith controlled parameters:")
+    response = client.responses.create(
+        model=MODEL,
+        input=prompt,
+        temperature=0.7,  # Lower for more deterministic outputs
+        top_p=0.9         # Nucleus sampling
+    )
+
+    print(f"Response (controlled): {response.output_text}")
+-------------------------------------------------------------------------------------------------------
+import json
+
+response = client.responses.create(
+   model=MODEL,
+    input=[
+        {"role": "system", "content": "You are a UI generator AI. Convert the user input into a UI."},
+        {"role": "user", "content": "Make a User Profile Form"}
+    ],
+    text={
+        "format": {
+            "type": "json_schema",
+            "name": "ui",
+            "description": "Dynamically generated UI",
+            "schema": {
+                "type": "object",
+                "properties": {
+                    "type": {
+                        "type": "string",
+                        "description": "The type of the UI component",
+                        "enum": ["div", "button", "header", "section", "field", "form"]
+                    },
+                    "label": {
+                        "type": "string",
+                        "description": "The label of the UI component, used for buttons or form fields"
+                    },
+                    "children": {
+                        "type": "array",
+                        "description": "Nested UI components",
+                        "items": {"$ref": "#"}
+                    },
+                    "attributes": {
+                        "type": "array",
+                        "description": "Arbitrary attributes for the UI component, suitable for any element",
+                        "items": {
+                            "type": "object",
+                            "properties": {
+                              "name": {
+                                  "type": "string",
+                                  "description": "The name of the attribute, for example onClick or className"
+                              },
+                              "value": {
+                                  "type": "string",
+                                  "description": "The value of the attribute"
+                              }
+                          },
+                          "required": ["name", "value"],
+                          "additionalProperties": False
+                      }
+                    }
+                },
+                "required": ["type", "label", "children", "attributes"],
+                "additionalProperties": False
+            },
+            "strict": True,
+        },
+    },
+)
+
+ui = json.loads(response.output_text)
+
+
+tiktoken is a tokenizer library developed by OpenAI that is used to 
+split text into tokens — the basic units of text (like words, parts of words, or punctuation) 
+that language models like GPT process.
+🔧 What is a token?
+    A token is a chunk of text that could be:
+
+    A word
+    A piece of a word
+    Punctuation or whitespace
+    For example, the sentence:
+    "ChatGPT is great!"
+    May be broken down into the following tokens (depending on the model):
+    ["Chat", "G", "PT", " is", " great", "!"]
+📦 What is tiktoken used for?
+    To estimate or limit the number of tokens in a string (useful because GPT models have a token limit).
+    To efficiently tokenize or detokenize text for OpenAI models (like GPT-3.5, GPT-4).
+    To analyze how many tokens your prompt/response will consume, helping manage cost or truncation issues.
+🔍 Why is it important?
+    OpenAI's API pricing and context window limits are based on tokens. So:
+    Fewer tokens = cheaper + faster
+    Too many tokens = text gets cut off or rejected
+
+    import tiktoken
+    # Load encoding for GPT-4
+    encoding = tiktoken.encoding_for_model("gpt-4")
+    text = "ChatGPT is amazing!"
+    tokens = encoding.encode(text)
+    print(tokens)  # Shows token IDs
+    print(len(tokens))  # Number of tokens
+What Is Rate Limit in GPT (OpenAI API)?
+    Rate limits are restrictions OpenAI places on how frequently and how much you can call their API — 
+    to ensure fair usage and system stability.
+Limit Type	Meaning
+    Requests per minute (RPM)	Max number of API calls you can make per minute
+    Tokens per minute (TPM)	Max number of input + output tokens per minute
+    Concurrent requests	Max number of parallel/completed calls allowed
+
+
+    Model	RPM	TPM (input + output)
+    gpt-4o	500	1,000,000
+    gpt-4-turbo	500	1,000,000
+    gpt-3.5	3500	3,500,000
+
+
+What is embeddings?
+    Embadding are numerical represtation of data (text, image, audio) in high dimensional vector space
+    They capture symantic meaning making similer concept appear close thoghter mathematically 
+    Core thechnology enabling many AI application 
+How embadding works?
+    1.Tokenization: break text into token (word, subword)
+    2.Vector creation: Convert token image into high-dimensional vectors
+    3.Constutatual understanding : postion vector based on meaning in context
+Comman Embadding models:
+    1.Open AI: text-embadding-002, text-embadding-3-small/larg	
+    2.Sentence Transformer: all-miniLM-L6-V2s
+
+Application in prompt engineering:
+
+    1.Semantic Search: Match the query to documen ts based on meaning not just keywords
+    -retrive result  based on hight simliraty to the query in that space
+    2.Retrieval - Augmented Generation (RAG): Find relevent information from a knowlaged based , 
+    incoprate into prompts/chat history to provide context for LLMs
+    - Take the query do the embadding on that query
+    - Query on bunch of data store in vector data base
+    - bring this to retrive context and give it to llm and return response
+Mesuring Similarity:
+    1.Cosine Similirty : measuring angle between vectors
+    2.Dot product: simple multiplcation of vectors
+     1. Generate an Embedding Use text-embedding-3-small to turn text into a 1536dimensional vector.
+    def get_embedding(text, model='text-embedding-3-small'):
+        text_clean = text.replace('\n', ' ')
+        resp = client.embeddings.create(input=[text_clean], model=model)
+        return np.array(resp.data[0].embedding)
+
+    sample = 'The quick brown fox jumps over the lazy dog.'
+    emb = get_embedding(sample)
+    print(f'Vector length: {len(emb)}')
+    print('First 5 dims:', emb[:5])
+
+
+
+
+
+
+
+
+2. Count Tokens Before Embedding
+    Use tiktoken to estimate input size and control cost.
+
+
+def num_tokens_from_string(s: str, encoding_name: str = 'cl100k_base') -> int:
+    enc = tiktoken.get_encoding(encoding_name)
+    return len(enc.encode(s))
+
+print('Sample token count:', num_tokens_from_string(sample))
+
+
+from sklearn.metrics.pairwise import cosine_similarity
+cosine_similarity(vectors[0].reshape(1, -1), vectors[1].reshape(1, -1))
+
+
+
+
+
+
+3.What is a Vector Database?
+	A vector database stores and indexes these embeddings so you can:
+Quickly search similar items
+Perform nearest-neighbor search
+Support semantic retrieval
+Popular vector DBs:
+Pinecone
+Weaviate
+Qdrant
+FAISS (Facebook AI Similarity Search)
+Chroma
+Milvus
+4.What is RAG (Retrieval-Augmented Generation)?
+	RAG = Embedding + Vector DB + LLM (like GPT)
+	Flow of RAG:
+User asks: "Explain contract obligations"
+Embed the query
+Search vector DB → Find relevant chunks from your documents
+Send query + results to GPT
+GPT responds using retrieved context
+
+
+Vector data base with embadding RAG
+%pip install faiss-cpu openai --quiet
+
+
+import openai
+import numpy as np
+from openai import OpenAI
+
+# Initialize OpenAI client
+client = OpenAI(api_key=secret_key)
+MODEL = "gpt-4.1-mini"
+
+# Function to get the vector embedding for a given text
+def get_vector_embeddings(text):
+    response = client.embeddings.create(
+        input=text,
+        model="text-embedding-3-small"  # Using latest embedding model
+    )
+    embeddings = response.data[0].embedding
+    return embeddings
+
+get_vector_embeddings("Your text string goes here")
+
+
+
+import re
+def chunk_text(text, window_size=5, stride=2):
+    # Tokenize the text into sentences
+    sentences = re.split('(?<=[.!?]) +', text.strip())
+
+    # Initialize the list of chunks
+    chunks = []
+
+    # Slide the window over the sentences
+    for i in range(0, len(sentences) - window_size + 1, stride):
+        # Add the current window to the chunks
+        chunks.append(' '.join(sentences[i:i + window_size]))
+
+return chunks
+
+
+chunks = chunk_text(text, window_size=4, stride=1)
+print(len(chunks))
+chunks
+
+
+import numpy as npimport faiss
+# Get vector embeddings for the chunks
+vectors = np.array([get_vector_embeddings(chunk) for chunk in chunks])print(vectors.shape)
+# Create a FAISS index
+index = faiss.IndexFlatL2(vectors.shape[1])index.add(vectors)
+
+# Function to perform a vector search
+def vector_search(query_text, k=3):
+    query_vector = get_vector_embeddings(query_text)
+    distances, indices = index.search(np.array([query_vector]), k)
+    return [(chunks[i], float(dist)) for dist, i in zip(distances[0], indices[0])]
+
+# Example search
+search_results = vector_search("robert pattinson")
+print("Search results:")
+for result in search_results:
+    print(result)
+
+# Function to perform a vector search and then ask the LLM a question
+def search_and_chat(chat_prompt, k=3):
+  # Perform the vector search
+  search_results = vector_search(chat_prompt, k)
+  print(f"Search results: {search_results}\n\n")
+
+  prompt_with_context = f"""Context:{search_results}\  Answer the question: {chat_prompt}"""
+
+  # Create a list of messages for the chat
+  messages = [
+      {"role": "system", "content": "Please answer the questions provided by the user. Use only the context provided to you, if you don't know the answer say \"I don't know\"."},
+      {"role": "user", "content": prompt_with_context},
+  ]
+
+  # Get the model's response
+  response = client.chat.completions.create(
+    model=MODEL,
+    messages=messages
+  )
+
+  # Print the assistant's reply
+  print(f"Response: {response.choices[0].message.content}")
+# Example search and chatsearch_and_chat("What song is associated with Robert Pattinson's Batman?")
+
+
+
+What is chunking?
+
+Chunking is the process of splitting a long document into smaller parts ("chunks") for:
+Easier processing
+Token limit management
+Embedding and retrieval
+
+
+
+
+
+Term	Meaning
+chunk_size	How many paragraphs in one chunk (e.g., 3)
+overlap	How many paragraphs repeat from the previous chunk for context (e.g., 1)
+1.Role Prompting
+	Role Prompting is a prompt engineering technique where you tell an AI model (like GPT) to “act as” or “play the role of” a specific persona, profession, or mindset in order to guide how it behaves or responds.
+2. Emotion Prompt?
+	An emotion prompt is a technique where you instruct the AI model to respond with a specific emotional tone or feeling — such as happiness, sadness, excitement, empathy, urgency, etc. It shapes how the model communicates, not just what it says.
+
+3.Chain-of-Thought (CoT) Prompting?
+   Chain-of-thought prompting is a method in prompt engineering where you encourage a language model
+    to reason step-by-step rather than jumping directly to the answer.
+Instead of:
+“What’s 17 × 23?”
+You guide the model to explain its thinking process, like:
+“Let’s think step by step.”
+4.In-Context Learning (ICL)
+	In-context learning refers to a large language model’s ability to learn and adapt to a task without retraining — 
+    just by seeing examples in the prompt.
+✅ No fine-tuning needed
+✅ You "teach" the model on the fly by giving it examples directly in the input (context)
+
+5.Self-Consistent Sampling?
+	Self-consistent sampling is a technique used to improve the accuracy and reliability of reasoning tasks (like math, logic, or step-by-step questions) in large language models by sampling multiple reasoning paths and choosing the most consistent answer
+
+	               ┌──────────────────┐
+Prompt  ───▶   │  Sample CoT 1    │ ──▶ Answer: 42
+               ├──────────────────┤
+               │  Sample CoT 2    │ ──▶ Answer: 37
+               ├──────────────────┤
+               │  Sample CoT 3    │ ──▶ Answer: 42
+               ├──────────────────┤
+               │  Sample CoT 4    │ ──▶ Answer: 42
+               └──────────────────┘
+
+→ Majority Vote → Final Answer: **42**
+6.ReAct" (Reason and Act)
+	ReAct = Reason + Act
+It’s a prompting technique where Large Language Models (LLMs) are guided to:
+
+Think step-by-step (Reason)
+
+
+Take actions (Act) using tools like search, calculator, or database queries
+
+
+🧩 Why Use ReAct?
+Most LLMs (like GPT) are good at reasoning but can’t interact with the world directly.
+ReAct solves this by:
+Letting the model reason out loud
+Letting it call external tools/APIs (actions)
+Feeding the observation/result back into the model
+Repeating until the final answer is reached
+prompt = """
+You run in a loop of Thought, Action, PAUSE, Observation.
+At the end of the loop you output an Answer
+Use Thought to describe your thoughts about the question you have been asked.
+Use Action to run one of the actions available to you - then return PAUSE.
+Observation will be the result of running those actions.
+
+Your available actions are:
+
+calculate:
+e.g. calculate: 4 * 7 / 3
+Runs a calculation and returns the number - uses Python so be sure to use floating point syntax if necessary
+
+wikipedia:
+e.g. wikipedia: Django
+Returns a summary from searching Wikipedia
+
+Always look things up on Wikipedia if you have the opportunity to do so.
+
+Example session:
+
+Question: What is the capital of France?
+Thought: I should look up France on Wikipedia
+Action: wikipedia: France
+PAUSE
+
+You will be called again with this:
+
+Observation: France is a country. The capital is Paris.
+
+You then output:
+
+Answer: The capital of France is Paris
+""".strip()
+
+
+How to Force Structured Output with OpenAI API?
+1. Prompt-based (simple):
+Add explicit instruction like:
+"Respond only in valid JSON format. Do not include 	explanations."
+2. Use function_call or tool_use (structured API output):
+If you're using GPT-4 with function calling, define the structure like this:
+functions=[
+  {
+    "name": "extract_info",
+    "description": "Extract name, date, product",
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "name": {"type": "string"},
+        "date": {"type": "string"},
+        "product": {"type": "string"}
+      },
+      "required": ["name", "date", "product"]
+    }
+  }
+]
+response = openai.ChatCompletion.create(
+  model="gpt-4o",
+  messages=[{"role": "user", "content": "Extract name and product from: John bought an iPhone."}],
+  response_format="json"  # Forces valid JSON
+)
+Prompt caching?
+That allow you to reuse frequent context in api calls
+This is solely for input token and dosent effect output tokens prices.
+LangChain
+Pip install langchain langchain_openai langchain-community
+LangChain is a powerful Python framework that helps you build advanced applications with Large Language Models (LLMs) like GPT-4, Claude, Mistral, etc. It provides tools, chains, and agents to make LLMs smarter and more useful in real-world scenarios.
+From langchain.chat_model import ChatOpenAI
+From langchain.promt import ChatPromtTemplate
+From langchain.chains import LLMChain
+
+Llm = ChatOpenAI(model=”gpt-4”, temprature=0.2)
+
+Prompt = ChatPromtTemplate.from_template(“Translate to marathi:{text})
+Chain = LLMChain(llm=llm,promt=prompt)
+
+Response = chain.run(“how are you’)
+
+from langchain_openai import ChatOpenAI
+from langchain_core.prompts.chat import ChatPromptTemplate
+
+chat_prompt_template = ChatPromptTemplate.from_messages([
+    ("system", "You are a helpful assistant that generates company names"),
+    ("human", "{text}")
+])
+
+result = chat_prompt_template.invoke({
+    "text": "What would be a good company name for a company that makes colorful socks?"
+})
+
+model = ChatOpenAI(model='gpt-4o-mini')
+
+ai_llm_result = model.invoke(result)
+print(ai_llm_result.content)
+
+
+Streaming in the context of GPT / LLMs / OpenAI?
+	Streaming refers to receiving the models response in real-time, as it's being generated, rather than waiting for the entire answer to finish before seeing it.
+
+import openai
+
+response = openai.ChatCompletion.create(
+    model="gpt-4",
+    messages=[{"role": "user", "content": "Explain quantum computing"}],
+    stream=True  # ← Enable streaming
+)
+
+for chunk in response:
+    content = chunk['choices'][0].get('delta', {}).get('content')
+    if content:
+        print(content, end="", flush=True)
+
+Document Loaders , Text Splitter, and creating LangChain Documents?
+from bs4 import BeautifulSoup
+from langchain_community.document_loaders import TextLoader
+import requests
+
+# Get this file and save it locally:
+url = "https://github.com/hammer-mt/thumb/blob/master/README.md"
+
+# Save it locally:
+r = requests.get(url)
+
+# Extract the text from the HTML:
+soup = BeautifulSoup(r.text, 'html.parser')
+text = soup.get_text()
+
+with open("README.md", "w") as f:
+    f.write(text)
+
+loader = TextLoader('README.md')
+docs = loader.load()
+-----
+from langchain_core.documents import Document
+
+[ Document(page_content='test', metadata={'test': 'test'}) ]
+------
+from langchain.text_splitter import RecursiveCharacterTextSplitter
+
+text_splitter = RecursiveCharacterTextSplitter(
+    # Set a really small chunk size, just to show.
+    chunk_size = 300,
+    chunk_overlap  = 50,
+    length_function = len,
+    is_separator_regex = False,
+)
+
+final_docs = text_splitter.split_documents(loader.load())
+
+from langchain_openai.chat_models import ChatOpenAI
+from langchain.chains.summarize import load_summarize_chain
+
+chat = ChatOpenAI()
+
+
+chain = load_summarize_chain(llm=chat, chain_type="map_reduce")
+chain.invoke({
+    "input_documents": final_docs,
+})
+
+---------------------------------------------------------------------------
+
+LangChain Expression Language
+
+Explain the basic syntax of LangChain Expression Language, which uses the pipe symbol | to connect components. Each component represents a specific task or action.
+
+To make it as easy as possible to create custom chains, LangChain implemented a Runnable protocol. The Runnable protocol is implemented for most components. This is a standard interface, which makes it easy to define custom chains as well as invoke them in a standard way. The standard interface includes:
+stream: stream back chunks of the response
+invoke: call the chain on an input
+batch: call the chain on a list of inputs
+These also have corresponding async methods:
+astream: stream back chunks of the response async
+ainvoke: call the chain on an input async
+abatch: call the chain on a list of inputs async
+astream_log: stream back intermediate steps as they happen, in addition to the final response
+## The Runnable Protocol:
+
+A unit of work that can be invoked, batched, streamed, transformed and composed.
+
+All methods accept an optional config argument, which can be used to configure execution, add tags and metadata for tracing and debugging etc.
+
+Runnables expose schematic information about their input, output and config via the input_schema property, the output_schema property and config_schema method.
+
+The LangChain Expression Language (LCEL) is a declarative way to compose Runnables into chains. Any chain constructed this way will automatically have sync, async, batch, and streaming support.
+
+The main composition primitives are `RunnableSequence` and `RunnableParallel`.
+
+---
+RunnableSequence
+invokes a series of runnables sequentially, with one runnable’s output serving as the next’s input. 
+Construct using the | operator or by passing a list of runnables to RunnableSequence.
+
+sequence = RunnableLambda(lambda x: x + 1) | (lambda x: x * 2)
+
+print(type(sequence)) # <class 'langchain.schema.runnable.RunnableSequence'>
+print('\n\n---')
+print(sequence.invoke(1)) # 4
+sequence.batch([1, 2, 3]) # [4, 6, 8]
+
+RunnableParallel
+allows for multiple runnables to be invoked in parallel, construct using a dictionary of runnables to invoke in parallel.
+
+# A sequence that contains a RunnableParallel constructed using a dict literal
+
+sequence = RunnableLambda(lambda x: x + 1) | {
+    "mul_2": RunnableLambda(lambda x: x * 2),
+    "mul_5": RunnableLambda(lambda x: x * 5),
+}
+sequence.invoke(1)  # {'mul_2': 4, 'mul_5': 10}
+
+------------------------------------------------------------------------------
+from langchain_core.runnables import RunnableParallel
+
+parallel = RunnableParallel({
+    'mul_2': RunnableLambda(lambda x: x * 2),
+    'mul_5': RunnableLambda(lambda x: x * 5)
+})
+
+# This is a dictionary, however it will be composed with other runnables when used in a sequence:
+parallel_two = {
+    'mul_2': RunnableLambda(lambda x: x['input_one'] * 2),
+    'mul_5': RunnableLambda(lambda x: x['input_two'] * 5)
+}
+
+print(type(parallel)) # <class 'langchain.schema.runnable.RunnableParallel'>
+print(type(parallel_two)) # <class 'dict'>
+
+chain = parallel | RunnableLambda(lambda x: x['mul_2'] + x['mul_5'])
+chain.invoke(5)   # 35
+
+
+
+Chat message history and memory 
+from langchain_core.runnables import RunnableMap, RunnablePassthrough, RunnableLambda
+from langchain_core.prompts import format_document
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.prompts.chat import ChatPromptTemplate
+from langchain_openai.chat_models import ChatOpenAI
+from langchain_core.prompts.prompt import PromptTemplate
+from operator import itemgetter
+from langchain_community.vectorstores.faiss import FAISS
+from langchain_openai import OpenAIEmbeddings
+Adding In Conversational History:
+vectorstore = FAISS.from_texts(
+    [
+        "James Phoenix works as a data engineering and LLM consultant at JustUnderstandingData",
+        "James is 31 years old.",
+    ],
+    embedding=OpenAIEmbeddings(),
+)
+retriever = vectorstore.as_retriever()
+
+------------------------------------
+template = """Given the following conversation and a follow up question, rephrase the follow up question to be a standalone question, in its original language.
+
+Chat History:
+{chat_history}
+Follow Up Input: {question}
+Standalone question:"""
+
+CONDENSE_QUESTION_PROMPT = PromptTemplate.from_template(_template)
+----------------------------------------------------------------
+
+template = """Answer the question based only on the following context:
+{context}
+
+Question: {question}
+"""
+ANSWER_PROMPT = ChatPromptTemplate.from_template(template)
+-------------------------------------
+DEFAULT_DOCUMENT_PROMPT = PromptTemplate.from_template(template="{page_content}")
+
+def _combine_documents(
+    docs, document_prompt=DEFAULT_DOCUMENT_PROMPT, document_separator="\n\n"
+):
+    doc_strings = [format_document(doc, document_prompt) for doc in docs]
+    return document_separator.join(doc_strings)
+------------------------------------
+from typing import List, Union
+from langchain.schema import HumanMessage, SystemMessage, AIMessage
+
+def _format_chat_history(chat_history: List[Union[HumanMessage, SystemMessage, AIMessage]]) -> str:
+    buffer = ""
+    for dialogue_turn in chat_history:
+        if isinstance(dialogue_turn, HumanMessage):
+            buffer += "\nHuman: " + dialogue_turn.content
+        elif isinstance(dialogue_turn, AIMessage):
+            buffer += "\nAssistant: " + dialogue_turn.content
+        elif isinstance(dialogue_turn, SystemMessage):
+            buffer += "\nSystem: " + dialogue_turn.content
+    return buffer
+--------------------------------------
+_inputs = RunnableMap(
+    standalone_question=RunnablePassthrough.assign(
+        chat_history=lambda x: _format_chat_history(x["chat_history"])
+    )
+    | CONDENSE_QUESTION_PROMPT
+    | ChatOpenAI(temperature=0)
+    | StrOutputParser(),
+)
+_context = {
+    "context": itemgetter("standalone_question") | retriever | _combine_documents,
+    "question": lambda x: x["standalone_question"],
+}
+conversational_qa_chain = _inputs | _context | ANSWER_PROMPT | ChatOpenAI()
+----------------------------------------------------
+   conversational_qa_chain.invoke(
+    {
+        "question": "where did James work?",
+        "chat_history": [],
+    }
+)
+from operator import itemgetter
+from langchain.memory import ConversationBufferMemory
+
+memory = ConversationBufferMemory(
+    return_messages=True, output_key="answer", input_key="question"
+)
+# First we add a step to load memory
+# This adds a "memory" key to the input object
+loaded_memory = RunnablePassthrough.assign(
+    chat_history=RunnableLambda(memory.load_memory_variables) | itemgetter("history"),
+)
+# Now we calculate the standalone question
+standalone_question = {
+    "standalone_question": {
+        "question": lambda x: x["question"],
+        "chat_history": lambda x: _format_chat_history(x["chat_history"]),
+    }
+    | CONDENSE_QUESTION_PROMPT
+    | ChatOpenAI(temperature=0)
+    | StrOutputParser(),
+}
+# Now we retrieve the documents
+
+# This is REALLY IMPORTANT as the chain above becomes StrOutputParser() so it will only have one key, which gets passed to the retriever!
+retrieved_documents = {
+    "docs": itemgetter("standalone_question") | retriever,
+    "question": lambda x: x["standalone_question"],
+}
+# Now we construct the inputs for the final prompt
+final_inputs = {
+    "context": lambda x: _combine_documents(x["docs"]),
+    "question": itemgetter(a"question"),
+}
+# And finally, we do the part that returns the answers
+answer = {
+    "answer": final_inputs | ANSWER_PROMPT | ChatOpenAI(),
+    "docs": itemgetter("docs"),
+}
+# And now we put it all together!
+final_chain = loaded_memory | standalone_question | retrieved_documents | answer
+inputs = {"question": "where did James Phoenix work?"}
+result = final_chain.invoke(inputs)
+print(result)
+
+
+# Note that the memory does not save automatically
+# This will be improved in the future
+# For now you need to save it yourself
+memory.save_context(inputs, {"answer": result["answer"].content})
+
+memory.load_memory_variables({})
+
+
+Creating Multiple chains
+from operator import itemgetter
+from langchain_openai.chat_models import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+
+
+prompt1 = ChatPromptTemplate.from_template("what is the city {person} is from?")
+prompt2 = ChatPromptTemplate.from_template(
+    "what country is the city {city} in? respond in {language}"
+)
+
+model = ChatOpenAI()
+
+chain1 = prompt1 | model | StrOutputParser()
+
+chain2 = (
+    {"city": chain1, "language": itemgetter("language")}
+    | prompt2
+    | model
+    | StrOutputParser()
+)
+
+chain2.invoke({"person": "obama", "language": "spanish"})
+
+------------------------------------------------------------------
+Conditional logic branching and merging
+from operator import itemgetter
+from langchain_openai.chat_models import ChatOpenAI
+from langchain_core.prompts import ChatPromptTemplate
+from langchain_core.output_parsers import StrOutputParser
+from langchain_core.runnables import RunnableBranch, RunnablePassthrough
+
+Example 1:
+planner = (
+    ChatPromptTemplate.from_template("Generate an argument about: {input}")
+    | ChatOpenAI()
+    | StrOutputParser()
+    | {"base_response": RunnablePassthrough()}
+)
+
+arguments_for = (
+    ChatPromptTemplate.from_template(
+        "List the pros or positive aspects of {base_response}"
+    )
+    | ChatOpenAI()
+    | StrOutputParser()
+)
+
+arguments_against = (
+    ChatPromptTemplate.from_template(
+        "List the cons or negative aspects of {base_response}"
+    )
+    | ChatOpenAI()
+    | StrOutputParser()
+)
+
+final_responder = (
+    ChatPromptTemplate.from_messages(
+        [
+            ("ai", "{original_response}"),
+            ("human", "Pros:\n{results_1}\n\nCons:\n{results_2}"),
+            ("system", "Generate a final response given the critique"),
+        ]
+    )
+    | ChatOpenAI()
+    | StrOutputParser()
+)
+
+chain = (
+    planner
+    | {
+        "results_1": arguments_for,
+        "results_2": arguments_against,
+        "original_response": itemgetter("base_response"),
+    }
+    | final_responder
+)
+chain.invoke({"input": "scrum"})
+Example 2:
+joke_chain = (
+    ChatPromptTemplate.from_template("Tell me a joke about {topic}")
+    | ChatOpenAI()
+    | StrOutputParser()
+    | {"joke": RunnablePassthrough(), "topic": RunnablePassthrough()}
+)
+
+explain_joke = (
+    ChatPromptTemplate.from_template("Explain the joke: {joke}")
+    | ChatOpenAI()
+    | StrOutputParser()
+)
+
+benefits_of_joke = (
+    ChatPromptTemplate.from_template("List the benefits of this joke: {joke}")
+    | ChatOpenAI()
+    | StrOutputParser()
+)
+
+final_responder = (
+    ChatPromptTemplate.from_messages(
+        [
+            ("system", "You are responsible for generating a small analysis of a joke. The topic will be: {topic}"),
+            ("ai", "{joke}. The benefits of this joke are: {benefits}"),
+            ("human", "The explanation of the joke is: {explanation}"),
+            ("human", "Generate a small analysis of the joke. Analysis: "),
+        ]
+    )
+    | ChatOpenAI()
+    | StrOutputParser()
+)
+
+final_chain = (
+    {"topic": RunnablePassthrough()}
+    | joke_chain
+    | {
+        "explanation": explain_joke,
+        "benefits": benefits_of_joke,
+        "joke": itemgetter("joke"),
+        "topic": itemgetter("topic"),
+    }
+    | final_responder
+)
+
+final_chain.invoke({"topic": "bears"})
+-----------------------------------------------
+Vector database
+%pip install langchain langchain_openai langchain_elasticsearch faiss-cpu langchain-community --upgrade
+
+from langchain_community.document_loaders import TextLoader
+from langchain_openai import OpenAIEmbeddings
+from langchain_text_splitters import CharacterTextSplitter
+from langchain_community.vectorstores.faiss import FAISS
+
+raw_text = """
+Digital marketing encompasses a broad range of marketing activities that utilize digital channels to connect with customers. At its core, digital marketing aims to reach a targeted audience through various online and electronic means, including social media, email, search engines, and websites. Unlike traditional marketing methods, digital marketing offers unparalleled opportunities for businesses to engage with their audience in real-time, enabling personalized communication and immediate feedback. This real-time interaction not only enhances customer experience but also allows businesses to gather valuable data on consumer behaviors, preferences, and trends, facilitating more effective marketing strategies and campaigns.
+The rise of digital marketing can be attributed to the increasing reliance on the internet and digital devices by consumers. As more people spend time online, businesses have shifted their marketing efforts to where their audiences are. Digital marketing leverages this online presence, employing strategies such as search engine optimization (SEO), content marketing, pay-per-click (PPC) advertising, and social media marketing to improve visibility and attract potential customers. These strategies are designed to increase traffic to a company's online platforms, build brand awareness, and ultimately drive conversions and sales. The ability to measure the effectiveness of these strategies through analytics and metrics further underscores the advantage of digital marketing, enabling businesses to refine their approach and maximize return on investment (ROI).
+"""
+
+with open("test.txt", "w") as f:
+    f.write(raw_text)
+
+raw_documents = TextLoader('test.txt').load()
+text_splitter = CharacterTextSplitter(chunk_size=1000, chunk_overlap=0)
+documents = text_splitter.split_documents(raw_documents)
+db = FAISS.from_documents(documents, OpenAIEmbeddings())
+
+db.similarity_search_with_relevance_scores("digital marketing", k=1)
+---------------------------------------------------------
+Indexing Becomes Messy Without A Record Manager
+Without knowing which documents have been indexed, it is difficult to keep track of the documents that have been indexed. This is especially true when the documents are large and the indexing process is time-consuming.
+LangChain solves this with an Indexing API that exposes several different methods to keep track of the documents that have been indexed.
+
+Configurable Fields
+Oftentimes you may want to experiment with, or even expose to the end user, multiple different ways of doing things. In order to make this experience as easy as possible, we have defined two methods.
+First, a `configurable_fields` method. This lets you configure particular fields of a runnable.
+Second, a `configurable_alternatives` method. With this method, you can list out alternatives for any particular runnable that can be set during runtime.
+from langchain_core.prompts import PromptTemplate
+from langchain_core.runnables import ConfigurableField
+from langchain_openai.chat_models import ChatOpenAI
+
+model = ChatOpenAI(temperature=0).configurable_fields(
+    temperature=ConfigurableField(
+        id="llm_temperature",
+        name="LLM Temperature",
+        description="The temperature of the LLM",
+    )
+)
+model.invoke("pick a random number")
+model.with_config(configurable={"llm_temperature": 0.9}).invoke("pick a random number")
+Configuring Prompts
+llm = ChatOpenAI(temperature=0)
+prompt = PromptTemplate.from_template(
+    "Tell me a joke about {topic}"
+).configurable_alternatives(
+    # This gives this field an id
+    # When configuring the end runnable, we can then use this id to configure this field
+    ConfigurableField(id="prompt"),
+    # This sets a default_key.
+    # If we specify this key, the default LLM (ChatAnthropic initialized above) will be used
+    default_key="joke",
+    # This adds a new option, with name `poem`
+    poem=PromptTemplate.from_template("Write a short poem about {topic}"),
+    # You can add more configuration options here
+)
+chain = prompt | llm
+# By default it will write a joke
+chain.invoke({"topic": "bears"})
+# We can configure it write a poem
+chain.with_config(configurable={"prompt": "poem"}).invoke({"topic": "bears"})
+LangChain
+LangChain is like the “middleware” or “glue” for building smart AI apps that need to mix LLMs, APIs, and data source
+LangGraph
+
+Stateful Multi AI Agentic Application
+Create multiple ai agents (sepratly different task) which communcating each other to solve the complex workflow
+Output of one task is the inpute of other task and it cas be vise versa
+Uses a graph-based approach: You define nodes (functions or LLM calls) and edges (how to move between them).
+
+Feature	LangChain	LangGraph
+Workflow Type	Mostly linear or simple chains	Graph-based (branching, loops, etc.)
+Focus	Pipelines, RAG, LLM agents, retrieval	Stateful, complex, multi-agent flows
+Usage	Simple to moderately complex apps	Very complex, non-linear, agent-based
+State Handling	Limited state/memory	Explicit state machines, persistent
+Best For	Basic QA, chatbots, doc search, agents	Multi-turn dialogs, complex agents

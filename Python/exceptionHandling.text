@@ -1,0 +1,157 @@
+             ExceptionHandling
+In any programming language there are 2 types of errors are possible.
+
+1. Syntax Errors
+
+2. Runtime Errors
+
+2. Runtime Errors:
+
+Also known as exceptions.
+While executing the program if something goes wrong because of end user input or
+programming logic or memory problems etc then we will get Runtime Errors.
+Note: Exception Handling concept applicable for Runtime Errors but not for syntax errors
+What is Exception:
+
+An unwanted and unexpected event that disturbs normal flow of program is called exception.
+
+Python's Exception:
+
+Exception:
+Arithmetic Error:
+ZeroDivisionError
+FloatingPointError
+OvreflowError
+
+Lookup Error:
+IndexError
+KeyError
+
+Os Error:
+FileNotFoundError
+InterruptedError
+PermissonError
+TimeOutError
+
+TypeError
+ValueError
+NameError
+EOFError
+AttributeError
+
+Every Exception in Python is a class.
+All exception classes are child classes of BaseException.i.e every exception class extends
+BaseException either directly or indirectly. Hence BaseException acts as root for Python
+Exception Hierarchy.
+
+
+try with multiple except blocks:
+try:
+ x=int(input("Enter First Number: "))
+ y=int(input("Enter Second Number: "))
+  print(x/y)
+ except ZeroDivisionError :
+ print("Can't Divide with Zero")
+ except ValueError:
+ print("please provide int value only")
+
+
+Single except block that can handle multiple exceptions:
+  try:
+ x=int(input("Enter First Number: "))
+ y=int(input("Enter Second Number: "))
+ print(x/y)
+ except (ZeroDivisionError,ValueError) as msg:
+ print("Plz Provide valid numbers only and problem is: ",msg)
+
+Default except block:
+
+We can use default except block to handle any type of exceptions.
+In default except block generally we can print normal error messages.
+Syntax:
+except:
+statements
+***Note: If try with multiple except blocks available then default except block should be last,otherwise we will get SyntaxError.
+
+
+
+Note:
+The following are various possible combinations of except blocks
+1. except ZeroDivisionError:
+2. except ZeroDivisionError as msg:
+3. except (ZeroDivisionError,ValueError) :
+4. except (ZeroDivisionError,ValueError) as msg:
+5. except :
+finally block:
+1. It is not recommended to maintain clean up code(Resource Deallocating Code or Resource Releasing code) inside try block because there is no guarentee for the execution of every statement inside try block always.
+2. It is not recommended to maintain clean up code inside except block, because if there is no exception then except block won't be executed.
+
+Hence we required some place to maintain clean up code which should be executed always irrespective of whether exception raised or not raised and whether exceptionhandled or not handled. Such type of best place is nothing but finally block.
+
+Hence the main purpose of finally block is to maintain clean up code.
+
+try:
+Risky Code
+except:
+Handling Code
+finally:
+Cleanup code
+
+The speciality of finally block is it will be executed always whether exception raised or not raised and whether exception handled or not handled
+
+Nested try-except-finally blocks:
+
+We can take try-except-finally blocks inside try or except or finally blocks.i.e nesting of tryexcept-
+finally is possible.
+try:
+----------
+----------
+----------
+try:
+-------------
+--------------
+--------------
+except:
+--------------
+--------------
+--------------
+------------
+except:
+-----------
+-----------
+-----------
+General Risky code we have to take inside outer try block and too much risky code we have to take inside inner try block. Inside Inner try block if an exception raised then inner except block is responsible to handle. If it is unable to handle then outer except block is responsible to handle
+
+else block with try-except-finally:
+
+We can use else block with try-except-finally blocks.else block will be executed if and only if there are no exceptions inside try block.
+
+
+
+Types of Exceptions:
+
+In Python there are 2 types of exceptions are possible.
+
+1. Predefined Exceptions
+2. User Definded Exceptions
+
+User Defined Exceptions:
+Also known as Customized Exceptions or Programatic Exceptions
+Some time we have to define and raise exceptions explicitly to indicate that something goes wrong ,such type of exceptions are called User Defined Exceptions or Customized Exceptions Programmer is responsible to define these exceptions and Python not having any idea about these. Hence we have to raise explicitly based on our requirement by using "raise" keyword.
+
+
+class TooYoungException(Exception):
+    def __init__(self,arg):
+      self.msg=arg
+ class TooOldException(Exception): 
+      def __init__(self,arg):
+             self.msg=arg
+
+  age=int(input("Enter Age:"))
+  if age>60:
+    raise TooYoungException("Plz wait some more time you will get best match soon!!!")
+  elif age<18:
+        raise TooOldException("Your age  crossed marriage age...no chance of getting ma
+rriage")
+  else:
+              print("You will get match details soon by email!!!")

@@ -1,0 +1,1240 @@
+                              Django
+Django Project MVT Structure
+Django is based on MVT (Model-View-Template) architecture. MVT is a software design pattern for developing a web application.
+MVT Structure has the following three parts –
+Model: Model is going to act as the interface of your data. It is responsible for maintaining data. It is the logical data structure behind the entire application and is represented by a database (generally relational databases such as MySql, Postgres). To check more, visit – Django Models
+View: The View is the user interface — what you see in your browser when you render a website. It is represented by HTML/CSS/Javascript and Jinja files. To check more, visit – Django Views.
+Template: A template consists of static parts of the desired HTML output as well as some special syntax describing how dynamic content will be inserted. To check more, visit – Django Templates
+Project Structure ::
+ manage.py :
+is automatically created in each Django project. It does the same thing as django-admin but also sets the DJANGO_SETTINGS_MODULE environment variable so that it points to your project’s settings.py file
+
+__init__.py:
+ An empty file that tells Python that this directory should be considered a Python package
+settings.py: 
+Settings/configuration for this Django project.
+When you use Django, you have to tell it which settings you’re using. Do this by using an environment variable, DJANGO_SETTINGS_MODULE.
+The value of DJANGO_SETTINGS_MODULE should be in Python path syntax, e.g. mysite.settings
+
+urls.py: 
+path(route, view, kwargs=None, name=None)¶
+The URL declarations for this Django project; a “table of contents” of your Django-powered site
+    slug:
+         A Slug is basically a short label for something, containing only       letters, numbers, underscores or hyphens.
+path() argument: route¶
+route is a string that contains a URL pattern. When processing a request, Django starts at the first pattern in
+makemigrations:
+ basically generates the SQL commands for preinstalled apps (which can be viewed in installed apps in settings.py) and your newly created apps' model which you add in installed apps.It does not execute those commands in your database file. So tables doesn't created after makemigrations.
+migrate:
+ executes those SQL commands in database file.So after executing migrate all the tables of your installed apps are created in your database file.
+
+MODEL:
+Field Options:
+null:
+If True, Django will store empty values as NULL in the database. Default is False.
+blank:
+If True, the field is allowed to be blank. Default is False.
+Note that this is different than null. null is purely database-related, whereas blank is validation-related. If a field has blank=True, form validation will allow entry of an empty value. If a field has blank=False, the field will be required.
+primary_key:
+If True, this field is the primary key for the model.
+If you don’t specify primary_key=True for any field in your model, Django will automatically add an AutoField to hold the primary key, so you don’t need to set primary_key=True on any of your fields unless you want to override the default primary-key behavior. For more, see Automatic primary key fields.
+primary_key=True implies null=False and unique=True. Only one primary key is allowed on an object.
+The primary key field is read-only. If you change the value of the primary key on an existing object and then save it, a new object will be created alongside the old one.
+
+unique:
+If True, this field must be unique throughout the table.
+This is enforced at the database level and by model validation. If you try to save a model with a duplicate value in a unique field, a django.db.IntegrityError will be raised by the model’s save() method.
+This option is valid on all field types except ManyToManyField and OneToOneField.
+Note that when unique is True, you don’t need to specify db_index, because unique implies the creation of an index.
+
+verbose_name:
+A human-readable name for the field. If the verbose name isn’t given, Django will automatically create it using the field’s attribute name, converting underscores to spaces
+
+Field Type:
+AutoField:
+An IntegerField that automatically increments according to available IDs. You usually won’t need to use this directly; a primary key field will automatically be added to your model if you don’t specify otherwise
+BigAutoField:
+A 64-bit integer, much like an AutoField except that it is guaranteed to fit numbers from 1 to 9223372036854775807.
+
+BigIntegerField:
+A 64-bit integer, much like an IntegerField except that it is guaranteed to fit numbers from -9223372036854775808 to 9223372036854775807. The default form widget for this field is a NumberInput.
+
+BinaryField:
+A field to store raw binary data. It can be assigned bytes, bytearray, or memoryview.
+By default, BinaryField sets editable to False, in which case it can’t be included in a ModelForm.
+BinaryField has one extra optional argument:
+
+DateField:
+class DateField(auto_now=False, auto_now_add=False, **options)¶
+A date, represented in Python by a datetime.date instance. Has a few extra, optional arguments:
+
+DateField.auto_now:
+Automatically set the field to now every time the object is saved. Useful for “last-modified” timestamps. Note that the current date is always used; it’s not just a default value that you can override.
+
+The field is only automatically updated when calling Model.save(). The field isn’t updated when making updates to other fields in other ways such as QuerySet.update(), though you can specify a custom value for the field in an update like that.
+
+DateField.auto_now_add:
+Automatically set the field to now when the object is first created. Useful for creation of timestamps. Note that the current date is always used; it’s not just a default value that you can override. So even if you set a value for this field when creating the object, it will be ignored. If you want to be able to modify this field, set the following instead of auto_now_add=True:
+For DateField: default=date.today - from datetime.date.today()
+For DateTimeField: default=timezone.now - from django.utils.timezone.now()
+The default form widget for this field is a DateInput. The admin adds a JavaScript calendar, and a shortcut for “Today”. Includes an additional invalid_date error message key.
+The options auto_now_add, auto_now, and default are mutually exclusive. Any combination of these options will result in an error.
+
+DateTimeField:
+class DateTimeField(auto_now=False, auto_now_add=False, **options)¶
+A date and time, represented in Python by a datetime.datetime instance. Takes the same extra arguments as DateField.
+The default form widget for this field is a single DateTimeInput. The admin uses two separate TextInput widgets with JavaScript shortcuts.
+
+DecimalField:
+class DecimalField(max_digits=None, decimal_places=None, **options)¶
+A fixed-precision decimal number, represented in Python by a Decimal instance. It validates the input using DecimalValidator.
+Has two required arguments:
+DecimalField.max_digits:
+The maximum number of digits allowed in the number. Note that this number must be greater than or equal to decimal_places.
+DecimalField.decimal_places:
+The number of decimal places to store with the number.
+For example, to store numbers up to 999 with a resolution of 2 decimal places, you’d use:
+models.DecimalField(..., max_digits=5, decimal_places=2)
+And to store numbers up to approximately one billion with a resolution of 10 decimal places:
+models.DecimalField(..., max_digits=19, decimal_places=10)
+The default form widget for this field is a NumberInput when localize is False or TextInput otherwise.
+
+FileField:
+class FileField(upload_to=None, max_length=100, **options)¶
+A file-upload field.
+Note
+The primary_key argument isn’t supported and will raise an error if used.
+Has two optional arguments:
+
+FileField.upload_to:
+This attribute provides a way of setting the upload directory and file name, and can be set in two ways. In both cases, the value is passed to the Storage.save() method.
+
+If you specify a string value or a Path, it may contain strftime() formatting, which will be replaced by the date/time of the file upload (so that uploaded files don’t fill up the given directory). For example:
+
+class MyModel(models.Model):
+    # file will be uploaded to MEDIA_ROOT/uploads
+    upload = models.FileField(upload_to='uploads/')
+    # or...
+    # file will be saved to MEDIA_ROOT/uploads/2015/01/30
+    upload = models.FileField(upload_to='uploads/%Y/%m/%d/')
+If you are using the default FileSystemStorage, the string value will be appended to your MEDIA_ROOT path to form the location on the local filesystem where uploaded files will be stored. If you are using a different storage, check that storage’s documentation to see how it handles upload_to.
+
+upload_to may also be a callable, such as a function. This will be called to obtain the upload path, including the filename. This callable must accept two arguments and return a Unix-style path (with forward slashes) to be passed along to the storage system. The two arguments are:
+
+Argument	Description
+instance	
+An instance of the model where the FileField is defined. More specifically, this is the particular instance where the current file is being attached.
+
+In most cases, this object will not have been saved to the database yet, so if it uses the default AutoField, it might not yet have a value for its primary key field.
+
+filename	The filename that was originally given to the file. This may or may not be taken into account when determining the final destination path.
+For example:
+
+def user_directory_path(instance, filename):
+    # file will be uploaded to MEDIA_ROOT/user_<id>/<filename>
+    return 'user_{0}/{1}'.format(instance.user.id, filename)
+
+class MyModel(models.Model):
+    upload = models.FileField(upload_to=user_directory_path)
+Changed in Django 3.0:
+Support for pathlib.Path was added.
+
+FileField.storage:
+A storage object, or a callable which returns a storage object. This handles the storage and retrieval of your files. See Managing files for details on how to provide this object.
+Changed in Django 3.1:
+The ability to provide a callable was added.
+
+The default form widget for this field is a ClearableFileInput.
+
+Using a FileField or an ImageField (see below) in a model takes a few steps:
+
+In your settings file, you’ll need to define MEDIA_ROOT as the full path to a directory where you’d like Django to store uploaded files. (For performance, these files are not stored in the database.) Define MEDIA_URL as the base public URL of that directory. Make sure that this directory is writable by the Web server’s user account.
+Add the FileField or ImageField to your model, defining the upload_to option to specify a subdirectory of MEDIA_ROOT to use for uploaded files.
+All that will be stored in your database is a path to the file (relative to MEDIA_ROOT). You’ll most likely want to use the convenience url attribute provided by Django. For example, if your ImageField is called mug_shot, you can get the absolute path to your image in a template with {{ object.mug_shot.url }}.
+For example, say your MEDIA_ROOT is set to '/home/media', and upload_to is set to 'photos/%Y/%m/%d'. The '%Y/%m/%d' part of upload_to is strftime() formatting; '%Y' is the four-digit year, '%m' is the two-digit month and '%d' is the two-digit day. If you upload a file on Jan. 15, 2007, it will be saved in the directory /home/media/photos/2007/01/15.
+
+If you wanted to retrieve the uploaded file’s on-disk filename, or the file’s size, you could use the name and size attributes respectively; for more information on the available attributes and methods, see the File class reference and the Managing files topic guide.
+
+Note
+
+The file is saved as part of saving the model in the database, so the actual file name used on disk cannot be relied on until after the model has been saved.
+
+The uploaded file’s relative URL can be obtained using the url attribute. Internally, this calls the url() method of the underlying Storage class.
+
+Note that whenever you deal with uploaded files, you should pay close attention to where you’re uploading them and what type of files they are, to avoid security holes. Validate all uploaded files so that you’re sure the files are what you think they are. For example, if you blindly let somebody upload files, without validation, to a directory that’s within your Web server’s document root, then somebody could upload a CGI or PHP script and execute that script by visiting its URL on your site. Don’t allow that.
+
+Also note that even an uploaded HTML file, since it can be executed by the browser (though not by the server), can pose security threats that are equivalent to XSS or CSRF attacks.
+
+FileField instances are created in your database as varchar columns with a default max length of 100 characters. As with other fields, you can change the maximum length using the max_length argument.
+
+FloatField¶
+class FloatField(**options)¶
+A floating-point number represented in Python by a float instance.
+
+The default form widget for this field is a NumberInput when localize is False or TextInput otherwise.
+
+FloatField vs. DecimalField:
+The FloatField class is sometimes mixed up with the DecimalField class. Although they both represent real numbers, they represent those numbers differently. FloatField uses Python’s float type internally, while DecimalField uses Python’s Decimal type. For information on the difference between the two, see Python’s documentation for the decimal module.
+
+ImageField:
+classImageField(upload_to=None, height_field=None, width_field=None, max_length=100, **options)¶
+Inherits all attributes and methods from FileField, but also validates that the uploaded object is a valid image.
+In addition to the special attributes that are available for FileField, an ImageField also has height and width attributes.
+To facilitate querying on those attributes, ImageField has two extra optional arguments:
+
+ImageField.height_field:
+Name of a model field which will be auto-populated with the height of the image each time the model instance is saved.
+
+ImageField.width_field:
+Name of a model field which will be auto-populated with the width of the image each time the model instance is saved.
+Requires the Pillow library.
+
+NullBooleanField:
+class NullBooleanField(**options)¶
+Like BooleanField with null=True.
+Deprecated since version 3.1:
+NullBooleanField is deprecated in favor of BooleanField(null=True).
+
+PositiveBigIntegerField:
+class PositiveBigIntegerField(**options)¶
+New in Django 3.1.
+Like a PositiveIntegerField, but only allows values under a certain (database-dependent) point. Values from 0 to 9223372036854775807 are safe in all databases supported by Django.
+
+PositiveIntegerField:
+class PositiveIntegerField(**options)¶
+Like an IntegerField, but must be either positive or zero (0). Values from 0 to 2147483647 are safe in all databases supported by Django. The value 0 is accepted for backward compatibility reasons.
+
+PositiveSmallIntegerField:
+class PositiveSmallIntegerField(**options)¶
+Like a PositiveIntegerField, but only allows values under a certain (database-dependent) point. Values from 0 to 32767 are safe in all databases supported by Django.
+
+SlugField:
+class SlugField(max_length=50, **options)¶
+Slug is a newspaper term. A slug is a short label for something, containing only letters, numbers, underscores or hyphens. They’re generally used in URLs.
+
+Like a CharField, you can specify max_length (read the note about database portability and max_length in that section, too). If max_length is not specified, Django will use a default length of 50.
+
+Implies setting Field.db_index to True.
+
+It is often useful to automatically prepopulate a SlugField based on the value of some other value. You can do this automatically in the admin using prepopulated_fields.
+
+It uses validate_slug or validate_unicode_slug for validation.
+
+SlugField.allow_unicode:
+If True, the field accepts Unicode letters in addition to ASCII letters. Defaults to False.
+
+SmallAutoField:
+class SmallAutoField(**options)¶
+New in Django 3.0.
+Like an AutoField, but only allows values under a certain (database-dependent) limit. Values from 1 to 32767 are safe in all databases supported by Django.
+
+SmallIntegerField:
+class SmallIntegerField(**options)¶
+Like an IntegerField, but only allows values under a certain (database-dependent) point. Values from -32768 to 32767 are safe in all databases supported by Django.
+
+TextField:
+class TextField(**options)¶
+A large text field. The default form widget for this field is a Textarea.
+
+If you specify a max_length attribute, it will be reflected in the Textarea widget of the auto-generated form field. However it is not enforced at the model or database level. Use a CharField for that.
+
+TimeField:
+class TimeField(auto_now=False, auto_now_add=False, **options)¶
+A time, represented in Python by a datetime.time instance. Accepts the same auto-population options as DateField.
+
+The default form widget for this field is a TimeInput. The admin adds some JavaScript shortcuts.
+
+URLField:
+class URLField(max_length=200, **options)¶
+A CharField for a URL, validated by URLValidator.
+The default form widget for this field is a URLInput.
+Like all CharField subclasses, URLField takes the optional max_length argument. If you don’t specify max_length, a default of 200 is used.
+
+UUIDField:
+class UUIDField(**options)¶
+A field for storing universally unique identifiers. Uses Python’s UUID class. When used on PostgreSQL, this stores in a uuid datatype, otherwise in a char(32).
+
+Universally unique identifiers are a good alternative to AutoField for primary_key. The database will not generate the UUID for you, so it is recommended to use default:
+
+Relationship fields:
+Django also defines a set of fields that represent relations.
+
+ForeignKey:
+class ForeignKey(to, on_delete, **options)¶
+A many-to-one relationship. Requires two positional arguments: the class to which the model is related and the on_delete option.
+To create a recursive relationship – an object that has a many-to-one relationship with itself – use models.ForeignKey('self', on_delete=models.CASCADE).
+
+ManyToManyField:
+class ManyToManyField(to, **options)¶
+A many-to-many relationship. Requires a positional argument: the class to which the model is related, which works exactly the same as it does for ForeignKey, including recursive and lazy relationships.
+Related objects can be added, removed, or created with the field’s RelatedManager.
+OneToOneField:
+class OneToOneField(to, on_delete, parent_link=False, **options)
+A one-to-one relationship. Conceptually, this is similar to a ForeignKey with unique=True, but the “reverse” side of the relation will directly return a single object.
+This is most useful as the primary key of a model which “extends” another model in some way; Multi-table inheritance is implemented by adding an implicit one-to-one relation from the child model to the parent model, for example.
+One positional argument is required: the class to which the model will be related. This works exactly the same as it does for ForeignKey, including all the options reg	arding recursive and lazy relationships.
+If you do not specify the related_name argument for the OneToOneField, Django will use the lowercase name of the current model as default value.
+Making queries:
+Once you’ve created your data models, Django automatically gives you a database-abstraction API that lets you create, retrieve, update and delete objects.
+Creating objects:
+from blog.models import Blog
+b = Blog(name='Beatles Blog', tagline='All the latest Beatles news.').save()
+Model.save(force_insert=False,force_update=False,using=DEFAULT_DB_ALIAS, update_fields=None)
+Retrieving all objects:
+The simplest way to retrieve objects from a table is to get all of them. To do this, use the all() method on a Manager:
+all_entries = Entry.objects.all()
+The all() method returns a QuerySet of all the objects in the database.
+Retrieving specific objects with filters::
+filter(**kwargs)
+Returns a new QuerySet containing objects that match the given lookup parameters.
+Entry.objects.filter(pub_date__year=2006)
+Entry.objects.all().filter(pub_date__year=2006)
+exclude(**kwargs)
+Returns a new QuerySet containing objects that do not match the given lookup parameters.
+The lookup parameters (**kwargs in the above function definitions) should be in the format described in Field lookups below.
+
+Chaining filters:
+The result of refining a QuerySet is itself a QuerySet, so it’s possible to chain refinements together. For example:
+
+Entry.objects.filter(  headline__startswith='What').exclude( pub_date__te=datetime.date.today()).filter(pub_date__gte=datetime.date(2005,1,30) )
+
+Retrieving a single object with get():
+filter() will always give you a QuerySet, even if only a single object matches the query - in this case, it will be a QuerySet containing a single element.
+If you know there is only one object that matches your query, you can use the get() method on a Manager which returns the object directly:
+one_entry = Entry.objects.get(pk=1)
+Note::that there is a difference between using get(), and using filter() with a slice of [0]. If there are no results that match the query, get() will raise a DoesNotExist exception. This exception is an attribute of the model class that the query is being performed on - so in the code above, if there is no Entry object with a primary key of 1, Django will raise Entry.DoesNotExist.
+Similarly, Django will complain if more than one item matches the get() query. In this case, it will raise MultipleObjectsReturned, which again is an attribute of the model class itself.
+annotate():
+annotate(*args, **kwargs)
+Annotates each object in the QuerySet with the provided list of query expressions. An expression may be a simple value, a reference to a field on the model (or any related models), or an aggregate expression (averages, sums, etc.) that has been computed over the objects that are related to the objects in the QuerySet.
+Each argument to annotate() is an annotation that will be added to each object in the QuerySet that is returned.
+The aggregation functions that are provided by Django are described in Aggregation Functions below.
+Annotations specified using keyword arguments will use the keyword as the alias for the annotation. Anonymous arguments will have an alias generated for them based upon the name of the aggregate function and the model field that is being aggregated. Only aggregate expressions that reference a single field can be anonymous arguments. Everything else must be a keyword argument.
+
+order_by()::
+order_by(*fields)¶
+By default, results returned by a QuerySet are ordered by the ordering tuple given by the ordering option in the model’s Meta. You can override this on a per-QuerySet basis by using the order_by method.
+Entry.objects.filter(pub_date__year=2005).order_by('-pub_date', 'headline')
+The result above will be ordered by pub_date descending, then by headline ascending. The negative sign in front of "-pub_date" indicates descending order. Ascending order is implied. To order randomly, use "?", like so:
+
+reverse()::
+reverse()
+Use the reverse() method to reverse the order in which a queryset’s elements are returned. Calling reverse() a second time restores the ordering back to the normal direction.
+To retrieve the “last” five items in a queryset, you could do this:
+my_queryset.reverse()[:5]
+
+distinct()::
+distinct(*fields)¶
+Returns a new QuerySet that uses SELECT DISTINCT in its SQL query. This eliminates duplicate rows from the query results.
+
+By default, a QuerySet will not eliminate duplicate rows. In practice, this is rarely a problem, because simple queries such as Blog.objects.all() don’t introduce the possibility of duplicate result rows. However, if your query spans multiple tables, it’s possible to get duplicate results when a QuerySet is evaluated. That’s when you’d use distinct().
+values()::
+values(*fields, **expressions)¶
+Returns a QuerySet that returns dictionaries, rather than model instances, when used as an iterable.
+Each of those dictionaries represents an object, with the keys corresponding to the attribute names of model objects.
+This example compares the dictionaries of values() with the normal model objects:
+Blog.objects.filter(name__startswith='Beatles')
+<QuerySet [<Blog: Beatles Blog>]>
+
+# This list contains a dictionary.
+>>> Blog.objects.filter(name__startswith='Beatles').values()
+<QuerySet [{'id': 1, 'name': 'Beatles Blog', 'tagline': 'All the latest Beatles news.'}]>
+
+values_list()::
+values_list(*fields, flat=False, named=False)
+This is similar to values() except that instead of returning dictionaries, it returns tuples when iterated over. Each tuple contains the value from the respective field or expression passed into the values_list() call — so the first item is the first field, etc. For example:
+
+>>> Entry.objects.values_list('id', 'headline')
+<QuerySet [(1, 'First entry'), ...]>
+>>> from django.db.models.functions import Lower
+>>> Entry.objects.values_list('id', Lower('headline'))
+<QuerySet [(1, 'first entry'), ...]>
+
+
+union():
+union(*other_qs, all=False)
+Uses SQL’s UNION operator to combine the results of two or more QuerySets. For example:
+>>> qs1.union(qs2, qs3)
+intersection()::
+intersection(*other_qs)
+Uses SQL’s INTERSECT operator to return the shared elements of two or more QuerySets. For example:
+>>> qs1.intersection(qs2, qs3)
+
+select_related()::
+select_related(*fields)
+Returns a QuerySet that will “follow” foreign-key relationships, selecting additional related-object data when it executes its query. This is a performance booster which results in a single more complex query but means later use of foreign-key relationships won’t require database queries.
+
+prefetch_related()::
+prefetch_related(*lookups)
+Returns a QuerySet that will automatically retrieve, in a single batch, related objects for each of the specified lookups.
+This has a similar purpose to select_related, in that both are designed to stop the deluge of database queries that is caused by accessing related objects, but the strategy is quite different.
+select_related works by creating an SQL join and including the fields of the related object in the SELECT statement. For this reason, select_related gets the related objects in the same database query. However, to avoid the much larger result set that would result from joining across a ‘many’ relationship, select_related is limited to single-valued relationships - foreign key and one-to-one.
+prefetch_related, on the other hand, does a separate lookup for each relationship, and does the ‘joining’ in Python. This allows it to prefetch many-to-many and many-to-one objects, which cannot be done using select_related, in addition to the foreign key and one-to-one relationships that are supported by select_related. It also supports prefetching of GenericRelation and GenericForeignKey, however, it must be restricted to a homogeneous set of results. For example, prefetching objects referenced by a GenericForeignKey is only supported if the query is restricted to one ContentType.
+
+only()::
+only(*fields)¶
+The only() method is more or less the opposite of defer(). You call it with the fields that should not be deferred when retrieving a model. If you have a model where almost all the fields need to be deferred, using only() to specify the complementary set of fields can result in simpler code.
+Suppose you have a model with fields name, age and biography. The following two querysets are the same, in terms of deferred fields:
+Person.objects.defer("age", "biography")
+Person.objects.only("name")
+Whenever you call only() it replaces the set of fields to load immediately. The method’s name is mnemonic: only those fields are loaded immediately; the remainder are deferred. Thus, successive calls to only() result in only the final fields being considered:
+The view layer::
+Django has the concept of “views” to encapsulate the logic responsible for processing a user’s request and for returning the response. Find all you need to know about views via the links below:
+render():
+render(request, template_name, context=None, content_type=None, status=202, using=None)
+Combines a given template with a given context dictionary and returns an HttpResponse object with that rendered text.
+Django does not provide a shortcut function which returns a TemplateResponse because the constructor of TemplateResponse offers the same level of convenience as render().
+Required arguments:
+request:
+The request object used to generate this response.
+template_name:
+The full name of a template to use or sequence of template names. If a sequence is given, the first template that exists will be used
+Optional arguments:
+context:
+A dictionary of values to add to the template context. By default, this is an empty dictionary. If a value in the dictionary is callable, the view will call it just before rendering the template.
+content_type:
+The MIME type to use for the resulting document. Defaults to 'text/html'.
+status:
+The status code for the response. Defaults to 200.
+using:
+The NAME of a template engine to use for loading the template.
+
+
+redirect():
+redirect(to, *args, permanent=False, **kwargs)¶
+Returns an HttpResponseRedirect to the appropriate URL for the arguments passed.
+The arguments could be:
+A model: the model’s get_absolute_url() function will be called.
+A view name, possibly with arguments: reverse() will be used to reverse-resolve the name.
+An absolute or relative URL, which will be used as-is for the redirect location.
+By default issues a temporary redirect; pass permanent=True to issue a permanent redirect.
+
+Built-in class-based views API::
+Class-based views API reference. For introductory material, see the Class-based views topic guide.
+
+Base views:
+•View
+•TemplateView
+•RedirectView
+Generic display views
+•DetailView
+•ListView
+•Generic editing views
+•FormView
+•CreateView
+•UpdateView
+•DeleteView
+Class-based views mixins:
+•Simple mixins
+•ContextMixin
+•TemplateResponseMixin
+•Single object mixins
+•SingleObjectMixin
+•SingleObjectTemplateResponseMixin
+•Multiple object mixins
+•MultipleObjectMixin
+•MultipleObjectTemplateResponseMixin
+•Editing mixins
+•FormMixin
+•ModelFormMixin
+Simple generic views:
+•View
+•TemplateView
+•RedirectView
+•DetailView
+•ListView
+•Editing views
+•FormView
+•CreateView
+•UpdateView
+•DeleteView
+ Request and response objects::
+Quick overview:
+Django uses request and response objects to pass state through the system.
+When a page is requested, Django creates an HttpRequest object that contains metadata about the request. Then Django loads the appropriate view, passing the HttpRequest as the first argument to the view function. Each view is responsible for returning an HttpResponse object.
+This document explains the APIs for HttpRequest and HttpResponse objects, which are defined in the django.http module.
+
+
+Outputting CSV with Django:
+Using the Python CSV library¶
+Python comes with a CSV library, csv. The key to using it with Django is that the csv module’s CSV-creation capability acts on file-like objects, and Django’s HttpResponse objects are file-like objects.
+Here’s an example:
+
+import csv
+from django.http import HttpResponse
+
+def some_view(request):
+    # Create the HttpResponse object with the appropriate CSV header.
+    response = HttpResponse(content_type='text/csv')
+    response['ContentDisposition']='attachment;filename="somefilename.csv"'
+    writer = csv.writer(response)
+    writer.writerow(['First row', 'Foo', 'Bar', 'Baz'])
+    writer.writerow(['Second row', 'A', 'B', 'C', '"Testing"', "Here's a quote"])
+
+    return response
+                                Forms
+Django provides a rich framework to facilitate the creation of forms and the manipulation of form data.
+GET and POST:
+•GET and POST are the only HTTP methods to use when dealing with forms.
+•Django’s login form is returned using the POST method, in which the browser bundles up the form data, encodes it for transmission, sends it to the server, and then receives back its response.
+•GET and POST are typically used for different purposes.
+•Any request that could be used to change the state of the system - for example, a request that makes changes in the database - should use POST. GET should be used only for requests that do not affect the state of the system.
+•GET would also be unsuitable for a password form, because the password would appear in the URL, and thus, also in browser history and server logs, all in plain text. Neither would it be suitable for large quantities of data, or for binary data, such as an image. A Web application that uses GET requests for admin forms is a security risk: it can be easy for an attacker to mimic a form’s request to gain access to sensitive parts of the system. POST, coupled with other protections like Django’s CSRF protection offers more control over access.
+•On the other hand, GET is suitable for things like a web search form, because the URLs that represent a GET request can easily be bookmarked, shared, or resubmitted.
+
+
+
+A Form instance has an is_valid() method, which runs validation routines for all its fields. When this method is called, if all fields contain valid data, it will:
+•return True
+•place the form’s data in its cleaned_data attribute.
+
+from django.http import HttpResponseRedirect
+from django.shortcuts import render
+from .forms import NameForm
+
+def get_name(request):
+    # if this is a POST request we need to process the form data
+    if request.method == 'POST':
+        # create a form instance and populate it with data from the request:
+        form = NameForm(request.POST)
+        # check whether it's valid:
+        if form.is_valid():
+            # process the data in form.cleaned_data as required
+            # ...
+            # redirect to a new URL:
+            return HttpResponseRedirect('/thanks/')
+    # if a GET (or any other method) we'll create a blank form
+    else:
+        form = NameForm()
+    return render(request, 'name.html', {'form': form})
+
+
+
+Django Exceptions:
+AppRegistryNotReady
+exception AppRegistryNotReady:
+This exception is raised when attempting to use models before the app loading process, which initializes the ORM, is complete.
+
+ObjectDoesNotExist:
+exception ObjectDoesNotExist::
+The base class for Model.DoesNotExist exceptions. A try/except for ObjectDoesNotExist will catch DoesNotExist exceptions for all models.
+EmptyResultSet:
+exception EmptyResultSet[source]¶
+EmptyResultSet may be raised during query generation if a query won’t return any results. Most Django projects won’t encounter this exception, but it might be useful for implementing custom lookups and expressions.
+
+FieldDoesNotExist:
+exception FieldDoesNotExist[source]¶
+The FieldDoesNotExist exception is raised by a model’s _meta.get_field() method when the requested field does not exist on the model or on the model’s parents.
+
+MultipleObjectsReturned:
+exception MultipleObjectsReturned[source]¶
+The base class for Model.MultipleObjectsReturned exceptions. A try/except for MultipleObjectsReturned will catch MultipleObjectsReturned exceptions for all models.
+
+See get().
+
+PermissionDenied:
+exception PermissionDenied[source]¶
+The PermissionDenied exception is raised when a user does not have permission to perform the action requested.
+
+ViewDoesNotExist:
+exception ViewDoesNotExist[source]¶
+The ViewDoesNotExist exception is raised by django.urls when a requested view does not exist.
+
+MiddlewareNotUsed:
+exception MiddlewareNotUsed[source]¶
+The MiddlewareNotUsed exception is raised when a middleware is not used in the server configuration.
+
+ImproperlyConfigured:
+exception ImproperlyConfigured[source]¶
+The ImproperlyConfigured exception is raised when Django is somehow improperly configured – for example, if a value in settings.py is incorrect or unparseable.
+
+FieldError:
+exception FieldError[source]¶
+The FieldError exception is raised when there is a problem with a model field. This can happen for several reasons:
+
+A field in a model clashes with a field of the same name from an abstract base class
+An infinite loop is caused by ordering
+A keyword cannot be parsed from the filter parameters
+A field cannot be determined from a keyword in the query parameters
+A join is not permitted on the specified field
+A field name is invalid
+A query contains invalid order_by arguments
+ValidationError:
+exception ValidationError[source]¶
+The ValidationError exception is raised when data fails form or model field validation. For more information about validation, see Form and Field Validation, Model Field Validation and the Validator Reference.
+
+NON_FIELD_ERRORS¶
+NON_FIELD_ERRORS:
+ValidationErrors that don’t belong to a particular field in a form or model are classified as NON_FIELD_ERRORS. This constant is used as a key in dictionaries that otherwise map fields to their respective list of errors.
+
+
+django-admin and manage.py::
+django-admin is Django’s command-line utility for administrative tasks. This document outlines all it can do.
+In addition, manage.py is automatically created in each Django project. It does the same thing as django-admin but also sets the DJANGO_SETTINGS_MODULE environment variable so that it points to your project’s settings.py file.
+The django-admin script should be on your system path if you installed Django via pip. If it’s not in your path, ensure you have your virtual environment activated.
+Generally, when working on a single Django project, it’s easier to use manage.py than django-admin. If you need to switch between multiple Django settings files, use django-admin with DJANGO_SETTINGS_MODULE or the --settings command line option.
+The command-line examples throughout this document use django-admin to be consistent, but any example can use manage.py or python -m django just as well.
+
+                    User authentication in Django
+Django comes with a user authentication system. It handles user accounts, groups, permissions and cookie-based user sessions.
+The Django authentication system handles both authentication and authorization. Briefly, authentication verifies a user is who they claim to be, and authorization determines what an authenticated user is allowed to do. Here the term authentication is used to refer to both tasks.
+
+The auth system consists of:
+•Users.
+•Permissions: Binary (yes/no) flags designating whether a user may perform a certain task.
+•Groups: A generic way of applying labels and permissions to more than one user.
+•A configurable password hashing system
+•Forms and view tools for logging in users, or restricting content
+•A pluggable backend system
+The authentication system in Django aims to be very generic and doesn’t provide some features commonly found in web authentication systems. Solutions for some of these common problems have been implemented in third-party packages:
+•Password strength checking
+•Throttling of login attempts
+•Authentication against third-parties (OAuth, for example)
+•Object-level permissions
+
+Creating users::
+The most direct way to create users is to use the included create_user() helper function:
+from django.contrib.auth.models import User
+user = User.objects.create_user('john', 'lennon@thebeatles.com', 'johnpassword')
+# At this point, user is a User object that has already been saved
+# to the database. You can continue to change its attributes
+# if you want to change other fields.
+>>> user.last_name = 'Lennon'
+>>> user.save()
+
+Changing passwords¶
+Django does not store raw (clear text) passwords on the user model, but only a hash (see documentation of how passwords are managed for full details). Because of this, do not attempt to manipulate the password attribute of the user directly. This is why a helper function is used when creating a user.
+
+To change a user’s password, you have several options:
+manage.py changepassword *username* offers a method of changing a user’s password from the command line. It prompts you to change the password of a given user which you must enter twice. If they both match, the new password will be changed immediately. If you do not supply a user, the command will attempt to change the password whose username matches the current system user.
+You can also change a password programmatically, using set_password():
+>>> from django.contrib.auth.models import User
+>>> u = User.objects.get(username='john')
+>>> u.set_password('new password')
+>>> u.save()
+
+
+Authenticating users::
+authenticate(request=None, **credentials)
+Use authenticate() to verify a set of credentials. It takes credentials as keyword arguments, username and password for the default case, checks them against each authentication backend, and returns a User object if the credentials are valid for a backend. If the credentials aren’t valid for any backend or if a backend raises PermissionDenied, it returns None. For example:
+from django.contrib.auth import authenticate
+user = authenticate(username='john', password='secret')
+if user is not None:
+    # A backend authenticated the credentials
+else:
+    # No backend authenticated the credentials
+request is an optional HttpRequest which is passed on the authenticate() method of the authentication backends.
+
+
+Authentication in Web requests:
+Django uses sessions and middleware to hook the authentication system into request objects.
+These provide a request.user attribute on every request which represents the current user. If the current user has not logged in, this attribute will be set to an instance of AnonymousUser, otherwise it will be an instance of User.
+You can tell them apart with is_authenticated, like so:
+
+if request.user.is_authenticated:
+    # Do something for authenticated users.
+    ...
+else:
+    # Do something for anonymous users.
+    ...
+
+
+
+How to log a user in::
+If you have an authenticated user you want to attach to the current session - this is done with a login() function.
+login(request, user, backend=None)
+To log a user in, from a view, use login(). It takes an HttpRequest object and a User object. login() saves the user’s ID in the session, using Django’s session framework.
+Note that any data set during the anonymous session is retained in the session after a user logs in.
+This example shows how you might use both authenticate() and login():
+
+from django.contrib.auth import authenticate, login
+
+def my_view(request):
+    username = request.POST['username']
+    password = request.POST['password']
+    user = authenticate(request, username=username, password=password)
+    if user is not None:
+        login(request, user)
+        # Redirect to a success page.
+        ...
+    else:
+        # Return an 'invalid login' error message.
+        ...
+
+How to log a user out::
+logout(request)
+To log out a user who has been logged in via django.contrib.auth.login(), use django.contrib.auth.logout() within your view. It takes an HttpRequest object and has no return value. Example:
+
+from django.contrib.auth import logout
+
+def logout_view(request):
+    logout(request)
+    # Redirect to a success page.
+Note that logout() doesn’t throw any errors if the user wasn’t logged in.
+
+When you call logout(), the session data for the current request is completely cleaned out. All existing data is removed. This is to prevent another person from using the same Web browser to log in and have access to the previous user’s session data. If you want to put anything into the session that will be available to the user immediately after logging out,
+
+Limiting access to logged-in users::
+The raw way¶
+The raw way to limit access to pages is to check request.user.is_authenticated and either redirect to a login page:
+from django.conf import settings
+from django.shortcuts import redirect
+
+def my_view(request):
+    if not request.user.is_authenticated:
+        return redirect('%s?next=%s' % (settings.LOGIN_URL, request.path))
+    # ...
+…or display an error message:
+
+from django.shortcuts import render
+
+def my_view(request):
+    if not request.user.is_authenticated:
+        return render(request, 'myapp/login_error.html')
+    # ...
+
+                        Django’s cache framework
+hat’s where caching comes in.
+
+To cache something is to save the result of an expensive calculation so that you don’t have to perform the calculation next time. Here’s some pseudocode explaining how this would work for a dynamically generated Web page:
+
+given a URL, try finding that page in the cache
+if the page is in the cache:
+    return the cached page
+else:
+    generate the page
+    save the generated page in the cache (for next time)
+    return the generated page
+
+Setting up the cache::
+The cache system requires a small amount of setup. Namely, you have to tell it where your cached data should live – whether in a database, on the filesystem or directly in memory. This is an important decision that affects your cache’s performance; yes, some cache types are faster than others.
+
+Your cache preference goes in the CACHES setting in your settings file. Here’s an explanation of all available values for CACHES.
+
+In this example, Memcached is running on localhost (127.0.0.1) port 11211, using the python-memcached binding:
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
+        'LOCATION': '127.0.0.1:11211',
+    }
+}
+
+in this example, Memcached is available through a local Unix socket file /tmp/memcached.sock using the python-memcached binding:
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
+        'LOCATION': 'unix:/tmp/memcached.sock',
+    }
+}
+
+Database caching¶
+Django can store its cached data in your database. This works best if you’ve got a fast, well-indexed database server.
+
+To use a database table as your cache backend:
+Set BACKEND to django.core.cache.backends.db.DatabaseCache
+Set LOCATION to tablename, the name of the database table. This name can be whatever you want, as long as it’s a valid table name that’s not already being used in your database.
+In this example, the cache table’s name is my_cache_table:
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+        'LOCATION': 'my_cache_table',
+    }
+}
+
+
+before using the database cache, you must create the cache table with this command:
+python manage.py createcachetable
+This creates a table in your database that is in the proper format that Django’s database-cache system expects. The name of the table is taken from LOCATION.
+If you are using multiple database caches, createcachetable creates one table for each cache.
+If you are using multiple databases, createcachetable observes the allow_migrate() method of your database routers (see below).
+Like migrate, createcachetable won’t touch an existing table. It will only create missing tables.
+To print the SQL that would be run, rather than run it, use the createcachetable --dry-run option.
+Cache arguments::
+Each cache backend can be given additional arguments to control caching behavior. These arguments are provided as additional keys in the CACHES setting. Valid arguments are as follows:
+TIMEOUT: The default timeout, in seconds, to use for the cache. This argument defaults to 300 seconds (5 minutes). You can set TIMEOUT to None so that, by default, cache keys never expire. A value of 0 causes keys to immediately expire (effectively “don’t cache”).
+
+OPTIONS: Any options that should be passed to the cache backend. The list of valid options will vary with each backend, and cache backends backed by a third-party library will pass their options directly to the underlying cache library.
+
+Cache backends that implement their own culling strategy (i.e., the locmem, filesystem and database backends) will honor the following options:
+
+MAX_ENTRIES: The maximum number of entries allowed in the cache before old values are deleted. This argument defaults to 300.
+
+CULL_FREQUENCY: The fraction of entries that are culled when MAX_ENTRIES is reached. The actual ratio is 1 / CULL_FREQUENCY, so set CULL_FREQUENCY to 2 to cull half the entries when MAX_ENTRIES is reached. This argument should be an integer and defaults to 3.
+
+A value of 0 for CULL_FREQUENCY means that the entire cache will be dumped when MAX_ENTRIES is reached. On some backends (database in particular) this makes culling much faster at the expense of more cache misses.
+
+Memcached backends pass the contents of OPTIONS as keyword arguments to the client constructors, allowing for more advanced control of client behavior. For example usage, see below.
+
+KEY_PREFIX: A string that will be automatically included (prepended by default) to all cache keys used by the Django server.
+
+See the cache documentation for more information.
+
+VERSION: The default version number for cache keys generated by the Django server.
+
+See the cache documentation for more information.
+
+KEY_FUNCTION A string containing a dotted path to a function that defines how to compose a prefix, version and key into a final cache key.
+See the cache documentation for more information.
+In this example, a filesystem backend is being configured with a timeout of 60 seconds, and a maximum capacity of 1000 items:
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
+        'LOCATION': '/var/tmp/django_cache',
+        'TIMEOUT': 60,
+        'OPTIONS': {
+            'MAX_ENTRIES': 1000
+        }
+    }
+}
+Here’s an example configuration for a python-memcached based backend with an object size limit of 2MB:
+
+CACHES = {
+    'default': {
+        'BACKEND': 'django.core.cache.backends.memcached.MemcachedCache',
+        'LOCATION': '127.0.0.1:11211',
+        'OPTIONS': {
+            'server_max_value_length': 1024 * 1024 * 2,
+        }
+    }
+}
+
+
+
+The per-view cache¶
+django.views.decorators.cache.cache_page()¶
+A more granular way to use the caching framework is by caching the output of individual views. django.views.decorators.cache defines a cache_page decorator that will automatically cache the view’s response for you:
+
+from django.views.decorators.cache import cache_page
+
+@cache_page(60 * 15)
+def my_view(request):
+    ...
+cache_page takes a single argument: the cache timeout, in seconds. In the above example, the result of the my_view() view will be cached for 15 minutes. (Note that we’ve written it as 60 * 15 for the purpose of readability. 60 * 15 will be evaluated to 900 – that is, 15 minutes multiplied by 60 seconds per minute.)
+
+urlpatterns = [
+    path('foo/<int:code>/', my_view),
+]
+
+Sending email::
+
+send_mail():
+send_mail(subject, message, from_email, recipient_list, fail_silently=False, auth_user=None, auth_password=None, connection=None, html_message=None)¶
+In most cases, you can send email using django.core.mail.send_mail().
+
+The subject, message, from_email and recipient_list parameters are required.
+
+subject: A string.
+message: A string.
+from_email: A string. If None, Django will use the value of the DEFAULT_FROM_EMAIL setting.
+recipient_list: A list of strings, each an email address. Each member of recipient_list will see the other recipients in the “To:” field of the email message.
+fail_silently: A boolean. When it’s False, send_mail() will raise an smtplib.SMTPException if an error occurs. See the smtplib docs for a list of possible exceptions, all of which are subclasses of SMTPException.
+auth_user: The optional username to use to authenticate to the SMTP server. If this isn’t provided, Django will use the value of the EMAIL_HOST_USER setting.
+auth_password: The optional password to use to authenticate to the SMTP server. If this isn’t provided, Django will use the value of the EMAIL_HOST_PASSWORD setting.
+connection: The optional email backend to use to send the mail. If unspecified, an instance of the default backend will be used. See the documentation on Email backends for more details.
+html_message: If html_message is provided, the resulting email will be a multipart/alternative email with message as the text/plain content type and html_message as the text/html content type.
+The return value will be the number of successfully delivered messages (which can be 0 or 1 since it can only send one message).
+
+send_mass_mail():
+send_mass_mail(datatuple, fail_silently=False, auth_user=None, auth_password=None, connection=None)¶
+django.core.mail.send_mass_mail() is intended to handle mass emailing.
+datatuple is a tuple in which each element is in this format:
+(subject, message, from_email, recipient_list)
+fail_silently, auth_user and auth_password have the same functions as in send_mail().
+Each separate element of datatuple results in a separate email message. As in send_mail(), recipients in the same recipient_list will all see the other addresses in the email messages’ “To:” field.
+For example, the following code would send two different messages to two different sets of recipients; however, only one connection to the mail server would be opened:
+message1 = ('Subject here', 'Here is the message', 'from@example.com', ['first@example.com', 'other@example.com'])
+message2 = ('Another Subject', 'Here is another message', 'from@example.com', ['second@test.com'])
+send_mass_mail((message1, message2), fail_silently=False)
+The return value will be the number of successfully delivered messages.
+
+send_mass_mail() vs. send_mail()::
+The main difference between send_mass_mail() and send_mail() is that send_mail() opens a connection to the mail server each time it’s executed, while send_mass_mail() uses a single connection for all of its messages. This makes send_mass_mail() slightly more efficient.
+
+
+mail_admins()::
+mail_admins(subject, message, fail_silently=False, connection=None, html_message=None)¶
+django.core.mail.mail_admins() is a shortcut for sending an email to the site admins, as defined in the ADMINS setting.
+mail_admins() prefixes the subject with the value of the EMAIL_SUBJECT_PREFIX setting, which is "[Django] " by default.
+The “From:” header of the email will be the value of the SERVER_EMAIL setting.
+This method exists for convenience and readability.
+If html_message is provided, the resulting email will be a multipart/alternative email with message as the text/plain content type and html_message as the text/html content type.
+datatuple = (
+    ('Subject', 'Message.', 'from@example.com', ['john@example.com']),
+    ('Subject', 'Message.', 'from@example.com', ['jane@example.com']),
+)
+from django.http import HttpResponse, HttpResponseRedirect
+
+def send_email(request):
+    subject = request.POST.get('subject', '')
+    message = request.POST.get('message', '')
+    from_email = request.POST.get('from_email', '')
+    if subject and message and from_email:
+        try:
+            send_mail(subject, message, from_email, ['admin@example.com'])
+        except BadHeaderError:
+            return HttpResponse('Invalid header found.')
+        return HttpResponseRedirect('/contact/thanks/')
+    else:
+        # In reality we'd use a form class
+        # to get proper validation errors.
+        return HttpResponse('Make sure all fields are entered and valid.')
+
+
+attach(): creates a new file attachment and adds it to the message. There are two ways to call attach():
+You can pass it a single argument that is a MIMEBase instance. This will be inserted directly into the resulting message.
+Alternatively, you can pass attach() three arguments: filename, content and mimetype. filename is the name of the file attachment as it will appear in the email, content is the data that will be contained inside the attachment and mimetype is the optional MIME type for the attachment. If you omit mimetype, the MIME content type will be guessed from the filename of the attachment.
+
+For example:
+message.attach('design.png', img_data, 'image/png')
+
+
+
+
+Serializing Django objects::
+Django’s serialization framework provides a mechanism for “translating” Django models into other formats. Usually these other formats will be text-based and used for sending Django data over a wire, but it’s possible for a serializer to handle any format (text-based or not).
+
+Serializing data::
+At the highest level, you can serialize data like this:
+from django.core import serializers
+data = serializers.serialize("xml", SomeModel.objects.all())
+Note:Actually, the second argument can be any iterator that yields Django model instances, but it’ll almost always be a QuerySets
+
+You can also use a serializer object directly:
+
+XMLSerializer = serializers.get_serializer("xml")
+xml_serializer = XMLSerializer()
+xml_serializer.serialize(queryset)
+data = xml_serializer.getvalue()
+Subset of fields:
+If you only want a subset of fields to be serialized, you can specify a fields argument to the serializer:
+from django.core import serializers
+data = serializers.serialize(
+'xml', SomeModel.objects.all(), fields=('name','size')
+)
+
+
+Deserializing data:
+Deserializing data is very similar to serializing it:
+for obj in serializers.deserialize("xml", data):
+    do_something_with(obj)
+As you can see, the deserialize function takes the same format argument as serialize, a string or stream of data, and returns an iterator.
+However, here it gets slightly complicated. The objects returned by the deserialize iterator aren’t regular Django objects. Instead, they are special DeserializedObject instances that wrap a created – but unsaved – object and any associated relationship data.
+Calling DeserializedObject.save() saves the object to the database.
+
+
+
+                        Managers::
+class Manager:
+A Manager is the interface through which database query operations are provided to Django models. At least one Manager exists for every model in a Django application.
+The way Manager classes work is documented in Making queries; this document specifically touches on model options that customize Manager behavior.
+Custom managers:
+You can use a custom Manager in a particular model by extending the base Manager class and instantiating your custom Manager in your model.
+There are two reasons you might want to customize a Manager: to add extra Manager methods, and/or to modify the initial QuerySet the Manager returns.
+example1)
+Adding extra manager methods:
+Adding extra Manager methods is the preferred way to add “table-level” functionality to your models. (For “row-level” functionality – i.e., functions that act on a single instance of a model object – use Model methods, not custom Manager methods.)
+A custom Manager method can return anything you want. It doesn’t have to return a QuerySet.
+For example, this custom Manager offers a method with_counts(), which returns a list of all OpinionPoll objects, each with an extra num_responses attribute that is the result of an aggregate query:
+
+from django.db import models
+
+class PollManager(models.Manager):
+    def with_counts(self):
+        from django.db import connection
+        with connection.cursor() as cursor:
+            cursor.execute("""
+                SELECT p.id, p.question, p.poll_date, COUNT(*)
+                FROM polls_opinionpoll p, polls_response r
+                WHERE p.id = r.poll_id
+                GROUP BY p.id, p.question, p.poll_date
+                ORDER BY p.poll_date DESC""")
+            result_list = []
+            for row in cursor.fetchall():
+                p = self.model(id=row[0], question=row[1], poll_date=row[2])
+                p.num_responses = row[3]
+                result_list.append(p)
+        return result_list
+
+class OpinionPoll(models.Model):
+    question = models.CharField(max_length=200)
+    poll_date = models.DateField()
+    objects = PollManager()
+
+class Response(models.Model):
+    poll = models.ForeignKey(OpinionPoll, on_delete=models.CASCADE)
+    person_name = models.CharField(max_length=50)
+    response = models.TextField()
+With this example, you’d use OpinionPoll.objects.with_counts() to return that list of OpinionPoll objects with num_responses attributes.
+
+example2)
+from django.contrib.auth.models import (
+AbstractBaseUser,BaseUserManager
+)
+class UserManager(BaseUserManager):
+    def create_user(self,email,full_name,password=None,is_staff=False,is_active=True,is_admin=False):
+        if not email:
+            raise ValueError("User must have an email address")
+        if not password:
+            raise ValueError("User must have password")
+        if not full_name:
+            raise ValueError("Full name must be there")
+        user_obj=self.model(
+            email=self.normalize_email(email),
+            full_name=full_name
+        )
+        user_obj.set_password(password)
+        user_obj.staff=is_staff
+        user_obj.admin=is_admin
+        user_obj.active=is_active
+        user_obj.save(using=self.db)
+        return user_obj
+    def create_staffuser(self,email,full_name,password=None):
+        user=self.create_user(
+            email,
+            full_name,
+            password=password,
+            is_staff=True
+
+        )
+        return user
+
+    def create_superuser(self,email,full_name,password):
+         user=self.create_user(
+             email,
+             full_name,
+             password=password,
+
+             is_admin=True,
+             is_staff=True
+         )
+         return user
+
+
+
+
+class User(AbstractBaseUser):
+    email = models.EmailField(max_length=225,unique=True)
+    full_name=models.CharField(max_length=50)
+    active =models.BooleanField(default=True)
+    staff =models.BooleanField(default=False)
+    admin =models.BooleanField(default=False)
+    timestamp = models.DateTimeField(auto_now_add=True)
+    USERNAME_FIELD = 'email'
+    REQUIRED_FIELDS = ['full_name']
+    object=UserManager()
+    def __str__(self):
+        return self.email
+
+    def get_full_name(self):
+        return self.email
+
+    def get_short_name(self):
+        return self.email
+
+    def has_perm(self,perm,obj=None):
+        return True
+    def has_module_perms(self,app_lable):
+        return True
+
+
+
+    @property
+    def is_staff(self):
+        return self.staff
+
+    @property
+    def is_active(self):
+        return self.active
+
+    @property
+    def is_admin(self):
+        return self.admin
+
+
+Modifying a manager’s initial QuerySet:
+A Manager’s base QuerySet returns all objects in the system. For example, using this model:
+from django.db import models
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    author = models.CharField(max_length=50)
+…the statement Book.objects.all() will return all books in the database.
+
+You can override a Manager’s base QuerySet by overriding the Manager.get_queryset() method. get_queryset() should return a QuerySet with the properties you require.
+
+For example, the following model has two Managers – one that returns all objects, and one that returns only the books by Roald Dahl:
+
+# First, define the Manager subclass.
+class DahlBookManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(author='Roald Dahl')
+
+# Then hook it into the Book model explicitly.
+class Book(models.Model):
+    title = models.CharField(max_length=100)
+    author = models.CharField(max_length=50)
+
+    objects = models.Manager() # The default manager.
+    dahl_objects = DahlBookManager() # The Dahl-specific manager.
+
+•With this sample model, Book.objects.all() will return all books in the database, but Book.dahl_objects.all() will only return the ones written by Roald Dahl.
+•Because get_queryset() returns a QuerySet object, you can use filter(), exclude() and all the other QuerySet methods on it. So these statements are all legal:
+
+•Book.dahl_objects.all()
+•Book.dahl_objects.filter(title='Matilda')
+•Book.dahl_objects.count()
+
+
+
+This example also pointed out another interesting technique: using multiple managers on the same model. You can attach as many Manager() instances to a model as you’d like. This is a non-repetitive way to define common “filters” for your models.
+For example:
+class AuthorManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(role='A')
+class EditorManager(models.Manager):
+    def get_queryset(self):
+        return super().get_queryset().filter(role='E')
+
+class Person(models.Model):
+    first_name = models.CharField(max_length=50)
+    last_name = models.CharField(max_length=50)
+    role = models.CharField(max_length=1, choices=[('A', _('Author')), ('E', _('Editor'))])
+    people = models.Manager()
+    authors = AuthorManager()
+    editors = EditorManager()
+This example allows you to request Person.authors.all(), Person.editors.all(), and Person.people.all(), yielding predictable results.
+
+                    DJANGO ORM
+User:
+1)or queries:
+first name start with 'R' or last name start with 'D':
+queryset=user.objects.filter(first_name__startwith='R') | user.objects.filter(last_name__startwith='D')
+queryset=user.objects.filter(Q(first_name__startwith='R') | Q(last_name__startwith='D')) 
+queryset
+<QuerySet [<User: Ricky>, <User: Ritesh>, <User: Radha>, <User: Raghu>, <User: rishab>
+˓→]>
+ 2)AND queries:
+first name start with 'R' or last name start with 'D':
+           qs=user.objects.filter(first_name__startwith='R',last_name__startwith='d')
+queryset_1
+<QuerySet [<User: Ricky>, <User: Ritesh>, <User: rishab>]>
+3)NOT queries:
+you want to fetch all users with id NOT < 5. You need a NOT operation
+Django provides two options.
+• exclude(<condition>)  • filter(~Q(<condition>))
+          qs=user.objects.exclude(id__lt=5)
+
+3)UNION of two  querie sets from same or difff models:
+       The UNION operator is used to combine the result-set of two or more querysets. The querysets can be from the same
+or from different models. When they querysets are from different models, the fields and their datatypes should match
+
+q1=user.objects.filters(id__gte=5)
+q2=user.objects.filters(id__lte=9)
+
+q1.union(q2)
+
+The union operation can be performed only with the querysets having same fields and the datatypes. Hence our last
+union operation encountered error. You can do a union on two models as long as they have same fields or same subset
+of fields.
+Since Hero and Villain both have the name and gender, we can use values_list to limit the selected fields
+then do a union.
+
+
+Hero.objects.all().value_list("name","gender")
+.union(Viallain.objects.all().value_list("name","gender"))
+
+Say, we want to get first_name and last_name of all the users whose name starts with R. You do not want the fetch the other fields to reduce the work the DB has to do.
+
+
+queryset = User.objects.filter(
+first_name__startswith='R'
+).values('first_name', 'last_name')
+
+qus1)How to define two fields “unique” as couple?
+          class MyModel(models.Model):
+                 field1 = models.CharField(max_length=50)
+                 field2 = models.CharField(max_length=50)
+
+                 class Meta:
+                       unique_together = ('field1', 'field2',)
+                     
+
+                 class Volume(models.Model):
+    id = models.AutoField(primary_key=True)
+    journal_id = models.ForeignKey(Journals, db_column='jid', null=True, verbose_name="Journal")
+    volume_number = models.CharField('Volume Number', max_length=100)
+    comments = models.TextField('Comments', max_length=4000, blank=True)
+
+  class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=['journal_id', 'volume_number'], name='name of constraint')
+        ]
+
+                 Django Request-Response Cycle::
+
+
+Whenever a request comes into Django, it is handled by middlewares. When the Django server starts, the first thing it loads after settings.py is middlewares.
+
+The Request is processed by various middlewares one at a time. So, from the above list, when the request comes it will be passed through the security middleware. If it deems it to be unhealthy, then it will not let the request go any further.
+
+Otherwise, the authentication requests are handled by authentication middleware. That comes after 4 middleware classes that didn’t find how to handle that request.
+
+Once, our request is processed by these middlewares it is passed to the URL Router. The URL router simply extracts the URL from the request and will try to match it to defined urls.
+Once, we get a matching URL, the corresponding view function is called. The view function will get various attributes and other URL parameters. Also, the view function will be able to access files from the requests. These Requests are considered to be HttpRequest class objects. The requests module is a Python module that provides various methods for Request objects.
+
+Once, the view function has been executed, it’s time to give a response. The response is given in the form of HttpResponse. The response is not limited to that. The Response can be PDF, JSON, CSV. That is one of the features of Django. It provides built-in support to provide responses of various types. When the response is a render, it will look for the HTML. The HTML page to be the server is processed by Django Templating Engine. Once that completes, the Django simply sends the files as any server would. That response will contain the HTML and other static files.
+qus3)How do I optimize my python speed?
+•Use some of Python's “speedup” applications. ...
+•Using generators & sorting with keys. ...
+•Using the latest releases of Python. ...
+•Avoid unwanted loops. ...
+•Try out multiple coding approaches. ...
+•Keep Python code small and light. ...
+•Cloud-based application performance monitoring
+
+
+                                                   ADMIN
+###########Custmozination of admin
+from django.contrib import admin
+from product.models import product
+class ProductAdmin(admin.ModelAdmin):
+    list_display = ['__str__','slug'] #will disply in admin panel 
+    class Meta:
+        model=product
+
+admin.site.register(product,ProductAdmin)
+
+
+
+
+
+form = UserAdminChangeForm
+add_form = RegisterFrom
+
+# The fields to be used in displaying the User model.
+# These override the definitions on the base UserAdmin
+# that reference specific fields on auth.User.
+list_display = ('email', 'admin')
+list_filter = ('admin',"staff","active")
+fieldsets = (
+    (None, {'fields': ('email', 'password')}),
+    ('Personal info', {'fields': ('full_name',)}),
+    ('Permissions', {'fields': ('admin','staff','active')}),
+)
+# add_fieldsets is not a standard ModelAdmin attribute. UserAdmin
+# overrides get_fieldsets to use this attribute when creating a user.
+add_fieldsets = (
+    (None, {
+        'classes': ('wide',),
+        'fields': ('email', 'password1', 'password2')}
+    ),
+)
+search_fields = ('email',)
+ordering = ('email',)
+filter_horizontal = ()
+
+
+

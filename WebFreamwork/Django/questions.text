@@ -1,0 +1,702 @@
+                                   Django questions
+
+Q)versions
+Django==2.2.7
+latest 4,2,7
+
+python3.8
+latest 3.11
+
+
+
+Q1} what is model manager?
+	---Django Model Manager is the interface through which database query operations are provided to Django models.
+	 objects is the default model manager and each model needs to have at least one model manager.
+	 
+	class ActiveStudentsManager(models.Manager):
+	    def get_queryset(self):
+		return super().get_queryset().filter(is_active=True)
+
+	    def males(self):
+		return self.get_queryset().filter(gender='male')
+
+	    def females(self):
+		return self.get_queryset().filter(gender='female')
+	 
+	 class Student(BaseModel):
+	    name = models.CharField(max_length=30)
+	    roll_number = models.PositiveSmallIntegerField()
+	    gender = models.CharField(max_length=10)
+	    is_active = models.BooleanField(default=True)
+
+	    objects = models.Manager()
+	    active_objects = ActiveStudentsManager()
+#####Student.active_objects.males()	    
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q2} What is authentication and authrization?
+
+	---Simply put, authentication is the process of verifying who someone is, whereas authorization is the process of verifying what 
+	specific applications, files, and data a user has access to
+	
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q3]What is middlewere?
+	-----A middlewere is a framework of hooks into Django request/response processing 
+	
+    def my_middlewares(get_response):
+    	print("One time initional")
+
+    	def my_function(request):
+	        print("This is before view")
+		response = get_response(request)
+		print('This is after view')
+		return response
+
+    	return my_function
+
+class MyMiddlewere:
+    def __init__(self,get_response):
+        self.get_response = get_response
+        #One-time configration and initilization
+        print("One time initinization")
+    def __call__(self,request):
+
+        #code to be excucate for each request before the view
+        response = self.get_response(request)
+        #code to be excute for each request/response after the view called
+
+        return response    
+        
+ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Q4]What is ORM?
+ its Object-Relational Mapper (ORM), which enables you to interact with your database, like you would with SQL. In fact, Django's ORM is just a pythonical way to create SQL to query and manipulate your database and get results in a pythonic fashion
+ ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Q5]Django Request/Response cycle?
+ When a page is requested by user django creates an HttpRequest object that contains metadata about request 
+ __init__.py:
+ 	it is means that the folder trated as python package
+ WSGI:wsgi.py
+ 	wsgi is a tool connecting the web server to a web framework 
+ 	
+ 	when user make a request of your application WSGI handler is instantiad 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q6]what is diff between put,post,patch? 	
+POST: will create new resource'
+PUT: will update the resource
+PATCH: will update perticular field in resource
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Q7] what is difference betwen POST and GET request?
+--in get request only limited amout of data can be sent beacuse data is sent in header
+---in post large amout data can be sent beacuse data send in body
+
+---get request is not secure beacuse data is exposed in URL bars
+---post request is not sequre beacuse data is secured beacuse data is not exposed in url bar
+
+---get request can be bookmard where post not
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Q8]can we used multiple databas in django and how we used it?
+yes ,manage.py migrate --database=users
+Manually selecting database for queryset
+
+	use using()
+	Author.objects.using('Name_DB').all()
+	my_object.save(using='legacy_users')
+	
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+What is module and package?
+Module is a simple python file that contains the collections of function 
+Package is a simple directory having the collection of moduls this dir contains the  python moduls and also having __init__.py
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q9)type of inhertince in django?
+
+	1.Abstract Base class Inheritance:
+		This style is used when you only want parents class to hold the information that you dont want to type for each child module
+		from django.db import models
+
+	# Create your models here.
+
+	class ContactInfo(models.Model):
+		name=models.CharField(max_length=20)
+		email=models.EmailField(max_length=20)
+		address=models.TextField(max_length=20)
+
+	    class Meta:
+		abstract=True
+
+	class Customer(ContactInfo):
+		phone=models.IntegerField(max_length=15)
+
+	class Staff(ContactInfo):
+		position=models.CharField(max_length=10)
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+	2.Multi Table Model Inheritance:
+		This style is used if you are sub-classing an existing modle and need each model to have its own database
+		Table
+		Base class table is also created in this inheritance
+		it will create one to one field model relationship
+		
+		from django.db import models
+
+		# Create your models here.
+
+		class Place(models.Model):
+			name=models.CharField(max_length=20)
+			address=models.TextField(max_length=20)
+
+			def __str__(self):
+				return self.name
+
+
+		class Restaurants(Place):
+			serves_pizza=models.BooleanField(default=False)
+			serves_pasta=models.BooleanField(default=False)
+
+			def __str__(self):
+				return self.serves_pasta
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------				
+      3.Proxy Model Inheritance:
+      	This style is used if you want modify python level behavior of the table without changing the model field
+      	you inheritace from base class and you can add your own properties except field 
+      	base class should no abstract class
+      	we can not used multiple inheritance in proxy model 
+      	
+      	from django.db import models
+
+	class BaseModel(models.Model):
+	    name = models.CharField(max_length=100)
+	    description = models.TextField()
+	    created_at = models.DateTimeField(auto_now_add=True)
+	    updated_at = models.DateTimeField(auto_now=True)
+
+	    def __str__(self):
+		return self.name
+	      	
+	 class CustomModel(BaseModel):
+	    class Meta:
+		proxy = True
+
+	    def custom_method(self):
+		# Add custom methods or override existing methods
+		return f"Custom method for {self.name}"     	
+		      	
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q10)What is sessions?
+	all comminication between web browser and server is via HTTP which is stateless the fact that the protocols stateless means that the 		messege between client and server completly independs on each other 
+	
+	Sessions are the mechanism used by Django (and most of the Internet) for keeping track of the "state" between the site and a particular 		browser. Sessions allow you to store arbitrary data per browser, and have this data available to the site whenever the browser connects 
+	individule data items associted with the session are then refered by "key" which is both used to store and retrive data
+	
+	ENABLE SESSIONS
+		INSTALLED_APPS = [
+		    ...
+		    'django.contrib.sessions',
+		    ....
+
+		MIDDLEWARE = [
+		    ...
+		    'django.contrib.sessions.middleware.SessionMiddleware',
+		    ....
+		    
+		    my_car = request.session['my_car']
+
+	# Get a session value, setting a default if it is not present ('mini')
+	my_car = request.session.get('my_car', 'mini')
+
+	# Set a session value
+	request.session['my_car'] = 'mini'
+
+	# Delete a session value
+	del request.session['my_car']
+	
+	Saving Session Data
+		By default session will save in database
+	
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q11)What is cookies?
+   	A cookies is a small piece of information which is stored in the client browser. it is used to store user data in file 
+   	permanently (or of the speficed time)
+   	cookies has it expirey date and time and remove automatically when gets expire 
+   	from django.shortcuts import render  
+	from django.http import HttpResponse  
+	  
+	def setcookie(request):  
+	    response = HttpResponse("Cookie Set")  
+	    response.set_cookie('java-tutorial', 'javatpoint.com')  
+	    return response  
+	def getcookie(request):  
+	    tutorial  = request.COOKIES['java-tutorial']  
+	    return HttpResponse("java tutorials @: "+  tutorial);  
+	    
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Q12)What is Caching in django?
+	To cach somting is to save the result of an expensive calculation so that you dont perform it the next time you need
+	The good point in django cach framework is that you can cache 
+			1]The output of a specific view
+			2]A part of template view
+			3]Your entire site
+			
+	we can cache in different type:
+		1]setting cache in database
+		CACHES = {
+		   'default': {
+		      'BACKEND': 'django.core.cache.backends.db.DatabaseCache',
+		      'LOCATION': 'my_table_name',
+		   }
+		}
+		python manage.py createcachtable
+		
+		2]Setting up cache in file system
+		CACHES = {
+		   'default': {
+		      'BACKEND': 'django.core.cache.backends.filebased.FileBasedCache',
+		      'LOCATION': '/var/tmp/django_cache',
+		   }
+}
+
+		3]Setting cache in memory
+		4]Cache entire site by adding in middlewer
+		5]Cache the view
+			from django.views.decorators.cache import cache_page
+
+			@cache_page(60 * 15)
+
+			def viewArticles(request, year, month):
+			   text = "Displaying articles of : %s/%s"%(year, month)
+			   return HttpResponse(text
+			   
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------			   
+Q13)What is secrate key in django?
+When you create a new Django project using startproject, the settings.py file is generated automatically and gets a random SECRET_KEY value. This value is the key to securing signed data – it is vital you keep this secure, or attackers could use it to generate their own signed values.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q14)what is CSRF and why it is used?
+	The CSRF token is like an alphanumeric or random secrate value 
+	Hence no othere site have same code
+	In django the token is set by CsrfViewMiddleware in the settings.py file\
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q15)what is use of class Meta?
+	model meta is basically the inner class of your model class model meta is basically used to change the bheviours of 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q16)Indexing in Django?
+
+
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q17)django signals:
+	In Django, the pre_save and post_save signals are signals provided by the django.db.models.signals module, and they are commonly used to perform actions before and after a model instance is saved to the database, respectively.
+
+	Here's an overview of both signals:
+
+	pre_save Signal:
+
+	The pre_save signal is sent just before a model's save() method is called.
+	It allows you to perform operations or modifications to the model instance just before it is saved to the database.
+	It is commonly used for tasks such as setting default values, performing validation, or updating timestamp fields like created_at or modified_at.
+	To connect a function as a pre_save signal handler, you can use the @receiver decorator.
+	Example:
+
+	python
+	Copy code
+	from django.db import models
+	from django.db.models.signals import pre_save
+	from django.dispatch import receiver
+
+	class MyModel(models.Model):
+	    name = models.CharField(max_length=100)
+	    slug = models.SlugField(blank=True)
+
+	@receiver(pre_save, sender=MyModel)
+	def my_model_pre_save(sender, instance, **kwargs):
+	    # Perform actions before saving, e.g., generate a slug
+	    if not instance.slug:
+		instance.slug = instance.name.lower().replace(' ', '-')
+
+	# Now, whenever you save a MyModel instance, the pre_save signal will be triggered.
+	post_save Signal:
+
+	The post_save signal is sent after a model's save() method is successfully called and the instance is saved to the database.
+	It allows you to perform actions or tasks that should occur after the model instance has been saved to the database.
+	It is often used for tasks such as sending notifications, updating related models, or performing other post-save operations.
+	Like the pre_save signal, you can connect a function as a post_save signal handler using the @receiver decorator.
+	Example:
+
+	python
+	Copy code
+	from django.db import models
+	from django.db.models.signals import post_save
+	from django.dispatch import receiver
+
+	class UserProfile(models.Model):
+	    user = models.OneToOneField(User, on_delete=models.CASCADE)
+	    bio = models.TextField()
+	    is_verified = models.BooleanField(default=False)
+
+	@receiver(post_save, sender=User)
+	def create_user_profile(sender, instance, created, **kwargs):
+	    # Create a user profile when a new user is saved
+	    if created:
+		UserProfile.objects.create(user=instance)
+
+	@receiver(post_save, sender=User)
+	def save_user_profile(sender, instance, **kwargs):
+	    # Save the user profile when the user is saved
+	    instance.userprofile.save()
+
+	# In this example, when a new User is saved, the `create_user_profile` function creates a corresponding UserProfile.
+	# The `save_user_profile` function ensures the UserProfile is saved.
+	Using pre_save and post_save signals can help you perform tasks and maintain data consistency before and after saving model instances to the database. These signals are especially useful for automating common operations and maintaining data integrity in your Django application.
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Q)drf authentications?
+
+Q)Custom permission drf?
+Q)django transiions?
+	transaction.atomic()
+	transaction.on_commit()
+	transaction.commit()
+	transaction.rollback()
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+Q)What is django management commands?
+	usage: manage.py mycommand [-h] [--option_name OPTION_NAME] [--version] [-v {0,1,2,3}] [--settings SETTINGS] [--pythonpath PYTHONPATH] [--traceback] [--no-color] [--force-color] [--skip-checks]
+                           arg_name	
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q)Database sharding?
+Q)what is horizantol and vertical scaling?
+Q)How we can achive pegination in django?
+	from rest_framework.pegination import PageNumberPeginations
+	class CustomPegination(pageNumberPeginations):
+		page_size = 10
+		page_size_query_parms="page_size"
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q)what is celery
+		Celery is an open-source, distributed task queue system for asynchronous and distributed processing in Python. It is designed to handle a wide range of tasks, particularly those that are time-consuming or need to be processed in the background.
+		pip install celery
+		
+		from celery import Celery
+		app = Celery('myapp', broker='pyamqp://guest@localhost//')
+		
+		@app.task
+		def add(x,y):
+			return x+y
+		result = add.delay(4,5)
+		
+		
+		print(result.get())
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------			
+Q)what is brocker
+		app = Celery('myapp', broker='pyamqp://guest@localhost//')
+		In the context of Celery, a "broker" is a message queue system that serves as the intermediary between the application that sends tasks and the workers that execute those tasks 	asynchronously. The broker is a critical component of Celery and is responsible for managing the communication between the parts of a distributed system. It ensures that tasks are delivered to workers for processing.
+		----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Q)write celery comand
+		celery -A your_celery_app_name worker --loglevel=info
+
+Q)what is worker
+		In Celery, a "worker" is a separate process that performs the actual execution of tasks. Workers are responsible for taking tasks from the message broker, processing them, and then returning the results. They are a fundamental part of Celery's distributed task processing system.
+		
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+Q)Q)what is CSRF Token?
+	In csrf attack an attecker trick a user browsers into making a request to a web applications on which user ia authenticate 
+	this can happen when user is visit a mislinous website that contain code to automatically submit the form 
+ Q)how the token is work and how to set expiry time for each request?
+ 		import time
+		import datetime
+
+		class AutoLogoutMiddlewere:
+		    def __init__(self,get_response):
+			self.get_response = get_response
+			
+		    def __call__(self,request,*args,**kwargs):
+			if request.user.is_authenticated:
+			    last_activity = request.session.get('last_activity')
+			    if last_activity and (datetime.datetime.now() - last_activity).second() > settings.AUTO_LOGOUT:
+				logout(request)
+			    else:
+				request.session['last_activity'] = datetime.datetime.now()
+				
+			response = self.get_response(request)
+			return response     
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------			    
+ Q)how to implement data hiding from one user to another?
+ Q)what is context manager?  
+  	In Python and Django, a context manager is an object that is used to manage resources and perform setup and teardown operations. Context managers are typically employed with the with statement to 		ensure that resources are acquired and released properly. They simplify resource management, error handling, and make code more readable.
+  	class ContextManager:
+	    def __init__(self):
+		print('init method')
+	    
+	    def __enter__(self):
+		print("enter method")
+		
+	    def __exit__(self,exc_type, exc_value, exc_traceback):
+		print("exit method")
+
+	with  ContextManager() as manager:
+   		 print('with statmane block')
+   		 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------   		 
+   		 
+      class FileConextManager:
+	    def __init__(self,filename,mode):
+		self.filename = filename
+		self.mode = mode
+		self.file = None
+		
+	    def __enter__(self):
+		self.file = open(self.filename,self.mode)
+		return self.file
+		
+	    def __exit__(self,exc_type, exc_value, exc_traceback):
+		self.file.close()
+		
+	with FileConextManager('abc.txt','w') as f:
+	    f.write('test')
+	print(f.closed)   	
+	
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------	
+		 
+  Q)What is single sign on ?
+  	single sign on is authentication process that allow the user to acess multiple applictions with single set of login crenditions 
+  	''django-alauth
+  Q)what is monlethic and microservervise?
+  Q)what is a mkemigrations and migrate?
+  Q)how migrate commond will check in migrate where if migrations if also availble?
+  Q)how many way we can connect two microservice arcitechture?
+  Q)how to handle one data from one service to another if we have different table?
+  Q)what is diff between MVT and MVC in django?
+  	MVT:
+  		has view for reciving http request and returing http response
+  		template tell how the user data is presented
+  		Controller part is managed by the framework itself.
+
+  		
+  	MVC:
+  		has controller that has drive both model and view\
+  		view tell how the user data is presented
+  		In MVC, we have to write all the control specific code.		
+
+  					
+		
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+Serialization
+==========
+Converting the object from one form into another form is called Serialization.
+
+The process of converting the QuerySets or Database instances into python native datatypes (Dict)
+and then converted into Json data type is called as "Serialization".
+
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------			
+Q) How many ways we will perform serialization ?
+===============  ============    =============
+
+Three ways are available ,
+     1) By using python in-built module  "json" .
+              json.dumps(data)
+
+     2) By using django's serialize() function.
+              from django.core.serializers import serialize --->> method.
+ 
+     3) By using rest_framework serializers  module
+               from   rest_framework   import   serializers 
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------               
+@app.task
+def copy_data_from_to_model(from_model, to_model, batch_size=50000):
+    """
+    This migrations for transfer data from one to another
+    """
+
+    object_list = []
+    for t in from_model.objects.values():
+        object_list.append(to_model(
+            **t
+        ))
+    to_model.objects.bulk_create(object_list, batch_size=batch_size)
+   
+ ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- 
+def copy_data(apps, schema_editor, from_model, to_model):
+    """
+    This migrations for transfer data from one to another
+    """
+
+    Turn = apps.get_model("turn", "turn")
+    Turn1 = apps.get_model("turn", "turn1")
+    copy_data_from_to_model.delay(Turn, Turn1)    		    
+----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------    
+Q)what is jwt
+Q)why django is lazay?
+		     					
+
+			
+			
+		
+		
+		
+
+
+	 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+ 
+        
+	    
+	    
+
+
+
+
+
+Q1)Use of select_related method in Django?(ForiegnKey and OnetoOneField)
+
+In Django, select_related and prefetch_related are designed to stop the deluge of database queries that are caused by accessing related objects
+When Django fetches an object, it does not fetch related objects of that object. It will make separate queries for all related objects on access time. This behavior is not good in all cases.
+Consider we have 1000 books and we have to create a list of books with an author name. For each time we access one foreign key that is not in the cache, another query will be made to retrieve the value. So, in the end, 1001 queries will execute to fetch the list of books.
+ select_related is a queryset method in Django which returns new queryset result for a Django Model.
+When to use this method?
+1. This method is more helpful when we have foreign-key relationships and we are going to use those foreign-key relationship data later in our code.
+2. This method is a preformance booster, which caches the result for the foreign-key relationships, so that django don't have to query again to get the data for the foreign-key relationship models.
+How it works?
+It creates a single complex query joining all the related models and get the data once and caches it for later use, So foreign-key relationships won't require database queries.
+prefetch_related(ManyToManyField)
+We use prefetch_related when we’re going to get a set of things.
+That means forward ManyToMany and backward ManyToMany, ForeignKey. prefetch_related does a separate lookup for each relationship, and performs the “joining” in Python.
+It is different from select_related, the prefetch_related made the JOIN using Python rather than in the database.
+def store_list_prefetch_related():
+
+    queryset = Store.objects.prefetch_related(
+    Prefetch('books',     queryset=Book.objects.filter(price__range=(250, 300))))
+
+
+    stores = []
+
+    for store in queryset:
+        books = [book.name for book in store.books.all()]
+        stores.append({'id': store.id, 'name': store.name, 'books': books})
+
+    return stores
+Q2)ForiegnKey(**arguments):
+
+CASCADE:
+Cascade deletes. Django emulates the behavior of the SQL constraint ON DELETE CASCADE and also deletes the object containing the ForeignKey.
+PROTECT:
+Prevent deletion of the referenced object by raising ProtectedError, a subclass of django.db.IntegrityError.
+
+class Artist(models.Model):
+    name = models.CharField(max_length=10)
+
+class Album(models.Model):
+    artist = models.ForeignKey(Artist, on_delete=models.CASCADE)
+
+class Song(models.Model):
+    artist = models.ForeignKey(Artist, on_delete=models.CASCADE)
+    album = models.ForeignKey(Album, on_delete=models.RESTRICT)
+ForeignKey.limit_choices_to:
+Sets a limit to the available choices for this field when this field is rendered using a ModelForm or the admin (by default, all objects in the queryset are available to choose). Either a dictionary, a Q object, or a callable returning a dictionary or Q object can be used.
+staff_member = models.ForeignKey(
+    User,
+    on_delete=models.CASCADE,
+    limit_choices_to={'is_staff': True},
+)
+ForeignKey.related_name:
+The related_name attribute specifies the name of the reverse relation from the User model back to your model.
+If you don't specify a related_name, Django automatically creates one using the name of your model with the suffix _set, for instance User.map_set.all().
+If you do specify, e.g. related_name=maps on the User model, User.map_set will still work, but the User.maps. syntax is obviously a bit cleaner and less clunky; so for example, if you had a user object current_user, you could use current_user.maps.all() to get all instances of your Map model that have a relation to current_user.
+
+o add to existing answer - related name is a must in case there 2 FKs in the model that point to the same table. For example in case of Bill of material
+class BOM(models.Model): 
+    name = models.CharField(max_length=200,null=True, blank=True)
+    description = models.TextField(null=True, blank=True)
+    tomaterial =  models.ForeignKey(Material, related_name = 'tomaterial')
+    frommaterial =  models.ForeignKey(Material, related_name = 'frommaterial')
+    creation_time = models.DateTimeField(auto_now_add=True, blank=True)
+    quantity = models.DecimalField(max_digits=19, decimal_places=10)
+So when you will have to access this data you only can use related name
+
+ bom = material.tomaterial.all().order_by('-creation_time')
+
+
+ManyToManyField(**arguments)::
+Arguments:
+ManyToManyField accepts an extra set of arguments – all optional – that control how the relationship functions.
+ManyToManyField.related_name¶
+Same as ForeignKey.related_name.
+ManyToManyField.related_query_name¶
+Same as ForeignKey.related_query_name.
+ManyToManyField.limit_choices_to¶
+Same as ForeignKey.limit_choices_to.
+limit_choices_to has no effect when used on a ManyToManyField with a custom intermediate table specified using the through parameter.
+
+ManyToManyField.through:
+Django will automatically generate a table to manage many-to-many relationships. However, if you want to manually specify the intermediary table, you can use the through option to specify the Django model that represents the intermediate table that you want to use.
+The most common use for this option is when you want to associate extra data with a many-to-many relationship.
+ManyToManyField.through_fields:
+Only used when a custom intermediary model is specified. Django will normally determine which fields of the intermediary model to use in order to establish a many-to-many relationship automatically. However, consider the following models
+
+from django.db import models
+
+class Person(models.Model):
+    name = models.CharField(max_length=50)
+
+class Group(models.Model):
+    name = models.CharField(max_length=128)
+    members = models.ManyToManyField(
+        Person,
+        through='Membership',
+        through_fields=('group', 'person'),
+    )
+
+class Membership(models.Model):
+    group = models.ForeignKey(Group, on_delete=models.CASCADE)
+    person = models.ForeignKey(Person, on_delete=models.CASCADE)
+    inviter = models.ForeignKey(
+        Person,
+        on_delete=models.CASCADE,
+        related_name="membership_invites",
+    )
+    invite_reason = models.CharField(max_length=64)
+Membership has two foreign keys to Person (person and inviter), which makes the relationship ambiguous and Django can’t know which one to use. In this case, you must explicitly specify which foreign keys Django should use using through_fields, as in the example above
+through_fields accepts a 2-tuple ('field1', 'field2'), where field1 is the name of the foreign key to the model the ManyToManyField is defined on (group in this case), and field2 the name of the foreign key to the target model (person in this case).
+When you have more than one foreign key on an intermediary model to any (or even both) of the models participating in a many-to-many relationship, you must specify through_fields. This also applies to recursive relationships when an intermediary model is used and there are more than two foreign keys to the model, or you want to explicitly specify which two Django should use.
+OneToOneField::
+Additionally, OneToOneField accepts all of the extra arguments accepted by ForeignKey, plus one extra argument:
+
+OneToOneField.parent_link:
+When True and used in a model which inherits from another concrete model, indicates that this field should be used as the link back to the parent class, rather than the extra OneToOneField which would normally be implicitly created by subclassing
+
+Q3)Lazy Loading?
+here are two options for lazy-loading in Django: 
+
+defer(*fields):
+Avoid loading those fields that require expensive processing to convert them to Python objects.
+Entry.objects.defer("text")
+only(*fields):
+Only load the fields that you actually need
+Person.objects.only("name")
+Personally, I think only is better than defer since the code is not only easier to understand, but also more maintainable in the long run.
+
+
+Q3)Creating a Custom User Model in Django?
+AbstractUser vs AbstractBaseUser
+The default User model in Django uses a username to uniquely identify a user during authentication. If you'd rather use an email address, you'll need to create a custom User model by either subclassing AbstractUser or AbstractBaseUser.
+Options:
+AbstractUser: Use this option if you are happy with the existing fields on the User model and just want to remove the username field.
+AbstractBaseUser: Use this option if you want to start from scratch by creating your own, completely new User model.
+Q4)Generating Random id’s using UUID in Python?
+UUID, Universal Unique Identifier, is a python library which helps in generating random objects of 128 bits as ids. It provides the uniqueness as it generates ids on the basis of time, Computer hardware (MAC etc.).
+Advantages of UUID :
+Can be used as general utility to generate unique random id.
+Can be used in cryptography and hashing applications.
+Useful in generating random documents, addresses etc
+whenever you upload the file in Django you make sure change the name and you dont just use the same name that was uploaded this is make sure all  the name are consistent and also make sure that there are no conflict with the name that you  uploaded

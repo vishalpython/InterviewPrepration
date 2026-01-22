@@ -1,0 +1,562 @@
+Python, an Object Oriented programming (OOP), is a way of programming that focuses on using objects and classes to design and build applications.. Major pillars of Object Oriented Programming (OOP) are Inheritance, Polymorphism, Abstraction, ad Encapsulation. Object Oriented Analysis(OOA) is the process of examining a problem, system or task and identifying the objects and interactions between them. 
+
+Why to Choose ObjectOriented Programming?
+Python was designed with an object-oriented approach. OOP offers the following
+advantages:
+ Provides a clear program structure, which makes it easy to map real world problems
+and their solutions.
+Facilitates easy maintenance and modification of existing code.
+Enhances program modularity because each object exists independently and new
+features can be added easily without disturbing the existing ones.
+ Presents a good framework for code libraries where supplied components can be
+easily adapted and modified by the programmer.
+ Imparts code reusability
+
+Encapsulation
+This property hides unnecessary details and makes it easier to manage the program structure. Each object’s implementation and state are hidden behind well-defined boundaries and that provides a clean and simple interface for working with them. One way to accomplish this is by making the data private.
+Inheritance
+What Is Inheritance?
+The method of inheriting the properties of parent class into a child class is known as inheritance. It is an OOP concept. Following are the benefits of inheritance.
+Types Of Inheritance
+Depending upon the number of child and parent classes involved, there are four types of inheritance in python.
+Single Inheritance:
+When a child class inherits only a single parent class.
+
+class Parent:
+     def func1(self):
+          print("this is function one")
+class Child(Parent):
+     def func2(self):
+          print(" this is function 2 ")
+ob = Child()
+ob.func1()
+ob.func2()
+Multiple Inheritance:
+
+When a child
+class inherits from more than one parent class.
+
+
+class Parent:
+    def func1(self):
+        print("this is function 1")
+
+
+class Parent2:
+    def func2(self):
+        print("this is function 2")
+
+
+class Child(Parent, Parent2):
+    def func3(self):
+        print("this is function 3")
+
+
+ob = Child()
+ob.func1()
+ob.func2()
+ob.func3()
+
+Multilevel Inheritance:
+When a child class becomes a parent class for another child class.
+
+class Parent:
+      def func1(self):
+          print("this is function 1")
+class Child(Parent):
+      def func2(self):
+          print("this is function 2")
+class Child2(Child):
+      def func3("this is function 3")
+ob = Child2()
+ob.func1()
+ob.func2()
+ob.func3()
+Hierarchical Inheritance:
+Hierarchical inheritance involves multiple inheritance from the same base or parent class.
+class Parent:
+     def func1(self):
+         print("this is function 1")
+
+
+class Child(Parent):
+    def func2(self):
+        print("this is function 2")
+
+
+class Child2(Parent):
+    def func3(self):
+        print("this is function 3")
+
+
+ob = Child()
+ob1 = Child2()
+ob.func1()
+ob.func2
+Hybrid Inheritance:
+Hybrid inheritance involves multiple inheritance taking place in a single program.
+class Parent:
+     def func1(self):
+         print("this is function one")
+
+
+class Child(Parent):
+    def func2(self):
+        print("this is function 2")
+
+
+class Child1(Parent):
+    def func3(self):
+        print(" this is function 3"):
+
+
+class Child3(Parent, Child1):
+    def func4(self):
+        print(" this is function 4")
+
+
+ob = Child3()
+ob.func1()
+Python Method Overriding
+Method Overriding
+
+You can override a method in python. Look at the example below.
+class Parent:
+    def func1(self):
+        print("this is parent function")
+ 
+class Child(Parent):
+    def func1(self):
+        print("this is child function")
+ 
+ob = Child()
+ob.func1()
+The functionality of the parent class method is changes by overriding the same method in the child class.
+Abstraction
+This property allows us to hide the details and expose only the essential features of a concept or object. For example, a person driving a scooter knows that on pressing a horn,sound is emitted, but he has no idea about how the sound is actually generated on pressingthe horn.
+Polymorphism
+In programming, polymorphism means same function name (but different signatures) being uses for different types
+Poly-morphism means many forms. That is, a thing or action is present in different formsor ways. One good example of polymorphism is constructor overloading in classes.
+
+PyCharm offers the following features and benefits for its users:
+ Cross platform IDE compatible with Windows, Linux, and Mac OS
+ Includes Django IDE, plus CSS and JavaScript support
+ Includes thousands of plugins, integrated terminal and version control
+ Integrates with Git, SVN and Mercurial
+OOP in Python
+11
+ Offers intelligent editing tools for Python
+ Easy integration with Virtualenv, Docker and Vagrant
+ Simple navigation and search features
+ Code analysis and refactoring
+ Configurable injections
+ Supports tons of Python libraries
+ Contains Templates and JavaScript debuggers
+ Includes Python/Django debuggers
+ Works with Google App Engine, additional frameworks and libraries.
+ Has customizable UI, VIM emulation available
+
+
+Getter and Setter in Python:
+As the name suggests, getters are the methods which help access the private attributes or get the value of the private attributes and setters are the methods which help change or set the value of private attributes.
+Using property() function to achieve getters and setters behaviour:
+In Python property()is a built-in function that creates and returns a property object. A property object has three methods, getter(), setter(), and delete(). property() function in Python has four arguments property(fget, fset, fdel, doc), fget is a function for retrieving an attribute value. fset is a function for setting an attribute value. fdel is a function for deleting an attribute value. doc creates a docstring for attribute. A property object has three methods, getter(), setter(), and delete() to specify fget, fset and fdel individually
+
+class Geeks:
+    def __init__(self):
+        self._age = 0
+
+    # function to get value of _age
+    def get_age(self):
+        print("getter method called")
+        return self._age
+
+        # function to set value of _age
+
+    def set_age(self, a):
+        print("setter method called")
+        self._age = a
+
+        # function to delete _age attribute
+
+    def del_age(self):
+        del self._age
+
+    age = property(get_age, set_age, del_age)
+   def __str__(self):
+    """The __str__ method is useful for a string representation of the object, either when someone codes in str(your_object), or even when someone might do print(your_object). The __str__ method is one that should be the most human-readable possible, yet also descriptive of that exact object."""
+    return "Age : {0}".format(self.age)
+
+
+
+
+mark = Geeks()
+
+mark.age = 10
+
+print(mark.age)
+Hence age is a property object that helps to keep the access of private variable safe
+
+Python @property is one of the built-in decorators. The main purpose of any decorator is to change your class methods or attributes in such a way so that the user of your class no need to make any change in their code.
+
+
+# use of property() function
+
+# Python program showing the use of 
+# @property 
+
+class Geeks:
+    def __init__(self):
+        self._age = 0
+
+    # using property decorator 
+    # a getter function 
+    @property
+    def age(self):
+        print("getter method called")
+        return self._age
+
+        # a setter function 
+
+    @age.setter
+    def age(self, a):
+        if (a < 18):
+            raise ValueError("Sorry you age is below eligibility criteria")
+        print("setter method called")
+        self._age = a
+
+
+mark = Geeks()
+
+mark.age = 19
+
+print(mark.age) 
+In above code it is clear that how to use @property decorator to create getters & setters in pythonic way. Line 15-16 acts as a validation code that raises a ValueError if we try to initialize age with value less than 18, In this way any kind of validation can be applied in getter or setter functions .
+
+
+
+Inheritance:
+Python Inheritance
+Inheritance allows us to define a class that inherits all the methods and properties from another class.
+Parent class is the class being inherited from, also called base class.
+Child class is the class that inherits from another class, also called derived class.
+
+Create a Parent Class:
+class Person:
+  def __init__(self, fname, lname):
+    self.firstname = fname
+    self.lastname = lname
+
+  def printname(self):
+    print(self.firstname, self.lastname)
+class Student(Person):
+  pass
+Add the __init__() Function
+So far we have created a child class that inherits the properties and methods from its parent.
+We want to add the __init__() function to the child class (instead of the pass keyword).
+class Person:
+  def __init__(self, fname, lname):
+    self.firstname = fname
+    self.lastname = lname
+
+  def printname(self):
+    print(self.firstname, self.lastname)
+class Student(Person):
+  def __init__(self, fname, lname):
+    #add properties etc.
+When you add the __init__() function, the child class will no longer inherit the parent's __init__() function.
+Note: The child's __init__() function overrides the inheritance of the parent's __init__() function.
+To keep the inheritance of the parent's __init__() function, add a call to the parent's __init__() function:
+class Person:
+  def __init__(self, fname, lname):
+    self.firstname = fname
+    self.lastname = lname
+
+  def printname(self):
+    print(self.firstname, self.lastname)
+class Student(Person):
+  def __init__(self, fname, lname):
+    Person.__init__(self, fname, lname)
+
+Now we have successfully added the __init__() function, and kept the inheritance of the parent class, and we are ready to add functionality in the __init__() function.
+
+Use the super() Function:
+Python also has a super() function that will make the child class inherit all the methods and properties from its parent:
+class Person:
+  def __init__(self, fname, lname):
+    self.firstname = fname
+    self.lastname = lname
+
+  def printname(self):
+    print(self.firstname, self.lastname)
+class Student(Person):
+        def __init__(self, fname, lname):
+            super().__init__(fname, lname)
+            #Now subclass can have additional attributes to
+#extend their behavior and allow them to do things
+#there base class dosen't do
+
+
+By using the super() function, you do not have to use the name of the parent element, it will automatically inherit the methods and properties from its parent.
+Add Properties:
+class Person:
+  def __init__(self, fname, lname):
+    self.firstname = fname
+    self.lastname = lname
+
+  def printname(self):
+    print(self.firstname, self.lastname)
+class Student(Person):
+        def __init__(self, fname, lname):
+            super().__init__(fname, lname)
+                         self.graduationyear = 2019
+In the example below, the year 2019 should be a variable, and passed into the Student class when creating student objects. To do so, add another parameter in the __init__() function
+class Person:
+  def __init__(self, fname, lname):
+    self.firstname = fname
+    self.lastname = lname
+
+  def printname(self):
+    print(self.firstname, self.lastname)
+class Student(Person):
+        def __init__(self, fname, lname,year):
+            super().__init__(fname, lname)
+                         self.graduationyear = year
+
+Add Methods:
+class Person:
+  def __init__(self, fname, lname):
+    self.firstname = fname
+    self.lastname = lname
+
+  def printname(self):
+    print(self.firstname, self.lastname)
+class Student(Person):
+        def __init__(self, fname, lname,year):
+            super().__init__(fname, lname)
+                         self.graduationyear = year
+      def welcome(self):
+           print("welcome",self.graduationyear )
+If you add a method in the child class with the same name as a function in the parent class, the inheritance of the parent method will be overridden.
+
+
+Method Overriding in Python:
+Method overriding is an ability of any object-oriented programming language that allows a subclass or child class to provide a specific implementation of a method that is already provided by one of its super-classes or parent classes. When a method in a subclass has the same name, same parameters or signature and same return type(or sub-type) as a method in its super-class, then the method in the subclass is said to override the method in the super-class.
+
+class Person:
+  def __init__(self, fname, lname):
+    self.firstname = fname
+    self.lastname = lname
+
+  def printname(self):
+    print(self.firstname, self.lastname)
+class Student(Person):
+        def __init__(self, fname, lname,year):
+            super().__init__(fname, lname)
+                         self.graduationyear = year
+      def welcome(self):
+           print("welcome",self.graduationyear )
+        def printname(self):
+            super().__init__()
+
+
+example 2)
+
+class Enemy(object):
+
+    def __init__(self,name = "Enemy", hit_points = 0, lives = 10):
+        self.name = name
+        self.hit_points = hit_points
+        self.lives = lives
+        self.alive = True
+
+    def take_damage(self,damage):
+        remaing_points = self.hit_points - damage
+        if remaing_points >= 0:
+            self.hit_points = remaing_points
+            print("I took {} points damage and have {} points left".format(damage,self.hit_points))
+        else:
+            self.lives-=1
+            if self.lives>0:
+                print("{0.name} lost a lives".format(self))
+            else:
+                print("{0.name} is dead".format(self))
+                self.alive = False
+
+    def __str__(self):
+        return "Name : {0.name} Lives : {0.lives} hits_point : {0.hit_points}".format(self)
+
+class Troll(Enemy):
+    def __init__(self,name,hit_points,lives):
+        super().__init__(name=name,hit_points=hit_points,lives=lives)
+
+    def welcome(self):
+        print("welcome")
+
+class Vampyre(Enemy):
+    def __init__(self,name):
+        super().__init__(name=name)
+
+    def dodge(self):
+        import random
+        if random.randint(1,3) == 3:
+            print("*****{0.name} dodges ****".format(self))
+            return True
+        else:
+            return False
+    def take_damage(self,damage):
+        if not self.dodge():
+            super().take_damage(damage=damage)
+
+
+
+class VampyreKing(Vampyre):
+    def __init__(self,name):
+        super().__init__(name)
+        self.hit_points = 140
+    def take_damage(self,damage):
+        super().take_damage(damage // 4)
+
+
+vamp = VampyreKing("vishal")
+print(vamp)
+vamp.take_damage(12)
+print(vamp)
+
+What is if __name__ == "__main__"?
+Like other programming languages, Python too has an execution entry point i.e. main. A module is a file containing Python definitions and statements. Every module in python has a special attribute called __name__ . The value of __name__ attribute is set to '__main__' when module run as main program.
+When you execute a Python script , it is treated as the main and its __name__ attribute is set to "__main__" . If you import this script as a module in another script, the __name__ is set to the name of the script/module.
+By doing the main check, you can have that code only execute when you want to run the module as a program and not have it execute when someone just wants to import your module and call your functions themselves. Consider the following code for better understanding, it checks if a module is being imported or not.
+
+
+Polymorphism:
+
+Duck Typing in Python:
+Duck Typing is a type system used in dynamic languages. For example, Python, Perl, Ruby, PHP, Javascript, etc. where the type or the class of an object is less important than the method it defines. Using Duck Typing, we do not check types at all. Instead, we check for the presence of a given method or attribute.
+
+class Specialstring:
+    def __len__(self):
+        return 21
+
+
+# Driver's code 
+if __name__ == "__main__":
+    string = Specialstring()
+    print(len(string)) 
+In this case, we call method len() gives the return value from __len__ method. Here __len__ method defines the property of the class Specialstring
+The object’s type itself is not significant in this we do not declare the argument in method prototypes. This means that compilers can not do type-checking. Therefore, what really matters is if the object has particular attributes at run time. Duck typing is hence implemented by dynamic languages. But now some of the static languages like Haskell also supports it. But, Java/C# doesn’t have this ability yet.
+class Duck:
+
+    def walk(self):
+        print("walk")
+
+    def swim(self):
+        print("swim")
+
+class Penguin:
+    def walk(self):
+        print("not walk")
+
+    def swim(self):
+        print("not swim")
+
+
+def test_duck(duck):
+    duck.walk()
+    duck.swim()
+
+if __name__ == '__main__':
+    donald = Duck()
+    test_duck(donald)
+
+    per=  Penguin()
+    test_duck(per)
+
+Composition:
+it is the process of creating an object of one class inside thw another class is called composition.
+1. one to one
+2.one to many
+3.many to one
+4.many to many
+
+
+class Tag(object):
+    def __init__(self,name,content):
+        self.start_tag = '<{}>'.format(name)
+        self.end_tag = '</{}>'.format(name)
+        self.content = content
+        #print(self.start_tag,self.end_tag,self.content)
+
+    def __str__(self):
+        return "{0.start_tag}{0.content}{0.end_tag}".format(self)
+    def display(self):
+        print(self)
+
+class DocType(Tag):
+    def __init__(self):
+        super().__init__('''<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.01//EN"
+   "http://www.w3.org/TR/html4/strict.dtd">''','')
+        self.end_tag = '' #DOCTYPE dosent have an end tag
+        #super().display()
+
+class Head(Tag):
+    def __init__(self):
+        super().__init__('head','')#inheritense method
+        self._head_content = []
+
+    def add_tag(self,name,content):
+        new_tag = Tag(name,content)
+        self._head_content.append(new_tag)
+
+    def display(self):
+        for tag in self._head_content:
+            self.content+=str(tag)
+
+        super().display()
+
+class Body(Tag):
+    def __init__(self):
+        super().__init__('body','') #body content will be built in separatly
+        self._body_content = []
+
+    def add_tag(self,name,content):
+        new_tag = Tag(name,content)
+        self._body_content.append(new_tag)
+
+    def display(self):
+        for tag in self._body_content:
+            self.content+=str(tag)
+
+
+        super().display()
+
+
+class HtmlDoc(object):
+
+    def __init__(self):
+        self._doc_type = DocType() #Composition method
+        self._head = Head()
+        self._body = Body()
+
+    def add_tag(self,name,content):
+         self._body.add_tag(name,content)
+
+    def add_tag_head(self,name,content):
+        self._head.add_tag(name,content)
+
+
+    def display(self):
+        self._doc_type.display()
+        print('<html>')
+        self._head.display()
+        self._body.display()
+        print('</html>')
+if __name__ == '__main__':
+   my_page = HtmlDoc()
+   my_page.add_tag_head('title','this is sample doc')
+   my_page.add_tag('h1','main heading')
+   my_page.add_tag('h2','sub heading')
+   my_page.add_tag('p','this is a paragraph that will appere on page')
+   my_page.display()
+
+

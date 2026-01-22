@@ -1,0 +1,63 @@
+                       Rest API
+
+End Result:
+MANAGE Profile:
+/api/profile/
+/api/profile/<id>/
+/api/login/
+
+MANAGE FEED:
+/api/feed/
+/api/feed/<id>/
+thats handle creating and updating user profile login and auth posting contint and listing content feed.
+
+
+Technologies:
+VAGRANT.
+Virtul Box.
+ATOM.
+python django rest freamwork.
+
+
+HTTP Status Codes:
+HTTP response status codes indicate whether a specific HTTP request has been successfully completed.
+1xx Informational. This class of status code indicates a provisional response, consisting only of the Status-Line and optional headers, and is terminated by an empty line. ...
+2xx Success. ...
+3xx Redirection. ...
+4xx Client Error. ...
+5xx Server Error.
+
+Serializers::
+Serializers allow complex data such as querysets and model instances to be converted to native Python datatypes that can then be easily rendered into JSON, XML or other content types. Serializers also provide deserialization, allowing parsed data to be converted back into complex types, after first validating the incoming data.
+The serializers in REST framework work very similarly to Django's Form and ModelForm classes. We provide a Serializer class which gives you a powerful, generic way to control the output of your responses, as well as a ModelSerializer class which provides a useful shortcut for creating serializers that deal with model instances and querysets.
+Declaring Serializers::
+from datetime import datetime
+
+class Comment:
+    def __init__(self, email, content, created=None):
+        self.email = email
+        self.content = content
+        self.created = created or datetime.now()
+
+comment = Comment(email='leila@example.com', content='foo bar')
+
+
+from rest_framework import serializers
+
+class CommentSerializer(serializers.Serializer):
+    email = serializers.EmailField()
+    content = serializers.CharField(max_length=200)
+    created = serializers.DateTimeField()
+
+
+serializer = CommentSerializer(comment)
+print(serializer.data)
+
+Routers
+Resource routing allows you to quickly declare all of the common routes for a given resourceful controller. Instead of declaring separate routes for your index... a resourceful route declares them in a single line of code.
+simpleRouter
+DeafultRouter
+customRouter
+from rest_framework.router impoort DeafultRouter
+the deafult router  is the feature of restfrework that will automatically generate the url  for our viewsets 
+so when you have viewsets you  may have multiple url asssociated with that one viewsets
